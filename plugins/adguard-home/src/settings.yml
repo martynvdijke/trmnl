@@ -5,7 +5,7 @@ static_data: ''
 polling_verb: get
 framework_version: latest
 serverless_language: python
-polling_url: "{{url}}/control/stats"
+polling_url: "{{url}}/login.html"
 polling_headers: ''
 polling_body: ''
 id: 450311
