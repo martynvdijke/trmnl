@@ -1,3 +1,10 @@
+## [1.5.20](https://github.com/martynvdijke/trmnl/compare/v1.5.19...v1.5.20) (2026-12-03)
+
+
+### Bug Fixes
+
+* **adguard-home:** poll a public page before the authenticated transform ([8a40b86](https://github.com/martynvdijke/trmnl/commit/8a40b86aeaaf0d68e3553dcc4a2cd76e7a8315c4))
+
 ## [1.5.19](https://github.com/martynvdijke/trmnl/compare/v1.5.18...v1.5.19) (2026-11-30)
 
 ## [1.5.18](https://github.com/martynvdijke/trmnl/compare/v1.5.17...v1.5.18) (2026-11-27)
