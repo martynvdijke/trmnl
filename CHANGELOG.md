@@ -1,3 +1,10 @@
+## [1.6.1](https://github.com/martynvdijke/trmnl/compare/v1.6.0...v1.6.1) (2026-12-06)
+
+
+### Bug Fixes
+
+* **plugins:** correct TRMNL layout primitives ([0760e3f](https://github.com/martynvdijke/trmnl/commit/0760e3f8fd2238948f6b4a35482366b45f18649e))
+
 # [1.6.0](https://github.com/martynvdijke/trmnl/compare/v1.5.21...v1.6.0) (2026-12-06)
 
 
