@@ -1,3 +1,10 @@
+# [1.6.0](https://github.com/martynvdijke/trmnl/compare/v1.5.21...v1.6.0) (2026-12-06)
+
+
+### Features
+
+* **plugins:** improve TRMNL layout and error UX ([5afeee7](https://github.com/martynvdijke/trmnl/commit/5afeee76df5d49192cf0879acd25fcbef0d43fcb))
+
 ## [1.5.21](https://github.com/martynvdijke/trmnl/compare/v1.5.20...v1.5.21) (2026-12-04)
 
 ## [1.5.20](https://github.com/martynvdijke/trmnl/compare/v1.5.19...v1.5.20) (2026-12-03)
