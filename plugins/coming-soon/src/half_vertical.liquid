@@ -15,13 +15,13 @@
     <div class="item">
       <span class="value value--medium lg:value--large">{{ it.title }}</span>
       {% if it.subtitle %}<span class="label">{{ it.subtitle }}</span>{% endif %}
-      <div class="meta">
+      <div class="flex flex--row flex--wrap gap--small">
         <span class="label">{{ it.kind }}</span>
         <span class="label">{{ it.air }}</span>
       </div>
     </div>
   {% endif %}
-  <div class="title_bar">
+</div>
+<div class="title_bar">
     <span class="title">Coming Soon · {{ count }}</span>
   </div>
-</div>

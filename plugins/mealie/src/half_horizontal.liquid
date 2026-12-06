@@ -12,7 +12,7 @@
       <div class="content">
         <span class="value value--medium">{{ name }}</span>
         {% if description %}<span class="label label--small">{{ description | truncate: 70 }}</span>{% endif %}
-        <div class="meta">
+        <div class="flex flex--row flex--wrap gap--small">
           {% if total_time %}<span class="label">{{ total_time }}</span>{% endif %}
           {% if servings %}<span class="label">{{ servings }} servings</span>{% endif %}
           {% if rating %}<span class="label">★ {{ rating }}</span>{% endif %}
@@ -33,7 +33,7 @@
       </div>
     {% endif %}
   {% endif %}
-  <div class="title_bar">
+</div>
+<div class="title_bar">
     <span class="title">Recipe of the Day</span>
   </div>
-</div>

@@ -10,11 +10,9 @@
   </div>
 </div>
 {% else %}
+
 <div class="layout layout--col gap--small">
-  <div class="title_bar">
-    <div class="title">NPM</div>
-    <div class="meta">{{ count }}</div>
-  </div>
+
   <div class="item">
     <div class="content">
       <div class="value value--large">{{ count }}</div>
@@ -31,3 +29,7 @@
   {% endif %}
 </div>
 {% endif %}
+<div class="title_bar">
+    <span class="title">NPM</span>
+    <span class="label">{{ count }}</span>
+  </div>

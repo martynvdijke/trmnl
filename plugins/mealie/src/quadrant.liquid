@@ -18,7 +18,7 @@
       </div>
       <div class="item">
         {% if image %}
-          <img class="image image-cover image-dither rounded" src="{{ image }}" />
+          <img class="image image--cover image-dither rounded w--full aspect--4/3" src="{{ image }}" />
         {% elsif rating %}
           <div class="content">
             <span class="value value--small">★ {{ rating }}</span>
@@ -27,7 +27,7 @@
       </div>
     </div>
   {% endif %}
-  <div class="title_bar">
+</div>
+<div class="title_bar">
     <span class="title">Recipe</span>
   </div>
-</div>

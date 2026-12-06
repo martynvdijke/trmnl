@@ -14,12 +14,12 @@
         <div class="value value--medium">{{ count }}</div>
         <div class="label label--small">{% if count == 1 %}cert{% else %}certs{% endif %}</div>
         {% if expiring_soon_count > 0 %}
-        <div class="meta">{{ expiring_soon_count }} soon</div>
+        <div class="flex flex--row flex--wrap gap--small">{{ expiring_soon_count }} soon</div>
         {% endif %}
       </div>
     </div>
   {% endif %}
-  <div class="title_bar">
+</div>
+<div class="title_bar">
     <span class="title">Nginx Proxy Manager</span>
   </div>
-</div>

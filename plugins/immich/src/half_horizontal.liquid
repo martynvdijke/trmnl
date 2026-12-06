@@ -13,7 +13,7 @@
     <div class="columns">
       <div class="column">
         <span class="value value--medium lg:value--large">{{ title }}</span>
-        <div class="meta">
+        <div class="flex flex--row flex--wrap gap--small">
           {% if date %}<span class="label">{{ date | date: "%b %d, %Y" }}</span>{% endif %}
           {% if make or model %}<span class="label">{{ make }} {{ model }}</span>{% endif %}
           {% if lens_model %}<span class="label">{{ lens_model }}</span>{% endif %}
@@ -22,7 +22,7 @@
         </div>
       </div>
       <div class="column">
-        <img class="image image-cover image-dither rounded" src="{{ image_url }}" />
+        <img class="image image--cover image-dither rounded w--full aspect--4/3" src="{{ image_url }}" />
       </div>
     </div>
   {% else %}
@@ -33,7 +33,7 @@
       </div>
     </div>
   {% endif %}
-  <div class="title_bar">
+</div>
+<div class="title_bar">
     <span class="title">Photo of the Day</span>
   </div>
-</div>

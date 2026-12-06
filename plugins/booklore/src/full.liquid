@@ -3,7 +3,7 @@
 <div class="layout layout--col gap--small">
   <div class="item">
     <div class="content">
-      <div class="meta">Booklore</div>
+      <div class="flex flex--row flex--wrap gap--small">Booklore</div>
       <span class="value value--small">Not connected</span>
       <span class="label">Check the URL and API key in this plugin's settings.</span>
       <span class="label label--small">{{ error | truncate: 90 }}</span>
@@ -11,11 +11,9 @@
   </div>
 </div>
 {% else %}
+
 <div class="layout layout--col gap--small">
-  <div class="title_bar">
-    <div class="title">Booklore</div>
-    <div class="meta">{{ total_books }} books</div>
-  </div>
+
   {% if reading_count == 0 %}
   <div class="item">
     <div class="content">
@@ -29,7 +27,7 @@
       <div class="flex flex--col gap--small">
         <div class="flex flex--row flex--between flex--center-y">
           <div class="value value--small">{{ b.title }}</div>
-          <div class="meta">{{ b.progress_pct }}%</div>
+          <div class="flex flex--row flex--wrap gap--small">{{ b.progress_pct }}%</div>
         </div>
         <div class="label label--small">{{ b.author }}</div>
         <div class="bar grow">
@@ -43,3 +41,7 @@
   {% endif %}
 </div>
 {% endif %}
+<div class="title_bar">
+    <span class="title">Booklore</span>
+    <span class="label">{{ total_books }} books</span>
+  </div>

@@ -15,13 +15,13 @@
     {% for it in items limit: 4 %}
       <div class="item">
         <div class="columns">
-          <div class="column">
-            {% if it.poster %}<img class="image image-cover image-dither rounded" src="{{ it.poster }}" />{% endif %}
+          <div class="column" style="flex: 0 0 56px; width: 56px">
+            {% if it.poster %}<img class="image image--cover image-dither rounded w--full aspect--2/3" src="{{ it.poster }}" />{% endif %}
           </div>
-          <div class="column w--full">
+          <div class="column w--full gap--none">
             <span class="value value--medium lg:value--large">{{ it.title }}</span>
             {% if it.subtitle %}<span class="label">{{ it.subtitle }}</span>{% endif %}
-            <div class="meta">
+            <div class="flex flex--row flex--wrap gap--small">
               <span class="label">{{ it.kind }} · {{ it.air }}</span>
             </div>
           </div>
@@ -29,11 +29,8 @@
       </div>
       {% unless forloop.last %}<div class="hr"></div>{% endunless %}
     {% endfor %}
-    {% if items.size > 4 %}
-      <span class="label label--small">+ {{ items.size | minus: 4 }} more</span>
-    {% endif %}
   {% endif %}
-  <div class="title_bar">
+</div>
+<div class="title_bar">
     <span class="title">Coming Soon · {{ count }} in {{ window_days }}d</span>
   </div>
-</div>

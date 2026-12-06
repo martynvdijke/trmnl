@@ -9,7 +9,7 @@
     {% if featured %}
       <div class="item">
         <span class="value value--medium">{{ featured.name }}</span>
-        <div class="meta">
+        <div class="flex flex--row flex--wrap gap--small">
           {% if featured.year %}<span class="label">{{ featured.year }}</span>{% endif %}
           <span class="label">Owned</span>
         </div>
@@ -23,7 +23,7 @@
       </div>
     {% endif %}
   {% endif %}
-  <div class="title_bar">
+</div>
+<div class="title_bar">
     <span class="title">BoardGameGeek</span>
   </div>
-</div>

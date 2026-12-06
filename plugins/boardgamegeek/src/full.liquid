@@ -6,9 +6,7 @@
       <span class="label label--small">{{ error | truncate: 90 }}</span>
     </div>
   {% else %}
-    <div class="title_bar">
-      <span class="title">BoardGameGeek · @{{ username }}</span>
-    </div>
+
 
     <div class="item">
       <span class="label">Latest Plays</span>
@@ -16,12 +14,12 @@
     {% for p in plays limit:5 %}
       <div class="item">
         <div class="columns">
-          <div class="column" style="width: 64px">
-            {% if p.image %}<img class="image image-cover image-dither rounded" src="{{ p.image }}" />{% endif %}
+          <div class="column" style="flex: 0 0 64px; width: 64px">
+            {% if p.image %}<img class="image image--cover image-dither rounded w--full aspect--2/3" src="{{ p.image }}" />{% endif %}
           </div>
-          <div class="column w--full">
+          <div class="column w--full gap--none">
             <span class="value value--medium">{{ p.name }}</span>
-            <div class="meta">
+            <div class="flex flex--row flex--wrap gap--small">
               <span class="label">{{ p.date }}</span>
               {% if p.year %}<span class="label">{{ p.year }}</span>{% endif %}
             </div>
@@ -38,12 +36,12 @@
       </div>
       <div class="item">
         <div class="columns">
-          <div class="column" style="width: 64px">
-            {% if featured.image %}<img class="image image-cover image-dither rounded" src="{{ featured.image }}" />{% endif %}
+          <div class="column" style="flex: 0 0 64px; width: 64px">
+            {% if featured.image %}<img class="image image--cover image-dither rounded w--full aspect--2/3" src="{{ featured.image }}" />{% endif %}
           </div>
-          <div class="column w--full">
+          <div class="column w--full gap--none">
             <span class="value value--medium lg:value--large">{{ featured.name }}</span>
-            <div class="meta">
+            <div class="flex flex--row flex--wrap gap--small">
               {% if featured.year %}<span class="label">{{ featured.year }}</span>{% endif %}
               {% if featured.rating %}<span class="label">★ {{ featured.rating }}</span>{% endif %}
             </div>
@@ -53,3 +51,6 @@
     {% endif %}
   {% endif %}
 </div>
+<div class="title_bar">
+      <span class="title">BoardGameGeek · @{{ username }}</span>
+    </div>

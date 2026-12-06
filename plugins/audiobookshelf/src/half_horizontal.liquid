@@ -12,8 +12,8 @@
     </div>
   {% else %}
     <div class="columns">
-      <div class="column">
-        {% if cover %}<img class="image image-cover image-dither rounded" src="{{ cover }}" />{% endif %}
+      <div class="column" style="flex: 0 0 96px; width: 96px">
+        {% if cover %}<img class="image image--cover image-dither rounded w--full aspect--2/3" src="{{ cover }}" />{% endif %}
       </div>
       <div class="column w--full">
         <span class="value value--medium lg:value--large">{{ title }}</span>
@@ -26,7 +26,7 @@
       </div>
     </div>
   {% endif %}
-  <div class="title_bar">
+</div>
+<div class="title_bar">
     <span class="title">Currently Listening</span>
   </div>
-</div>

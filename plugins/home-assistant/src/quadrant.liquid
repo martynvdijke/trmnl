@@ -21,16 +21,20 @@
       </div>
     {% else %}
       <div class="item">
-        <span class="value value--medium">{{ total }}</span>
-        <span class="label">entities · {{ lights_on }} lights on</span>
+        <div class="flex flex--col">
+          <span class="value value--medium">{{ total }}</span>
+          <span class="label">entities · {{ lights_on }} lights on</span>
+        </div>
       </div>
       <div class="item">
-        <span class="value value--small">{{ counts.light }} light</span>
-        <span class="label">{{ counts.sensor }} sensor</span>
+        <div class="flex flex--row gap--small">
+          <span class="value value--small">{{ counts.light }} light</span>
+          <span class="value value--small">{{ counts.sensor }} sensor</span>
+        </div>
       </div>
     {% endif %}
   {% endif %}
-  <div class="title_bar">
+</div>
+<div class="title_bar">
     <span class="title">Home Assistant</span>
   </div>
-</div>

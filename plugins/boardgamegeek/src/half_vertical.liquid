@@ -8,13 +8,13 @@
   {% else %}
     {% if featured and featured.image %}
       <div class="item">
-        <img class="image image-cover image-dither rounded" src="{{ featured.image }}" />
+        <img class="image image--cover image-dither rounded w--full aspect--3/2" src="{{ featured.image }}" />
       </div>
     {% endif %}
     {% if featured %}
       <div class="item">
         <span class="value value--medium lg:value--large">{{ featured.name }}</span>
-        <div class="meta">
+        <div class="flex flex--row flex--wrap gap--small">
           {% if featured.year %}<span class="label">{{ featured.year }}</span>{% endif %}
           {% if featured.rating %}<span class="label">★ {{ featured.rating }}</span>{% endif %}
           <span class="label">Owned</span>
@@ -30,7 +30,7 @@
       </div>
     {% endfor %}
   {% endif %}
-  <div class="title_bar">
+</div>
+<div class="title_bar">
     <span class="title">@{{ username }}</span>
   </div>
-</div>

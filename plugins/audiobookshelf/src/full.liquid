@@ -14,17 +14,17 @@
   {% else %}
     <div class="item">
       <div class="columns">
-        <div class="column">
-          {% if cover %}<img class="image image-cover image-dither rounded" src="{{ cover }}" />{% endif %}
+        <div class="column" style="flex: 0 0 64px; width: 64px">
+          {% if cover %}<img class="image image--cover image-dither rounded w--full aspect--2/3" src="{{ cover }}" />{% endif %}
         </div>
-        <div class="column w--full">
+        <div class="column w--full gap--none">
           <span class="value value--medium lg:value--large">{{ title }}</span>
           {% if author %}<span class="label">{{ author }}</span>{% endif %}
-          <div class="meta">
+          <div class="flex flex--row flex--wrap gap--small">
             {% if is_active %}<span class="label">Playing</span>{% else %}<span class="label">Paused</span>{% endif %}
           </div>
           {% if duration > 0 %}
-            <div class="meta">
+            <div class="flex flex--row flex--wrap gap--small">
               <span class="label">{{ current_time }} / {{ duration }} min</span>
             </div>
             <div class="bar grow">
@@ -35,7 +35,7 @@
       </div>
     </div>
   {% endif %}
-  <div class="title_bar">
+</div>
+<div class="title_bar">
     <span class="title">Currently Listening</span>
   </div>
-</div>

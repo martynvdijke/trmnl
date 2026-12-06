@@ -15,11 +15,11 @@
     <div class="item">
       <span class="value value--medium">{{ p.title }}</span>
       {% if p.subtitle %}<span class="label">{{ p.subtitle }}</span>{% endif %}
-      <div class="meta">
+      <div class="flex flex--row flex--wrap gap--small">
         {% if p.user %}<span class="label">{{ p.user }}</span>{% endif %}
       </div>
       {% if p.runtime_min > 0 %}
-        <div class="meta">
+        <div class="flex flex--row flex--wrap gap--small">
           <span class="label">{{ p.position_min }} / {{ p.runtime_min }} min</span>
         </div>
         <div class="bar grow">
@@ -28,7 +28,7 @@
       {% endif %}
     </div>
   {% endif %}
-  <div class="title_bar">
+</div>
+<div class="title_bar">
     <span class="title">Now Playing</span>
   </div>
-</div>

@@ -10,18 +10,20 @@
   </div>
 </div>
 {% else %}
+
 <div class="layout layout--col gap--small">
-  <div class="title_bar">
-    <div class="title">Booklore</div>
-  </div>
+
   <div class="item">
     <div class="content">
       <div class="value value--medium">{{ total_books }}</div>
       <div class="label label--small">books</div>
       {% if reading_count > 0 %}
-      <div class="meta">{{ reading_count }} reading</div>
+      <div class="flex flex--row flex--wrap gap--small">{{ reading_count }} reading</div>
       {% endif %}
     </div>
   </div>
 </div>
 {% endif %}
+<div class="title_bar">
+    <span class="title">Booklore</span>
+  </div>

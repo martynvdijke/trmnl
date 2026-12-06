@@ -3,7 +3,7 @@
 <div class="layout layout--col gap--small">
   <div class="item">
     <div class="content">
-      <div class="meta">Nginx Proxy Manager</div>
+      <div class="flex flex--row flex--wrap gap--small">Nginx Proxy Manager</div>
       <span class="value value--small">Not connected</span>
       <span class="label">Check the URL and API key in this plugin's settings.</span>
       <span class="label label--small">{{ error | truncate: 90 }}</span>
@@ -11,11 +11,9 @@
   </div>
 </div>
 {% else %}
+
 <div class="layout layout--col gap--small">
-  <div class="title_bar">
-    <div class="title">Nginx Proxy Manager</div>
-    <div class="meta">{{ count }} {% if count == 1 %}cert{% else %}certs{% endif %}</div>
-  </div>
+
   {% if expiring_soon_count > 0 %}
   <div class="item">
     <div class="content">
@@ -36,7 +34,7 @@
       {% for c in certs limit: 5 %}
       <div class="flex flex--row flex--between flex--center-y">
         <div class="value value--small">{{ c.domain }}</div>
-        <div class="meta">{{ c.days_left }}d</div>
+        <div class="flex flex--row flex--wrap gap--small">{{ c.days_left }}d</div>
       </div>
       {% unless forloop.last %}<div class="hr"></div>{% endunless %}
       {% endfor %}
@@ -46,3 +44,7 @@
   {% endif %}
 </div>
 {% endif %}
+<div class="title_bar">
+    <span class="title">Nginx Proxy Manager</span>
+    <span class="label">{{ count }} {% if count == 1 %}cert{% else %}certs{% endif %}</span>
+  </div>

@@ -15,20 +15,20 @@
     {% for p in playing %}
       <div class="item">
         <div class="columns">
-          <div class="column">
-            {% if p.poster %}<img class="image image-cover image-dither rounded" src="{{ p.poster }}" />{% endif %}
+          <div class="column" style="flex: 0 0 56px; width: 56px">
+            {% if p.poster %}<img class="image image--cover image-dither rounded w--full aspect--2/3" src="{{ p.poster }}" />{% endif %}
           </div>
-          <div class="column w--full">
+          <div class="column w--full gap--none">
             <span class="value value--medium lg:value--large">{{ p.title }}</span>
             {% if p.subtitle %}<span class="label">{{ p.subtitle }}</span>{% endif %}
-            <div class="meta">
+            <div class="flex flex--row flex--wrap gap--small">
               {% if p.user %}<span class="label">{{ p.user }}</span>{% endif %}
               {% if p.device %}<span class="label">{{ p.device }}</span>{% endif %}
               {% if p.paused %}<span class="label">Paused</span>{% endif %}
               {% if p.transcoding %}<span class="label">Transcoding</span>{% endif %}
             </div>
             {% if p.runtime_min > 0 %}
-              <div class="meta">
+              <div class="flex flex--row flex--wrap gap--small">
                 <span class="label">{{ p.position_min }} / {{ p.runtime_min }} min</span>
               </div>
               <div class="bar grow">
@@ -41,7 +41,7 @@
       {% unless forloop.last %}<div class="hr"></div>{% endunless %}
     {% endfor %}
   {% endif %}
-  <div class="title_bar">
+</div>
+<div class="title_bar">
     <span class="title">Now Playing · {{ count }} active</span>
   </div>
-</div>

@@ -3,7 +3,7 @@
 <div class="layout layout--col gap--small">
   <div class="item">
     <div class="content">
-      <div class="meta">FreshRSS</div>
+      <div class="flex flex--row flex--wrap gap--small">FreshRSS</div>
       <span class="value value--small">Not connected</span>
       <span class="label">Check the URL and API key in this plugin's settings.</span>
       <span class="label label--small">{{ error | truncate: 90 }}</span>
@@ -11,11 +11,9 @@
   </div>
 </div>
 {% else %}
+
 <div class="layout layout--col gap--small">
-  <div class="title_bar">
-    <div class="title">FreshRSS</div>
-    <div class="meta">{{ feeds }} feeds</div>
-  </div>
+
   <div class="item">
     <div class="content">
       <div class="value value--large">{{ unread }}</div>
@@ -24,3 +22,7 @@
   </div>
 </div>
 {% endif %}
+<div class="title_bar">
+    <span class="title">FreshRSS</span>
+    <span class="label">{{ feeds }} feeds</span>
+  </div>

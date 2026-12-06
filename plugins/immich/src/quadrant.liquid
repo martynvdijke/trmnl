@@ -9,11 +9,11 @@
   {% assign image_url = image %}
   {% unless image contains '://' %}{% assign image_url = trmnl.plugin_settings.custom_fields_values.url | append: image %}{% endunless %}
     <div class="item">
-      <img class="image image-cover image-dither rounded" src="{{ image_url }}" />
+      <img class="image image--cover image-dither rounded w--full h--24" src="{{ image_url }}" />
     </div>
     <div class="item">
       <span class="value value--small lg:value--medium">{{ title }}</span>
-      <div class="meta">
+      <div class="flex flex--row flex--wrap gap--small">
         {% if date %}<span class="label">{{ date | date: "%b %d, %Y" }}</span>{% endif %}
         {% if make or model %}<span class="label">{{ make }} {{ model }}</span>{% endif %}
       </div>
@@ -26,7 +26,7 @@
       </div>
     </div>
   {% endif %}
-  <div class="title_bar">
+</div>
+<div class="title_bar">
     <span class="title">Photo of the Day</span>
   </div>
-</div>
