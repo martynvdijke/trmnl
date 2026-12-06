@@ -3,7 +3,9 @@
 <div class="layout layout--col gap--small">
   <div class="item">
     <div class="content">
-      <div class="value value--small">{{ error }}</div>
+      <span class="value value--small">Not connected</span>
+      <span class="label">Check the URL and API key in this plugin's settings.</span>
+      <span class="label label--small">{{ error | truncate: 90 }}</span>
     </div>
   </div>
 </div>
@@ -11,7 +13,6 @@
 <div class="layout layout--col gap--small">
   <div class="title_bar">
     <div class="title">FreshRSS</div>
-    <div class="meta">{{ unread }}</div>
   </div>
   <div class="item">
     <div class="content">

@@ -2,14 +2,16 @@
 <div class="layout layout--row layout--stretch gap">
   {% if error %}
     <div class="item">
-      <span class="value value--medium">{{ error }}</span>
+      <span class="value value--small">Not connected</span>
+      <span class="label">Check the URL and API key in this plugin's settings.</span>
+      <span class="label label--small">{{ error | truncate: 90 }}</span>
     </div>
   {% else %}
     {% if mode == "entities" %}
       {% for item in items limit: 3 %}
         <div class="item">
           <span class="value value--small">{{ item.name }}</span>
-          <span class="label">{{ item.state }}{{ item.unit }}</span>
+          <span class="label">{{ item.state }}{% if item.unit != blank %} {{ item.unit }}{% endif %}</span>
         </div>
       {% endfor %}
       {% if items.size == 0 %}

@@ -2,7 +2,9 @@
 <div class="layout layout--row layout--stretch gap">
   {% if error %}
     <div class="item">
-      <span class="value value--medium">{{ error }}</span>
+      <span class="value value--small">Not connected</span>
+      <span class="label">Check the URL and API key in this plugin's settings.</span>
+      <span class="label label--small">{{ error | truncate: 90 }}</span>
     </div>
   {% elsif count == 0 %}
     <div class="item">

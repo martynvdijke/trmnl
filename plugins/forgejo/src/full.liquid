@@ -2,7 +2,9 @@
 <div class="layout layout--col layout--stretch gap">
   {% if error %}
     <div class="item">
-      <span class="value value--medium">{{ error }}</span>
+      <span class="value value--small">Not connected</span>
+      <span class="label">Check the URL and API key in this plugin's settings.</span>
+      <span class="label label--small">{{ error | truncate: 90 }}</span>
     </div>
   {% else %}
     <div class="item">
@@ -29,13 +31,14 @@
     <div class="hr"></div>
     <div class="item">
       <span class="label label--small">Pull Requests</span>
-      {% for p in prs %}
+      {% for p in prs limit: 5 %}
         <div class="flex flex--row flex--between w--full">
           <span class="value value--small">{{ p.title }}</span>
           <span class="label">{{ p.repo }}</span>
         </div>
         {% unless forloop.last %}<div class="hr"></div>{% endunless %}
       {% endfor %}
+      {% if prs.size > 5 %}<span class="label label--small">+ {{ prs.size | minus: 5 }} more</span>{% endif %}
     </div>
   {% endif %}
   <div class="title_bar">

@@ -38,7 +38,7 @@ custom_fields:
   help_text: Please include the protocol (e.g. http or https)
 - keyname: api_key
   name: Booklore API Key
-  field_type: text
+  field_type: password
   description: API key for your Booklore instance
   placeholder: Your Booklore API key
   help_text: 'Create one in Booklore: Settings > API'

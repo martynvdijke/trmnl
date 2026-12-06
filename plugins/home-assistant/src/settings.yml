@@ -38,7 +38,7 @@ custom_fields:
   help_text: Please include the protocol (e.g. http or https)
 - keyname: token
   name: Long-Lived Access Token
-  field_type: text
+  field_type: password
   description: Home Assistant long-lived access token
   placeholder: eyJhbGciOi...
   help_text: "Create in Home Assistant: Profile > Security > Long-Lived Access Tokens"

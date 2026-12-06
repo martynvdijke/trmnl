@@ -38,7 +38,7 @@ custom_fields:
   help_text: Please include the protocol (e.g. http or https)
 - keyname: api_token
   name: API Token
-  field_type: text
+  field_type: password
   description: Paperless-ngx API token
   placeholder: ""
   help_text: "Create in Paperless-ngx: Admin > Users & Tokens"

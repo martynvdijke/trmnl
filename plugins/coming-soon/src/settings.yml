@@ -38,7 +38,7 @@ custom_fields:
   help_text: Please include the protocol (e.g. http or https). Works with both Sonarr and Radarr.
 - keyname: api_key
   name: API Key
-  field_type: text
+  field_type: password
   description: API key for your Sonarr or Radarr server
   placeholder: Your API key
   help_text: 'Create one in Sonarr/Radarr: Settings > General > API Key'

@@ -38,7 +38,7 @@ custom_fields:
   help_text: Please include the protocol (e.g. http or https)
 - keyname: api_key
   name: Jellyfin API Key
-  field_type: text
+  field_type: password
   description: API key for your Jellyfin server
   placeholder: Your Jellyfin API key
   help_text: 'Create one in Jellyfin: Dashboard > API Keys. An admin key is recommended so all sessions are visible.'

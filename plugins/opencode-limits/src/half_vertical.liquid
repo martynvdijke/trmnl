@@ -4,9 +4,9 @@
     {% render "lm_notice" with title: "Not connected", body: error %}
   {%- elsif has_data -%}
     <div class="grid grid--cols-3 portrait:grid--cols-1 gap--small">
-      {% render "lm_metric" with value: limits[0].percent, label: limits[0].label, sub: limits[0].resets_in, value_suffix: "%", value_class: "value--small lg:value--large", sub_class: "hidden lg:inline-flex" %}
-      {% render "lm_metric" with value: limits[1].percent, label: limits[1].label, sub: limits[1].resets_in, value_suffix: "%", value_class: "value--small lg:value--large", sub_class: "hidden lg:inline-flex" %}
-      {% render "lm_metric" with value: limits[2].percent, label: limits[2].label, sub: limits[2].resets_in, value_suffix: "%", value_class: "value--small lg:value--large", sub_class: "hidden lg:inline-flex" %}
+      {% for limit in limits limit: 3 %}
+        {% render "lm_metric" with value: limit.percent, label: limit.label, sub: limit.resets_in, value_suffix: "%", value_class: "value--small lg:value--large", sub_class: "hidden lg:inline-flex"  %}
+      {% endfor %}
     </div>
   {%- else -%}
     {% render "lm_notice" with title: "No data", body: "OpenCode Go returned no usage limits." %}

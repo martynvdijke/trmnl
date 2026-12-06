@@ -38,7 +38,7 @@ custom_fields:
   help_text: Please include the protocol (e.g. http or https)
 - keyname: api_key
   name: Forgejo API Token
-  field_type: text
+  field_type: password
   description: API token for your Forgejo instance
   placeholder: Your Forgejo API token
   help_text: 'Create one in Forgejo: Settings > Applications > Generate Token'

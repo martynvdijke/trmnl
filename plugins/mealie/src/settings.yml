@@ -37,7 +37,7 @@ custom_fields:
   placeholder: https://mealie.example.com
   help_text: Please include the protocol (e.g. http or https)
 - keyname: api_key
-  field_type: text
+  field_type: password
   name: Mealie API Key
   description: API token
   placeholder: Your Mealie API key

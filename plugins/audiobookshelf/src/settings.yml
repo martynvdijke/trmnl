@@ -38,7 +38,7 @@ custom_fields:
   help_text: Please include the protocol (e.g. http or https) and port
 - keyname: api_key
   name: Audiobookshelf API Key
-  field_type: text
+  field_type: password
   description: API key / token for your Audiobookshelf server
   placeholder: Your Audiobookshelf API token
   help_text: 'Create one in Audiobookshelf: Config > Users > API Tokens'

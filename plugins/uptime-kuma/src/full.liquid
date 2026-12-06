@@ -2,14 +2,16 @@
 <div class="layout layout--col layout--stretch gap">
   {% if error %}
     <div class="item">
-      <span class="value value--medium">{{ error }}</span>
+      <span class="value value--small">Not connected</span>
+      <span class="label">Check the URL and API key in this plugin's settings.</span>
+      <span class="label label--small">{{ error | truncate: 90 }}</span>
     </div>
   {% else %}
     <div class="item">
       <div class="flex flex--row flex--between w--full">
         <div class="flex flex--col">
           <span class="value value--large">{{ total }}</span>
-          <span class="label">monitors</span>
+          <span class="label">{% if total == 1 %}monitor{% else %}monitors{% endif %}</span>
         </div>
         <div class="flex flex--col">
           <span class="value value--large">{{ up }}</span>
@@ -25,13 +27,14 @@
       <div class="hr"></div>
       <div class="item">
         <span class="label label--small">Down</span>
-        {% for m in down_monitors %}
+        {% for m in down_monitors limit: 4 %}
           <div class="flex flex--row flex--between w--full">
             <span class="value value--small">{{ m.name }}</span>
             <span class="label">{{ m.message }}</span>
           </div>
           {% unless forloop.last %}<div class="hr"></div>{% endunless %}
         {% endfor %}
+        {% if down_monitors.size > 4 %}<span class="label label--small">+ {{ down_monitors.size | minus: 4 }} more</span>{% endif %}
       </div>
     {% endif %}
   {% endif %}

@@ -2,7 +2,9 @@
   {% if error %}
     <div class="item">
       <div class="content">
-        <span class="value value--medium">{{ error }}</span>
+        <span class="value value--small">Not connected</span>
+        <span class="label">Check the URL and API key in this plugin's settings.</span>
+        <span class="label label--small">{{ error | truncate: 90 }}</span>
       </div>
     </div>
   {% else %}
@@ -48,9 +50,9 @@
           {% endif %}
         </div>
       </div>
-      {% if server.licensed %}<span class="label label--small">Licensed</span>{% endif %}
+      {% if server.licensed %}<div class="item"><span class="label label--small">Licensed</span></div>{% endif %}
     {% elsif server.licensed %}
-      <span class="label label--small">Licensed</span>
+      <div class="item"><span class="label label--small">Licensed</span></div>
     {% endif %}
   {% endif %}
   <div class="title_bar">

@@ -2,12 +2,14 @@
 <div class="layout layout--col layout--stretch gap">
   {% if error %}
     <div class="item">
-      <span class="value value--small">{{ error }}</span>
+      <span class="value value--small">Not connected</span>
+      <span class="label">Check the URL and API key in this plugin's settings.</span>
+      <span class="label label--small">{{ error | truncate: 90 }}</span>
     </div>
   {% else %}
     <div class="item">
       <span class="value value--medium">{{ total }}</span>
-      <span class="label">drives · {{ failed_count }} failed</span>
+      <span class="label">{% if total == 1 %}drive{% else %}drives{% endif %} · {{ failed_count }} failed</span>
     </div>
     {% if failed_count > 0 %}
       <div class="item">

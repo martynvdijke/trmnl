@@ -1,19 +1,22 @@
 {% comment %}TRMNL fields: {{ url }} {{ client_id }} {{ client_secret }} {{ username }} {{ password }}{% endcomment %}
-{% if error %}
-<div class="layout layout--col gap--small">
-  <div class="item">
-    <div class="content">
-      <div class="value value--small">{{ error }}</div>
+<div class="layout layout--col layout--stretch gap">
+  {% if error %}
+    <div class="item">
+      <div class="content">
+        <span class="value value--small">Not connected</span>
+        <span class="label">Check the URL and API key in this plugin's settings.</span>
+        <span class="label label--small">{{ error | truncate: 90 }}</span>
+      </div>
     </div>
+  {% else %}
+    <div class="item">
+      <div class="content">
+        <div class="value value--medium">{{ unread }}</div>
+        <div class="label label--small">unread</div>
+      </div>
+    </div>
+  {% endif %}
+  <div class="title_bar">
+    <span class="title">Wallabag</span>
   </div>
 </div>
-{% else %}
-<div class="layout layout--col gap--small">
-  <div class="item">
-    <div class="content">
-      <div class="value value--medium">{{ unread }}</div>
-      <div class="label label--small">unread</div>
-    </div>
-  </div>
-</div>
-{% endif %}

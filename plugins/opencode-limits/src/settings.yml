@@ -31,7 +31,7 @@ oauth_expiry_strategy: ''
 oauth_fixed_expiry_ms: ''
 custom_fields:
 - keyname: api_key
-  field_type: text
+  field_type: password
   name: OpenCode Go API key
   description: API token
   placeholder: Your OpenCode Go API key

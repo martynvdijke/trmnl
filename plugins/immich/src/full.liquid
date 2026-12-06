@@ -1,11 +1,15 @@
 <div class="layout layout--col layout--stretch gap">
   {% if error %}
     <div class="item">
-      <span class="value value--medium">{{ error }}</span>
+      <span class="value value--small">Not connected</span>
+      <span class="label">Check the URL and API key in this plugin's settings.</span>
+      <span class="label label--small">{{ error | truncate: 90 }}</span>
     </div>
   {% elsif image %}
+  {% assign image_url = image %}
+  {% unless image contains '://' %}{% assign image_url = trmnl.plugin_settings.custom_fields_values.url | append: image %}{% endunless %}
     <div class="item">
-      <img class="image image-cover image-dither rounded" src="{{ trmnl.plugin_settings.custom_fields_values.url }}{{ image }}" />
+      <img class="image image-cover image-dither rounded" src="{{ image_url }}" />
     </div>
     <div class="item">
       <div class="content">
@@ -16,6 +20,13 @@
         {% if make or model %}<span class="label">{{ make }} {{ model }}</span>{% endif %}
         {% if city %}<span class="label">{{ city }}</span>{% endif %}
         {% if country %}<span class="label">{{ country }}</span>{% endif %}
+      </div>
+    </div>
+  {% else %}
+    <div class="item">
+      <div class="content">
+        <span class="value value--small">No photo today</span>
+        <span class="label">Check the Immich API key and album/person filters.</span>
       </div>
     </div>
   {% endif %}

@@ -38,7 +38,7 @@ custom_fields:
     help_text: 'Please include the protocol (e.g. http or https)'
   - keyname: api_key
     name: 'Immich API Key'
-    field_type: text
+    field_type: password
     description: 'API key for your Immich server'
     placeholder: 'Your Immich API key'
     help_text: 'Create one in Immich: Account Settings > API Keys'

@@ -2,7 +2,9 @@
 <div class="layout layout--col layout--stretch gap">
   {% if error %}
     <div class="item">
-      <span class="value value--medium">{{ error }}</span>
+      <span class="value value--small">Not connected</span>
+      <span class="label">Check the URL and API key in this plugin's settings.</span>
+      <span class="label label--small">{{ error | truncate: 90 }}</span>
     </div>
   {% elsif count == 0 %}
     <div class="item">
@@ -10,7 +12,7 @@
       <span class="label">No releases in the next {{ window_days }} days</span>
     </div>
   {% else %}
-    {% for it in items %}
+    {% for it in items limit: 4 %}
       <div class="item">
         <div class="columns">
           <div class="column">
@@ -20,14 +22,16 @@
             <span class="value value--medium lg:value--large">{{ it.title }}</span>
             {% if it.subtitle %}<span class="label">{{ it.subtitle }}</span>{% endif %}
             <div class="meta">
-              <span class="label">{{ it.kind }}</span>
-              <span class="label">{{ it.air }}</span>
+              <span class="label">{{ it.kind }} · {{ it.air }}</span>
             </div>
           </div>
         </div>
       </div>
       {% unless forloop.last %}<div class="hr"></div>{% endunless %}
     {% endfor %}
+    {% if items.size > 4 %}
+      <span class="label label--small">+ {{ items.size | minus: 4 }} more</span>
+    {% endif %}
   {% endif %}
   <div class="title_bar">
     <span class="title">Coming Soon · {{ count }} in {{ window_days }}d</span>

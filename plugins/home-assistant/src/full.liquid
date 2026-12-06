@@ -2,7 +2,9 @@
 <div class="layout layout--col layout--stretch gap">
   {% if error %}
     <div class="item">
-      <span class="value value--medium">{{ error }}</span>
+      <span class="value value--small">Not connected</span>
+      <span class="label">Check the URL and API key in this plugin's settings.</span>
+      <span class="label label--small">{{ error | truncate: 90 }}</span>
     </div>
   {% else %}
     {% if mode == "entities" %}
@@ -11,7 +13,7 @@
         {% for item in items %}
           <div class="flex flex--row flex--between w--full">
             <span class="value value--small">{{ item.name }}</span>
-            <span class="label">{{ item.state }}{{ item.unit }}</span>
+            <span class="label">{{ item.state }}{% if item.unit != blank %} {{ item.unit }}{% endif %}</span>
           </div>
           {% unless forloop.last %}<div class="hr"></div>{% endunless %}
         {% endfor %}
@@ -38,19 +40,19 @@
         <div class="flex flex--row flex--between w--full">
           <div class="flex flex--col">
             <span class="value value--small">{{ counts.light }}</span>
-            <span class="label">light</span>
+            <span class="label">lights</span>
           </div>
           <div class="flex flex--col">
             <span class="value value--small">{{ counts.switch }}</span>
-            <span class="label">switch</span>
+            <span class="label">switches</span>
           </div>
           <div class="flex flex--col">
             <span class="value value--small">{{ counts.sensor }}</span>
-            <span class="label">sensor</span>
+            <span class="label">sensors</span>
           </div>
           <div class="flex flex--col">
             <span class="value value--small">{{ counts.binary_sensor }}</span>
-            <span class="label">binary_sensor</span>
+            <span class="label">binary sensors</span>
           </div>
           <div class="flex flex--col">
             <span class="value value--small">{{ counts.climate }}</span>
@@ -58,7 +60,7 @@
           </div>
           <div class="flex flex--col">
             <span class="value value--small">{{ counts.media_player }}</span>
-            <span class="label">media_player</span>
+            <span class="label">media players</span>
           </div>
         </div>
       </div>

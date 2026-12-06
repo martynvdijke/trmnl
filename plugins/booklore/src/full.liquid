@@ -4,7 +4,9 @@
   <div class="item">
     <div class="content">
       <div class="meta">Booklore</div>
-      <div class="value value--small">{{ error }}</div>
+      <span class="value value--small">Not connected</span>
+      <span class="label">Check the URL and API key in this plugin's settings.</span>
+      <span class="label label--small">{{ error | truncate: 90 }}</span>
     </div>
   </div>
 </div>

@@ -37,7 +37,7 @@ custom_fields:
   placeholder: https://opencode.example.com
   help_text: Please include the protocol (e.g. http or https)
 - keyname: api_key
-  field_type: text
+  field_type: password
   name: OpenCode server password
   description: API token
   placeholder: Your OpenCode server password
