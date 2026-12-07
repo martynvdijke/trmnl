@@ -1,3 +1,11 @@
+## [1.8.1](https://github.com/martynvdijke/trmnl/compare/v1.8.0...v1.8.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* **opencode-usage:** address trmy review for publication ([bd0522a](https://github.com/martynvdijke/trmnl/commit/bd0522a30c02af75fbd34db2d7d6156cda947b00))
+* **opencode-usage:** keep timezone override compatible ([77462b7](https://github.com/martynvdijke/trmnl/commit/77462b71a8625132881a506cb5ae362bb61a39b6))
+
 # [1.8.0](https://github.com/martynvdijke/trmnl/compare/v1.7.0...v1.8.0) (2026-12-07)
 
 
