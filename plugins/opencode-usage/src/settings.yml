@@ -46,7 +46,7 @@ custom_fields:
   name: About This Plugin
   category: programming
   field_type: author_bio
-  description: I run a self-hosted OpenCode server and wanted its coding activity to be visible at a glance, so this Recipe turns the server's session data into a compact e-ink dashboard. It shows today's tokens and cost, rolling 7-day and 30-day totals, an all-time token counter, and a chart of recent usage. Point it at your own OpenCode address, add the server password if you use one, and choose your timezone. No data is sent anywhere except between your OpenCode server and TRMNL. Built for developers who like a calm, always-on view of what their assistant has been doing. Source and setup notes are on GitHub.
+  description: I run a self-hosted OpenCode server and wanted its coding activity to be visible at a glance, so this Recipe turns the server's session data into a compact e-ink dashboard. It shows today's tokens and cost, rolling 7-day and 30-day totals, an all-time token counter, and a chart of recent usage. Point it at your own OpenCode address and add the server password if you use one. No data is sent anywhere except between your OpenCode server and TRMNL. Built for developers who like a calm, always-on view of what their assistant has been doing. Source and setup notes are on GitHub.
   github_url: https://github.com/martynvdijke/trmnl
   learn_more_url: https://github.com/martynvdijke/trmnl
   email_address: martyn@vandijke.xyz
