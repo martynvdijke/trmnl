@@ -1,3 +1,10 @@
+## [1.8.2](https://github.com/martynvdijke/trmnl/compare/v1.8.1...v1.8.2) (2026-12-07)
+
+
+### Bug Fixes
+
+* **plugins:** address trmy layout feedback for OpenCode and Immich ([4b30576](https://github.com/martynvdijke/trmnl/commit/4b305769c3ddc22e085f9cf9c473b3d582cb22f6))
+
 ## [1.8.1](https://github.com/martynvdijke/trmnl/compare/v1.8.0...v1.8.1) (2026-12-07)
 
 
