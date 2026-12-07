@@ -1,3 +1,10 @@
+## [1.8.3](https://github.com/martynvdijke/trmnl/compare/v1.8.2...v1.8.3) (2026-12-07)
+
+
+### Bug Fixes
+
+* **immich-stats:** anonymize storage-by-user labels ([157c20c](https://github.com/martynvdijke/trmnl/commit/157c20c6e0fa3be1a218926f9f832c23ab346d59))
+
 ## [1.8.2](https://github.com/martynvdijke/trmnl/compare/v1.8.1...v1.8.2) (2026-12-07)
 
 
