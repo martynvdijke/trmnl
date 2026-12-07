@@ -1,3 +1,10 @@
+## [1.8.6](https://github.com/martynvdijke/trmnl/compare/v1.8.5...v1.8.6) (2026-12-07)
+
+
+### Bug Fixes
+
+* **opencode-usage:** encode Basic auth for recipe installers ([b86b716](https://github.com/martynvdijke/trmnl/commit/b86b716a9a64ab0eb537d85be00488be5e1d1d67))
+
 ## [1.8.5](https://github.com/martynvdijke/trmnl/compare/v1.8.4...v1.8.5) (2026-12-07)
 
 
