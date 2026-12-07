@@ -44,9 +44,9 @@ custom_fields:
   help_text: "Create in Paperless-ngx: Admin > Users & Tokens"
 - keyname: bio
   name: About This Plugin
-  category: entertainment
+  category: productivity
   field_type: author_bio
-  description: Shows Paperless-ngx inbox and library document counts and recent documents.
+  description: I run Paperless-ngx for household documents and wanted the inbox to be visible without opening the admin UI, so this Recipe shows document counts and recent additions on e-ink. It displays inbox size, total documents, storage use, and a short list of recently added items depending on the layout, with clear empty and error states. Add your Paperless URL and an API token with read access. The plugin is read-only and never edits, tags, or deletes documents. It is useful for keeping paperwork moving instead of letting the inbox grow unnoticed. The screen is deliberately simple and readable at a distance. Source and setup notes are on GitHub.
   github_url: https://github.com/martynvdijke/trmnl
   learn_more_url: https://github.com/martynvdijke/trmnl
   email_address: martyn@vandijke.xyz

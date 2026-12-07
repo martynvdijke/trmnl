@@ -46,7 +46,7 @@ custom_fields:
   name: About This Plugin
   category: entertainment
   field_type: author_bio
-  description: I am running Audiobookshelf, this shows what I am currently listening to on my trmnl.
+  description: I listen to audiobooks through a self-hosted Audiobookshelf server and like seeing the current book on a wall display without reaching for a phone. This Recipe reads your Audiobookshelf sessions endpoint and shows the active title, author, cover, progress bar, and time listened, with a quiet empty state when nothing is playing. Add your server URL and an API token from Audiobookshelf; the token is stored encrypted by TRMNL. It is read-only and never changes your library or playback position. The layout works full-screen, half-horizontal, or in a playlist quadrant. It also shows how far through the book you are, so a long listen feels like progress. Source and setup notes are on GitHub.
   github_url: https://github.com/martynvdijke/trmnl
   learn_more_url: https://github.com/martynvdijke/trmnl
   email_address: martyn@vandijke.xyz

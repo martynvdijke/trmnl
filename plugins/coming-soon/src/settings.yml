@@ -46,7 +46,7 @@ custom_fields:
   name: About This Plugin
   category: entertainment
   field_type: author_bio
-  description: I run Sonarr and Radarr, this shows what is releasing in the next two weeks with poster art.
+  description: I run Sonarr and Radarr and kept missing releases because the calendar lived in another tab, so this Recipe puts the next two weeks on e-ink. It shows upcoming movies and episodes with poster art, release kind, and air date, plus a count of what is coming. Add your Sonarr or Radarr URL and API key; the plugin reads the calendar endpoint only. It handles an empty calendar and an unreachable server with clear states instead of blank screens. The full layout lists several releases, while the smaller layouts focus on the next one. Useful for households that plan viewing around releases. Source and setup notes are on GitHub.
   github_url: https://github.com/martynvdijke/trmnl
   learn_more_url: https://github.com/martynvdijke/trmnl
   email_address: martyn@vandijke.xyz

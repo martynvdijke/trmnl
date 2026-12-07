@@ -62,9 +62,9 @@ custom_fields:
   help_text: Stored securely and only sent to your Wallabag instance
 - keyname: bio
   name: About This Plugin
-  category: entertainment
+  category: news
   field_type: author_bio
-  description: I save articles in Wallabag, this shows how many are unread.
+  description: I save long reads in Wallabag and wanted the backlog to be visible without turning into another scrolling habit, so this Recipe shows unread articles on e-ink. It displays the unread count, recent saved titles, and reading-time hints depending on the layout, with an explicit empty state when the queue is clear. Add your Wallabag URL and API credentials; the plugin only reads entries and never archives or deletes them. The design is intentionally quiet and works in full, half, and quadrant slots. It is useful for people who save articles during the week and want a gentle reminder to read them. Source and setup notes are on GitHub.
   github_url: https://github.com/martynvdijke/trmnl
   learn_more_url: https://github.com/martynvdijke/trmnl
   email_address: martyn@vandijke.xyz

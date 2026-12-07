@@ -44,9 +44,9 @@ custom_fields:
   help_text: 'Create one in Mealie: User Settings > API Tokens'
 - keyname: bio
   name: About This Plugin
-  category: entertainment
+  category: life
   field_type: author_bio
-  description: I am running a Mealie instance, this shows a random recipe of the day on my trmnl.
+  description: I plan meals in a self-hosted Mealie instance and wanted dinner to be visible in the kitchen without opening an app, so this Recipe presents a random recipe of the day. It shows the recipe name, image, total and prep times, servings, a short ingredient list, and the first instruction steps, with overflow counts when there is more. Add your Mealie URL and API token; the plugin only reads recipes. It is a gentle prompt for meal planning and works well in full or half layouts. The layout avoids tiny text and keeps the recipe title and image dominant. Source and setup notes are on GitHub.
   github_url: https://github.com/martynvdijke/trmnl
   learn_more_url: https://github.com/martynvdijke/trmnl
   email_address: martyn@vandijke.xyz

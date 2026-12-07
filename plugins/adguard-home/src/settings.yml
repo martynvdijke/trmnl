@@ -50,9 +50,9 @@ custom_fields:
   help_text: Stored locally and sent only to your AdGuard server
 - keyname: bio
   name: About This Plugin
-  category: entertainment
+  category: analytics
   field_type: author_bio
-  description: I run AdGuard Home for network-wide blocking, this shows today's query and block stats.
+  description: I run AdGuard Home as my network-wide DNS filter and wanted a calm summary instead of another dashboard tab, so this Recipe puts the essentials on e-ink. It shows today's DNS query and blocked-request totals, the block percentage, and related statistics depending on the layout. Point it at your own AdGuard Home address; no cloud account is involved. The plugin is read-only and only requests the statistics endpoint you already expose locally. It is useful for homelab owners who want to confirm filtering is working or spot a noisy client. The screen is designed to be readable at a distance and to avoid dense charts. Setup notes and source are on GitHub.
   github_url: https://github.com/martynvdijke/trmnl
   learn_more_url: https://github.com/martynvdijke/trmnl
   email_address: martyn@vandijke.xyz

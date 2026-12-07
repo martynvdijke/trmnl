@@ -44,9 +44,9 @@ custom_fields:
   help_text: 'Create one in Forgejo: Settings > Applications > Generate Token'
 - keyname: bio
   name: About This Plugin
-  category: entertainment
+  category: programming
   field_type: author_bio
-  description: I am running Forgejo, this shows my open PRs, issues and CI status on my trmnl.
+  description: I host code on Forgejo and wanted pull requests, issues, and CI health visible without another browser tab, so this Recipe turns the Forgejo API into a compact developer dashboard. It shows open PRs, open issues, running CI jobs, the last CI result, and a short list of recent pull requests, with overflow counts when there are more. Add your Forgejo URL and a personal access token with read access. The plugin is read-only and never comments, merges, or changes repository state. It is useful for solo maintainers and small teams who want a calm status check on the wall. Source and setup notes are on GitHub.
   github_url: https://github.com/martynvdijke/trmnl
   learn_more_url: https://github.com/martynvdijke/trmnl
   email_address: martyn@vandijke.xyz

@@ -44,9 +44,9 @@ custom_fields:
   help_text: "Create in changedetection.io: Settings > API Keys"
 - keyname: bio
   name: About This Plugin
-  category: entertainment
+  category: productivity
   field_type: author_bio
-  description: I use changedetection.io to monitor websites, this shows which watched pages have changed.
+  description: I use changedetection.io to watch pages that matter, from product restocks to documentation and local notices, and wanted the results somewhere visible. This Recipe reads your watch list and shows which pages changed, when they were last checked, and a compact count by state, with an explicit error view when the server cannot be reached. Add your changedetection.io URL and API key; it only reads watch metadata and never edits or deletes watches. The layout highlights recent changes without dumping raw diffs onto a slow e-ink screen. It is useful for anyone who monitors sites but does not want another inbox. Source and setup notes are on GitHub.
   github_url: https://github.com/martynvdijke/trmnl
   learn_more_url: https://github.com/martynvdijke/trmnl
   email_address: martyn@vandijke.xyz

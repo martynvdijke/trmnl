@@ -44,9 +44,9 @@ custom_fields:
   help_text: 'Find it in Uptime Kuma: Status Page > your page > slug'
 - keyname: bio
   name: About This Plugin
-  category: entertainment
+  category: analytics
   field_type: author_bio
-  description: I run Uptime Kuma to monitor my services, this shows which monitors are currently down.
+  description: I monitor services with Uptime Kuma and wanted outages visible in the room rather than only in notifications, so this Recipe puts status-page health on e-ink. It shows up and down monitor counts, the monitors currently down, response times, and heartbeat state depending on the layout, with a clear error view if the status page cannot be loaded. Add your Uptime Kuma URL and status-page slug; the plugin reads the public status-page endpoint. It never changes monitor configuration. The screen favours obvious down states and recent incidents over dense charts. Useful for home labs and small teams that want passive situational awareness. Source and setup notes are on GitHub.
   github_url: https://github.com/martynvdijke/trmnl
   learn_more_url: https://github.com/martynvdijke/trmnl
   email_address: martyn@vandijke.xyz

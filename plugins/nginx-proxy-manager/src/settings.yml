@@ -50,9 +50,9 @@ custom_fields:
   help_text: Stored securely and only sent to your NPM instance
 - keyname: bio
   name: About This Plugin
-  category: entertainment
+  category: productivity
   field_type: author_bio
-  description: I run Nginx Proxy Manager, this shows my SSL certificate expiry at a glance.
+  description: I run Nginx Proxy Manager for my homelab and kept forgetting certificate renewals, so this Recipe puts SSL expiry on e-ink. It lists certificates with days remaining, highlights anything expiring within thirty days, and shows a count in the title bar, with a clear error state when the API cannot be reached. Add your Nginx Proxy Manager URL and login; the plugin reads certificates and expiry data only. It never renews, deletes, or edits a certificate. The full layout shows several certificates while smaller layouts focus on the nearest expiry. Useful for anyone terminating TLS at home and wanting fewer surprise outages. Source and setup notes are on GitHub.
   github_url: https://github.com/martynvdijke/trmnl
   learn_more_url: https://github.com/martynvdijke/trmnl
   email_address: martyn@vandijke.xyz

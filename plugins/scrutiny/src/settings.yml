@@ -38,9 +38,9 @@ custom_fields:
   help_text: Please include the protocol (e.g. http or https) and port
 - keyname: bio
   name: About This Plugin
-  category: entertainment
+  category: analytics
   field_type: author_bio
-  description: I am running Scrutiny to monitor my drives, this shows their SMART health on my trmnl.
+  description: I run Scrutiny to watch SMART health across my drives and wanted failures to be impossible to ignore, so this Recipe summarises drive status on e-ink. It shows the number of drives, temperature and health indicators, and any drives with warnings, with a clear error state when the API cannot be reached. Add your Scrutiny URL; the plugin reads the summary endpoint only. It never runs tests or changes drive configuration. The layout highlights problems rather than burying them in a table, so a failing disk stands out at a glance. Useful for homelab owners with several disks and no desire to check dashboards daily. Source and setup notes are on GitHub.
   github_url: https://github.com/martynvdijke/trmnl
   learn_more_url: https://github.com/martynvdijke/trmnl
   email_address: martyn@vandijke.xyz

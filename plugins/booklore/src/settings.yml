@@ -44,9 +44,9 @@ custom_fields:
   help_text: 'Create one in Booklore: Settings > API'
 - keyname: bio
   name: About This Plugin
-  category: entertainment
+  category: education
   field_type: author_bio
-  description: I manage my books in Booklore, this shows my library size and what I am reading.
+  description: I keep my personal library in Booklore and wanted reading progress to be visible without opening the web app, so this Recipe turns the library into a compact e-ink reading card. It shows the number of books, how many are in progress, the current titles, authors, and progress bars, with a clear empty state when nothing is being read. Add your Booklore URL and API token; the plugin only reads library and reading-state data. It works in full, half, and quadrant layouts so it can sit beside other playlist screens. Useful for readers who like a gentle nudge toward the book they already started. Source and setup notes are on GitHub.
   github_url: https://github.com/martynvdijke/trmnl
   learn_more_url: https://github.com/martynvdijke/trmnl
   email_address: martyn@vandijke.xyz

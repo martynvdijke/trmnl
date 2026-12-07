@@ -38,9 +38,9 @@ custom_fields:
   help_text: Used to load your plays and owned collection from BoardGameGeek.
 - keyname: bio
   name: About This Plugin
-  category: entertainment
+  category: games
   field_type: author_bio
-  description: I track board games on BoardGameGeek, this shows my latest plays and a game from my collection.
+  description: I log board game plays on BoardGameGeek and wanted the collection to have a place in my daily routine, so this Recipe turns recent plays and owned games into a small e-ink shelf. It shows your latest logged plays with cover art, a featured game from your collection, and quick counts such as owned and unplayed titles. Add your BoardGameGeek username; the public XML API needs no password. The plugin is read-only and caches only what TRMNL needs to render the screen. It is useful for game groups who like a rotating recommendation or a reminder of what is waiting on the shelf. Source and setup notes are on GitHub.
   github_url: https://github.com/martynvdijke/trmnl
   learn_more_url: https://github.com/martynvdijke/trmnl
   email_address: martyn@vandijke.xyz

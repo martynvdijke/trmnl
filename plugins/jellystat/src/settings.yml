@@ -50,9 +50,9 @@ custom_fields:
   help_text: Stored locally and sent only to your Jellystat server
 - keyname: bio
   name: About This Plugin
-  category: entertainment
+  category: analytics
   field_type: author_bio
-  description: I run a Jellyfin server tracked by Jellystat, this shows my watch time and top shows.
+  description: I track my Jellyfin viewing with Jellystat and wanted the long-term picture rather than another live dashboard, so this Recipe turns watch statistics into a calm e-ink summary. It shows total watch time, top shows or movies, recent activity, and counts depending on the layout. Add your Jellystat URL and credentials; the plugin reads the statistics it already calculates. It is read-only and does not touch your media library or playback. The screen is designed for a weekly glance rather than minute-by-minute monitoring, and it handles an empty library or unreachable server clearly. Useful for households curious about what they actually watch. Source and setup notes are on GitHub.
   github_url: https://github.com/martynvdijke/trmnl
   learn_more_url: https://github.com/martynvdijke/trmnl
   email_address: martyn@vandijke.xyz

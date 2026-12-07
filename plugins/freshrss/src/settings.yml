@@ -50,9 +50,9 @@ custom_fields:
   help_text: Stored securely and only sent to your FreshRSS instance
 - keyname: bio
   name: About This Plugin
-  category: entertainment
+  category: news
   field_type: author_bio
-  description: I read RSS feeds in FreshRSS, this shows my unread count at a glance.
+  description: I read feeds in a self-hosted FreshRSS instance and wanted the unread backlog to be honest but not distracting, so this Recipe puts a simple count on e-ink. It shows unread articles, the number of feeds, and a clean empty state when the reader is caught up. Add your FreshRSS URL, username, and password; the plugin performs the normal ClientLogin request and reads only the unread count. Credentials are stored encrypted by TRMNL and never printed in the layout. The screen works full-size or in a playlist quadrant and is deliberately quiet, so it informs you without inviting endless scrolling. Source and setup notes are on GitHub.
   github_url: https://github.com/martynvdijke/trmnl
   learn_more_url: https://github.com/martynvdijke/trmnl
   email_address: martyn@vandijke.xyz

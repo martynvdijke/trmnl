@@ -38,9 +38,9 @@ custom_fields:
   help_text: Please include the protocol (e.g. http or https) and port
 - keyname: bio
   name: About This Plugin
-  category: entertainment
+  category: productivity
   field_type: author_bio
-  description: I am running Backrest for restic backups, this shows when my last backup ran on my trmnl.
+  description: I run Backrest to schedule restic backups across my homelab and wanted an unmissable status view, because a failed backup is easy to forget. This Recipe queries the Backrest API and shows the last plan run, whether it succeeded, when the next run is due, and recent snapshot or repository details depending on the layout. Add your Backrest URL and credentials; the plugin only reads configuration and plan status. A clear error state tells you when the server cannot be reached, so silence never looks like success. It is aimed at homelab owners who want backup health on the wall. Source and setup notes are on GitHub.
   github_url: https://github.com/martynvdijke/trmnl
   learn_more_url: https://github.com/martynvdijke/trmnl
   email_address: martyn@vandijke.xyz

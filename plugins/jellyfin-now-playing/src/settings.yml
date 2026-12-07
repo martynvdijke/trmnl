@@ -46,7 +46,7 @@ custom_fields:
   name: About This Plugin
   category: entertainment
   field_type: author_bio
-  description: I run a Jellyfin server, this shows what is currently streaming on my TV with poster art.
+  description: I run Jellyfin and like knowing what is playing elsewhere in the house without opening the dashboard, so this Recipe shows active streams on e-ink. It displays the title, poster, user, device, paused or transcoding state, playback position, and progress bar for current sessions, with a clear nothing-playing state. Add your Jellyfin URL and API key; the plugin reads the Sessions endpoint only and never controls playback. It supports several active streams in the full layout and focuses on the first stream in smaller layouts. Useful for families sharing a server and for spotting a stream that was left running. Source and setup notes are on GitHub.
   github_url: https://github.com/martynvdijke/trmnl
   learn_more_url: https://github.com/martynvdijke/trmnl
   email_address: martyn@vandijke.xyz

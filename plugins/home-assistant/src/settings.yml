@@ -50,9 +50,9 @@ custom_fields:
   help_text: Leave empty to show a domain summary instead
 - keyname: bio
   name: About This Plugin
-  category: entertainment
+  category: life
   field_type: author_bio
-  description: Shows Home Assistant entity states and domain summary on your TRMNL display.
+  description: I run Home Assistant and wanted a few useful signals on a wall display without exposing the whole dashboard, so this Recipe summarises entity states in a calm e-ink layout. It can show total entities, lights that are on, counts by domain, or a short list of chosen entities with their current state and unit. Add your Home Assistant URL and a long-lived access token; the plugin only reads the states endpoint. Entity IDs are configured as a simple list, so you decide what appears. It is useful for a hallway or office screen that answers small questions at a glance. Source and setup notes are on GitHub.
   github_url: https://github.com/martynvdijke/trmnl
   learn_more_url: https://github.com/martynvdijke/trmnl
   email_address: martyn@vandijke.xyz
