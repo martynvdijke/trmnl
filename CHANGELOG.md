@@ -1,3 +1,10 @@
+## [1.8.5](https://github.com/martynvdijke/trmnl/compare/v1.8.4...v1.8.5) (2026-12-07)
+
+
+### Bug Fixes
+
+* **opencode-usage:** keep HTTP Basic auth in the repo ([e955aa4](https://github.com/martynvdijke/trmnl/commit/e955aa4c2940456496de7e3edb7878975f32c281))
+
 ## [1.8.4](https://github.com/martynvdijke/trmnl/compare/v1.8.3...v1.8.4) (2026-12-07)
 
 
