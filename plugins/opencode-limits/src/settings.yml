@@ -44,9 +44,9 @@ custom_fields:
   help_text: 'Used to show when each limit resets in local time'
 - keyname: bio
   name: About This Plugin
-  category: entertainment
+  category: programming
   field_type: author_bio
-  description: I am using OpenCode Go, this shows my usage limits on my trmnl.
+  description: I use OpenCode Go and kept hitting rate limits without noticing, so this Recipe puts the current usage windows on my e-ink display. It shows rolling, weekly and monthly consumption, highlights the worst window, and includes the reset time in your local timezone. Add your OpenCode Go API key and an IANA timezone; the key is stored encrypted by TRMNL. The layout stays readable at a glance and works in full, half, and quadrant playlist slots. It is useful for anyone on a metered AI plan who wants fewer surprises. Source, issues and setup notes are on GitHub.
   github_url: https://github.com/martynvdijke/trmnl
   learn_more_url: https://github.com/martynvdijke/trmnl
   email_address: martyn@vandijke.xyz

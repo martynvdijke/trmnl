@@ -56,9 +56,9 @@ custom_fields:
     help_text: 'JSON array of person UUIDs, e.g. ["<uuid>"]. Leave [] for the whole library'
   - keyname: bio
     name: About This Plugin
-    category: entertainment
+    category: images
     field_type: author_bio
-    description: I am running an Immich server, this shows a random photo from my library on my trmnl each day.
+    description: I run Immich at home and wanted a gentle daily ritual rather than another dashboard, so this Recipe selects a random photo from my library and presents it full-screen on TRMNL. It supports a whole-library pick or filters for specific albums and people, shows the capture date and basic camera and location metadata, and keeps a large image as the focus. Add your Immich server URL and an API key created in Immich; optionally paste album or person UUIDs as JSON arrays. Everything stays between your Immich server and TRMNL. It is a quiet way to rediscover a photo you had forgotten. Source and setup notes are on GitHub.
     github_url: https://github.com/martynvdijke/trmnl
     learn_more_url: https://github.com/martynvdijke/trmnl
     email_address: martyn@vandijke.xyz

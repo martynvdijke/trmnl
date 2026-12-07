@@ -44,9 +44,9 @@ custom_fields:
     help_text: 'Create one in Immich: Account Settings > API Keys'
   - keyname: bio
     name: About This Plugin
-    category: entertainment
+    category: analytics
     field_type: author_bio
-    description: I am running an Immich server, this pulls its storage and server statistics into my trmnl.
+    description: I run Immich for my family and like to keep an eye on storage growth without opening another app, so this Recipe turns the server's own statistics into an e-ink status panel. It shows photo, video and usage totals, storage by user, server version, licence state, and library counts depending on the layout. Add your Immich URL and an API key with server-statistics permission. The data comes straight from your Immich instance and is only shared with TRMNL for rendering. Useful for homelab owners who want a calm capacity check on the wall. Source and setup notes are on GitHub.
     github_url: https://github.com/martynvdijke/trmnl
     learn_more_url: https://github.com/martynvdijke/trmnl
     email_address: martyn@vandijke.xyz
