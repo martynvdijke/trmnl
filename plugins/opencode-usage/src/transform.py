@@ -207,8 +207,8 @@ def _build_weekly(sessions, now_local, count=12):
     """
     series = []
     for i in range(count - 1, -1, -1):
-        start = _bucket_start(now_local, datetime.timedelta(weeks=i))
-        end = start + datetime.timedelta(weeks=1)
+        end = _bucket_start(now_local, datetime.timedelta(weeks=i))
+        start = end - datetime.timedelta(weeks=1)
         window = [
             s
             for s in sessions
@@ -263,7 +263,9 @@ def run(input_data):
         settings = input_data["trmnl"]["plugin_settings"]["custom_fields_values"]
         url = _text(settings.get("url"))
         api_key = _text(settings.get("api_key"))
-        timezone = _text(settings.get("timezone")) or "UTC"
+        timezone = _text(
+            ((input_data.get("trmnl") or {}).get("user") or {}).get("time_zone_iana")
+        ) or "UTC"
     except (KeyError, TypeError, AttributeError):
         pass
 

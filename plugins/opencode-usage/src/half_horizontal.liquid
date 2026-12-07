@@ -3,11 +3,11 @@
   {%- if error != blank -%}
     {% render "oc_notice" with title: "Not connected", body: error %}
   {%- elsif has_data -%}
-    <div class="grid h--40 grow mb--2">
+    <div class="hidden lg:grid h--40 lg:grow lg:mb--2">
       {% render "oc_chart" with token_points: token_points, cost_points: cost_points %}
     </div>
 
-    <div class="grid grid--cols-2 gap--small">
+    <div class="grid grid--cols-4 lg:portrait:grid--cols-2 gap--small">
       {% render "oc_metric" with value: totals[0].sessions, label: "Today", sub: totals[0].cost_display %}
       {% render "oc_metric" with value: totals[1].sessions, label: "Last 7 days", sub: totals[1].cost_display %}
       {% render "oc_metric" with value: totals[2].sessions, label: "Last 30 days", sub: totals[2].cost_display %}

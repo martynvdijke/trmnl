@@ -42,12 +42,6 @@ custom_fields:
   description: API token
   placeholder: Your OpenCode server password
   help_text: 'Only needed if you set OPENCODE_SERVER_PASSWORD on the server'
-- keyname: timezone
-  field_type: text
-  name: Timezone
-  description: IANA timezone name
-  placeholder: Europe/Amsterdam
-  help_text: 'Used to bucket sessions by local hour and day'
 - keyname: bio
   name: About This Plugin
   category: programming

@@ -85,7 +85,7 @@
       };
       var yAxis = { title: { text: null }, min: 0, allowDecimals: false, tickAmount: 4, labels: labels, gridLineWidth: px(1), gridLineColor: ink, gridLineDashStyle: "ShortDot" };
       return Highcharts.chart(elId, TRMNLCharts.merge(TRMNLCharts.options({ el: elId }), {
-        chart: { type: "spline", animation: false, height: null, spacing: [px(32), px(4), px(8), 0] },
+        chart: { type: "spline", animation: false, height: null, spacing: [px(32), px(4), px(8), px(6)] },
         legend: { enabled: false, align: "right", verticalAlign: "top", margin: px(4), padding: 0, symbolWidth: px(28), itemStyle: { fontSize: font, fontWeight: "400", color: ink } },
         xAxis: {
           type: "datetime", labels: labels, tickPixelInterval: px(110),

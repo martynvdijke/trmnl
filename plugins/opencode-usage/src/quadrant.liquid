@@ -3,11 +3,14 @@
   {%- if error != blank -%}
     {% render "oc_notice" with title: "Not connected", body: error %}
   {%- elsif has_data -%}
+    <div class="hidden lg:portrait:grid h--40 lg:portrait:grow lg:portrait:mb--2">
+      {% render "oc_chart" with token_points: token_points, cost_points: cost_points %}
+    </div>
     <div class="grid grid--cols-2 portrait:grid--cols-1 lg:portrait:grid--cols-2 gap--small">
-      {% render "oc_metric" with value: totals[0].sessions, label: "Today", sub: totals[0].cost_display, value_class: "value--small lg:value--large", sub_class: "hidden lg:inline-flex" %}
-      {% render "oc_metric" with value: totals[1].sessions, label: "Last 7 days", sub: totals[1].cost_display, value_class: "value--small lg:value--large", sub_class: "hidden lg:inline-flex" %}
-      {% render "oc_metric" with value: totals[2].sessions, label: "Last 30 days", sub: totals[2].cost_display, value_class: "value--small lg:value--large", sub_class: "hidden lg:inline-flex" %}
-      {% render "oc_metric" with value: totals[3].tokens_display, label: "All time tokens", sub: totals[3].cost_display, value_class: "value--small lg:value--large", sub_class: "hidden lg:inline-flex" %}
+      {% render "oc_metric" with value: totals[0].sessions, label: "Today", sub: totals[0].cost_display, value_class: "value--small lg:value--large lg:portrait:value--base", sub_class: "hidden lg:inline-flex" %}
+      {% render "oc_metric" with value: totals[1].sessions, label: "Last 7 days", sub: totals[1].cost_display, value_class: "value--small lg:value--large lg:portrait:value--base", sub_class: "hidden lg:inline-flex" %}
+      {% render "oc_metric" with value: totals[2].sessions, label: "Last 30 days", sub: totals[2].cost_display, value_class: "value--small lg:value--large lg:portrait:value--base", sub_class: "hidden lg:inline-flex" %}
+      {% render "oc_metric" with value: totals[3].tokens_display, label: "All time tokens", sub: totals[3].cost_display, value_class: "value--small lg:value--large lg:portrait:value--base", sub_class: "hidden lg:inline-flex" %}
     </div>
   {%- else -%}
     {% render "oc_notice" with title: no_data_title, body: no_data_body %}
