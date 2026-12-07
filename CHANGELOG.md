@@ -1,3 +1,10 @@
+# [1.7.0](https://github.com/martynvdijke/trmnl/compare/v1.6.1...v1.7.0) (2026-12-07)
+
+
+### Features
+
+* **plugins:** prepare OpenCode and Immich recipes for publication ([bcc29d7](https://github.com/martynvdijke/trmnl/commit/bcc29d708068a4285b2abd753e75d05f3889d357))
+
 ## [1.6.1](https://github.com/martynvdijke/trmnl/compare/v1.6.0...v1.6.1) (2026-12-06)
 
 
