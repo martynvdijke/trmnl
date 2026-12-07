@@ -1,3 +1,10 @@
+# [1.8.0](https://github.com/martynvdijke/trmnl/compare/v1.7.0...v1.8.0) (2026-12-07)
+
+
+### Features
+
+* **plugins:** align remaining recipes with marketplace guidelines ([f3ffaa0](https://github.com/martynvdijke/trmnl/commit/f3ffaa084a22f5e2975cff772f2d4550e049b97e))
+
 # [1.7.0](https://github.com/martynvdijke/trmnl/compare/v1.6.1...v1.7.0) (2026-12-07)
 
 
