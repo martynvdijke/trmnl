@@ -263,7 +263,7 @@ def run(input_data):
         settings = input_data["trmnl"]["plugin_settings"]["custom_fields_values"]
         url = _text(settings.get("url"))
         api_key = _text(settings.get("api_key"))
-        timezone = _text(
+        timezone = _text(settings.get("timezone")) or _text(
             ((input_data.get("trmnl") or {}).get("user") or {}).get("time_zone_iana")
         ) or "UTC"
     except (KeyError, TypeError, AttributeError):
