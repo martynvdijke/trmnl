@@ -9,10 +9,10 @@
       {% endfor %}
     </div>
 
-    <div class="grid">
+    <div class="grid grow">
       <div class="item bg--white rounded--medium p--4">
         <div class="content">
-          <span class="value value--large lg:value--xlarge">{{ worst_percent }}%</span>
+          <span class="value value--xxlarge lg:value--giga">{{ worst_percent }}%</span>
           <span class="label">{{ worst_label }} allowance used{%- if worst_status == "LIMIT" %} · rate limited{% endif -%}</span>
           <span class="label">Resets {{ worst.resets_at }}</span>
         </div>

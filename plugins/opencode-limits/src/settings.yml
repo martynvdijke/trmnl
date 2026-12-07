@@ -36,12 +36,6 @@ custom_fields:
   description: API token
   placeholder: Your OpenCode Go API key
   help_text: 'Copy from <a href="https://opencode.ai/auth">opencode.ai/auth</a> — the key that authenticates with the OpenCode Go gateway'
-- keyname: timezone
-  field_type: text
-  name: Timezone
-  description: IANA timezone name
-  placeholder: Europe/Amsterdam
-  help_text: 'Used to show when each limit resets in local time'
 - keyname: bio
   name: About This Plugin
   category: programming

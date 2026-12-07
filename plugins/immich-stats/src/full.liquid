@@ -2,35 +2,35 @@
   {% if error %}
     <div class="item">
       <div class="content">
-        <span class="value value--small">Not connected</span>
+        <span class="value value--small lg:value--base">Not connected</span>
         <span class="label">Check the URL and API key in this plugin's settings.</span>
-        <span class="label label--small">{{ error | truncate: 90 }}</span>
+        <span class="label label--small lg:label--large">{{ error | truncate: 90 }}</span>
       </div>
     </div>
   {% else %}
     <div class="grid grid--cols-2 portrait:grid--cols-1">
       <div class="item">
         <div class="content">
-          <span class="value value--large">{{ photos }}</span>
-          <span class="label label--small">Photos</span>
+          <span class="value value--large lg:value--xxlarge">{{ photos }}</span>
+          <span class="label label--small lg:label--large">Photos</span>
         </div>
       </div>
       <div class="item">
         <div class="content">
-          <span class="value value--large">{{ videos }}</span>
-          <span class="label label--small">Videos</span>
+          <span class="value value--large lg:value--xxlarge">{{ videos }}</span>
+          <span class="label label--small lg:label--large">Videos</span>
         </div>
       </div>
       <div class="item">
         <div class="content">
-          <span class="value value--large">{{ usage_human }}</span>
-          <span class="label label--small">Storage</span>
+          <span class="value value--large lg:value--xxlarge">{{ usage_human }}</span>
+          <span class="label label--small lg:label--large">Storage</span>
         </div>
       </div>
       <div class="item">
         <div class="content">
-          <span class="value value--large">v{{ version_full }}</span>
-          <span class="label label--small">Immich</span>
+          <span class="value value--large lg:value--xxlarge">v{{ version_full }}</span>
+          <span class="label label--small lg:label--large">Immich</span>
         </div>
       </div>
     </div>
@@ -38,21 +38,21 @@
       <div class="hr"></div>
       <div class="item">
         <div class="content">
-          <span class="label label--small">Storage by user</span>
+          <span class="label label--small lg:label--large">Storage by user</span>
           {% for user in usage_by_user limit: 3 %}
             <div class="flex flex--row flex--between w--full">
-              <span class="value value--small">{{ user.user_name }}</span>
-              <span class="value value--small">{{ user.usage_human }}</span>
+              <span class="value value--small lg:value--base">{{ user.user_name }}</span>
+              <span class="value value--small lg:value--base">{{ user.usage_human }}</span>
             </div>
           {% endfor %}
           {% if usage_by_user.size > 3 %}
-            <span class="label label--small">+ {{ usage_by_user.size | minus: 3 }} more users</span>
+            <span class="label label--small lg:label--large">+ {{ usage_by_user.size | minus: 3 }} more users</span>
           {% endif %}
         </div>
       </div>
-      {% if server.licensed %}<div class="item"><span class="label label--small">Licensed</span></div>{% endif %}
+      {% if server.licensed %}<div class="item"><span class="label label--small lg:label--large">Licensed</span></div>{% endif %}
     {% elsif server.licensed %}
-      <div class="item"><span class="label label--small">Licensed</span></div>
+      <div class="item"><span class="label label--small lg:label--large">Licensed</span></div>
     {% endif %}
   {% endif %}
 </div>

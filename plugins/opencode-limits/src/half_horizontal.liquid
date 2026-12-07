@@ -5,11 +5,11 @@
   {%- elsif has_data -%}
     <div class="grid grid--cols-3 gap--small">
       {% for limit in limits limit: 3 %}
-        {% render "lm_metric" with value: limit.percent, label: limit.label, sub: limit.resets_in, value_suffix: "%", value_class: "value--medium lg:value--large", sub_class: "hidden lg:inline-flex"  %}
+        {% render "lm_metric" with value: limit.percent, label: limit.label, sub: limit.resets_in, value_suffix: "%", value_class: "value--large", sub_class: "hidden lg:inline-flex"  %}
       {% endfor %}
     </div>
 
-    <div class="grid">
+    <div class="hidden lg:grid">
       <div class="item bg--white rounded--medium p--4">
         <div class="content">
           <span class="value value--large">{{ worst_percent }}%</span>

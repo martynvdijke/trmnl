@@ -3,9 +3,9 @@
   {%- if error != blank -%}
     {% render "lm_notice" with title: "Not connected", body: error %}
   {%- elsif has_data -%}
-    <div class="grid grid--cols-1 gap--small">
+    <div class="grid grid--cols-3 lg:portrait:grid--cols-1 gap--small">
       {% for limit in limits limit: 3 %}
-        {% render "lm_metric" with value: limit.percent, label: limit.label, sub: limit.resets_in, value_suffix: "%", value_class: "value--small lg:value--large", sub_class: "hidden lg:inline-flex"  %}
+        {% render "lm_metric" with value: limit.percent, label: limit.label, sub: limit.resets_in, value_suffix: "%", value_class: "value--small lg:value--large lg:landscape:value--base", sub_class: "hidden lg:inline-flex"  %}
       {% endfor %}
     </div>
   {%- else -%}
