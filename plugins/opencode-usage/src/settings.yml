@@ -6,7 +6,7 @@ polling_verb: get
 framework_version: latest
 serverless_language: python
 polling_url: "{{url}}/api/session?limit=10000"
-polling_headers: 'Authorization=Bearer {{api_key}}'
+polling_headers: 'Authorization=Basic {{api_key}}'
 polling_body: ''
 id: 444114
 oauth_enabled: 'false'
