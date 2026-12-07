@@ -54,12 +54,12 @@ def run(input):
         return {"error": "Could not fetch Immich statistics. Check the url and api_key custom fields."}
 
     users = []
-    for u in idx.get("usageByUser") or []:
+    for index, u in enumerate(idx.get("usageByUser") or [], start=1):
         usage = _num(u, "usage")
         quota = _num(u, "quotaSizeInBytes")
         users.append(
             {
-                "user_name": u.get("userName") or "",
+                "user_name": "User %d" % index,
                 "photos": _num(u, "photos"),
                 "videos": _num(u, "videos"),
                 "usage": usage,
