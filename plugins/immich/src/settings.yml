@@ -7,7 +7,7 @@ framework_version: latest
 serverless_language: python
 polling_url: "{{url}}/api/search/random"
 polling_headers: 'x-api-key={{api_key}}'
-polling_body: '{"size":1,"albumIds":{{album_id}},"personIds":{{person_id}}}'
+polling_body: '{"size":1,"type":"IMAGE","albumIds":{{album_id}},"personIds":{{person_id}}}'
 id: 444098
 oauth_enabled: 'false'
 oauth_pkce_enabled: 'no'
@@ -44,13 +44,13 @@ custom_fields:
     help_text: 'Create one in Immich: Account Settings > API Keys'
   - keyname: album_id
     name: 'Album ID'
-    field_type: text
+    field_type: string
     description: 'Optional: restrict photos to this album'
     placeholder: '[]'
     help_text: 'JSON array of album UUIDs, e.g. ["<uuid>"]. Leave [] for the whole library'
   - keyname: person_id
     name: 'Person ID'
-    field_type: text
+    field_type: string
     description: 'Optional: restrict photos to this person'
     placeholder: '[]'
     help_text: 'JSON array of person UUIDs, e.g. ["<uuid>"]. Leave [] for the whole library'

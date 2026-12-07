@@ -12,7 +12,7 @@
   {% unless image contains '://' %}{% assign image_url = trmnl.plugin_settings.custom_fields_values.url | append: image %}{% endunless %}
     <div class="columns">
       <div class="column">
-        <span class="value value--medium lg:value--large">{{ title }}</span>
+        <span class="title title--base lg:title--large clamp--2">{{ title }}</span>
         <div class="flex flex--row flex--wrap gap--small">
           {% if date %}<span class="label">{{ date | date: "%b %d, %Y" }}</span>{% endif %}
           {% if make or model %}<span class="label">{{ make }} {{ model }}</span>{% endif %}

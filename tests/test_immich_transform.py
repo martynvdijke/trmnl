@@ -63,9 +63,24 @@ class TransformTest(unittest.TestCase):
                 "city": "Amsterdam",
             },
         }
-        out = transform.run({"data": [asset]})
+        out = transform.run(
+            {
+                "data": [asset],
+                "trmnl": {
+                    "plugin_settings": {
+                        "custom_fields_values": {
+                            "url": "https://immich.example.com/",
+                            "api_key": "key",
+                        }
+                    }
+                },
+            }
+        )
         self.assertNotIn("error", out)
-        self.assertEqual(out["image"], "/api/trmnl/photo/abc")
+        self.assertEqual(
+            out["image"],
+            "https://immich.example.com/api/assets/abc/thumbnail?size=preview&apiKey=key",
+        )
         self.assertEqual(out["title"], "Sunset")
         self.assertEqual(out["iso"], 100)
         self.assertEqual(out["width"], 4000)
@@ -140,7 +155,7 @@ class TransformTest(unittest.TestCase):
         }
         out = transform.run([asset])
         self.assertNotIn("error", out)
-        self.assertEqual(out["image"], "/api/trmnl/photo/abc")
+        self.assertEqual(out["image"], "")
         self.assertEqual(out["title"], "Sunset")
 
 

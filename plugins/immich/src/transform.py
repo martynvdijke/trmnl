@@ -32,12 +32,22 @@ def _num(d, key):
 
 def run(input):
     data = input.get("data") if isinstance(input, dict) else input
-    if not isinstance(data, list) or not data:
+    assets = data if isinstance(data, list) else []
+    assets = [a for a in assets if (a.get("type") or "IMAGE") == "IMAGE"]
+    if not assets:
         return {
             "error": "No photos found. Check that album_id and person_id are valid JSON arrays of UUIDs, and that the url and api_key are correct."
         }
 
-    asset = data[0]
+    settings = {}
+    try:
+        settings = input["trmnl"]["plugin_settings"]["custom_fields_values"]
+    except (KeyError, TypeError):
+        pass
+    base_url = (settings.get("url") or "").rstrip("/")
+    api_key = settings.get("api_key") or ""
+
+    asset = assets[0]
     exif = _exif(asset)
     title = exif.get("description") or asset.get("originalFileName") or ""
 
@@ -58,7 +68,15 @@ def run(input):
         "city": exif.get("city") or "",
         "state": exif.get("state") or "",
         "country": exif.get("country") or "",
-        "image": "/api/trmnl/photo/" + (asset.get("id") or ""),
+        "image": (
+            base_url
+            + "/api/assets/"
+            + (asset.get("id") or "")
+            + "/thumbnail?size=preview&apiKey="
+            + api_key
+            if base_url and api_key and asset.get("id")
+            else ""
+        ),
     }
 
 
