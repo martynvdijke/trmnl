@@ -1,3 +1,10 @@
+## [1.8.4](https://github.com/martynvdijke/trmnl/compare/v1.8.3...v1.8.4) (2026-12-07)
+
+
+### Bug Fixes
+
+* **immich:** address trmy review for publication ([1a2dd8c](https://github.com/martynvdijke/trmnl/commit/1a2dd8c206d9a092d421fc49916ae41fdfa9e7d7))
+
 ## [1.8.3](https://github.com/martynvdijke/trmnl/compare/v1.8.2...v1.8.3) (2026-12-07)
 
 
