@@ -1,3 +1,10 @@
+## [1.8.11](https://github.com/martynvdijke/trmnl/compare/v1.8.10...v1.8.11) (2026-12-14)
+
+
+### Bug Fixes
+
+* **plugins:** send JSON content type for Immich random search ([cf7143b](https://github.com/martynvdijke/trmnl/commit/cf7143b8dc9cfff4554f8ae2ef322441aa8a6098))
+
 ## [1.8.10](https://github.com/martynvdijke/trmnl/compare/v1.8.9...v1.8.10) (2026-12-14)
 
 
