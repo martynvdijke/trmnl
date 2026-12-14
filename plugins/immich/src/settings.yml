@@ -6,7 +6,7 @@ polling_verb: post
 framework_version: latest
 serverless_language: python
 polling_url: "{{url}}/api/search/random"
-polling_headers: 'x-api-key={{api_key}}'
+polling_headers: 'x-api-key={{api_key}}&Content-Type=application/json'
 polling_body: '{"size":1,"type":"IMAGE","albumIds":{{album_id}},"personIds":{{person_id}}}'
 id: 444098
 oauth_enabled: 'false'
