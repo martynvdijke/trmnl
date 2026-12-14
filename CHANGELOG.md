@@ -1,3 +1,10 @@
+## [1.8.12](https://github.com/martynvdijke/trmnl/compare/v1.8.11...v1.8.12) (2026-12-14)
+
+
+### Bug Fixes
+
+* **plugins:** preserve multiline Immich polling headers ([3df658f](https://github.com/martynvdijke/trmnl/commit/3df658fb249c3a42f32b1fc59acae162f1533bb6))
+
 ## [1.8.11](https://github.com/martynvdijke/trmnl/compare/v1.8.10...v1.8.11) (2026-12-14)
 
 
