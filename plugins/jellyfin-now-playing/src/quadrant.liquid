@@ -13,7 +13,7 @@
   {% else %}
     {% assign p = playing[0] %}
     <div class="item">
-      <span class="value value--medium">{{ p.title }}</span>
+      <span class="value">{{ p.title }}</span>
       {% if p.subtitle %}<span class="label">{{ p.subtitle }}</span>{% endif %}
       <div class="flex flex--row flex--wrap gap--small">
         {% if p.user %}<span class="label">{{ p.user }}</span>{% endif %}

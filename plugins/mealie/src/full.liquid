@@ -24,7 +24,7 @@
           <img class="image image--cover image-dither rounded w--full aspect--21/9" src="{{ image }}" />
         {% elsif rating %}
           <div class="content">
-            <span class="value value--medium">★ {{ rating }}</span>
+            <span class="value">★ {{ rating }}</span>
             <span class="label label--small">Recipe rating</span>
           </div>
         {% endif %}
@@ -34,7 +34,7 @@
       {% if ingredients.size > 0 %}
         <div class="item">
           <div class="content">
-            <span class="value value--small lg:value--medium">Ingredients</span>
+            <span class="value value--small lg:value--base">Ingredients</span>
             {% for ingredient in ingredients limit: 6 %}
               <span class="label label--small">• {{ ingredient }}</span>
             {% endfor %}
@@ -47,7 +47,7 @@
       {% if instructions.size > 0 %}
         <div class="item">
           <div class="content">
-            <span class="value value--small lg:value--medium">Instructions</span>
+            <span class="value value--small lg:value--base">Instructions</span>
             {% for instruction in instructions limit: 4 %}
               <span class="label label--small">{{ forloop.index }}. {{ instruction | truncate: 120 }}</span>
             {% endfor %}

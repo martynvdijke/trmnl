@@ -10,7 +10,7 @@
   {% else %}
     <div class="item">
       <div class="content">
-        <span class="value value--medium">{{ name }}</span>
+        <span class="value">{{ name }}</span>
         {% if description %}<span class="label label--small">{{ description | truncate: 70 }}</span>{% endif %}
         <div class="flex flex--row flex--wrap gap--small">
           {% if total_time %}<span class="label">{{ total_time }}</span>{% endif %}

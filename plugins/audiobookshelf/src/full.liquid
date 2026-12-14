@@ -18,7 +18,7 @@
           {% if cover %}<img class="image image--cover image-dither rounded w--full aspect--2/3" src="{{ cover }}" />{% endif %}
         </div>
         <div class="column w--full gap--none">
-          <span class="value value--medium lg:value--large">{{ title }}</span>
+          <span class="value lg:value--large">{{ title }}</span>
           {% if author %}<span class="label">{{ author }}</span>{% endif %}
           <div class="flex flex--row flex--wrap gap--small">
             {% if is_active %}<span class="label">Playing</span>{% else %}<span class="label">Paused</span>{% endif %}

@@ -8,13 +8,13 @@
     </div>
   {% elsif count == 0 %}
     <div class="item">
-      <span class="value value--medium">Nothing playing</span>
+      <span class="value">Nothing playing</span>
     </div>
   {% else %}
     {% assign p = playing[0] %}
     {% if p.poster %}<div class="item"><img class="image image--cover image-dither rounded w--full aspect--3/2" src="{{ p.poster }}" /></div>{% endif %}
     <div class="item">
-      <span class="value value--medium lg:value--large">{{ p.title }}</span>
+      <span class="value lg:value--large">{{ p.title }}</span>
       {% if p.subtitle %}<span class="label">{{ p.subtitle }}</span>{% endif %}
       <div class="flex flex--row flex--wrap gap--small">
         {% if p.user %}<span class="label">{{ p.user }}</span>{% endif %}

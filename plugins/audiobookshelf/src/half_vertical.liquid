@@ -8,11 +8,11 @@
     </div>
   {% elsif has_session == false %}
     <div class="item">
-      <span class="value value--medium">Nothing playing</span>
+      <span class="value">Nothing playing</span>
     </div>
   {% else %}
     <div class="item">
-      <span class="value value--medium lg:value--large">{{ title }}</span>
+      <span class="value lg:value--large">{{ title }}</span>
       {% if author %}<span class="label">{{ author }}</span>{% endif %}
       {% if duration > 0 %}
         <div class="bar grow">

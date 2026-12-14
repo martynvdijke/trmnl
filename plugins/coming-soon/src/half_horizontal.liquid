@@ -8,7 +8,7 @@
     </div>
   {% elsif count == 0 %}
     <div class="item">
-      <span class="value value--medium">Nothing soon</span>
+      <span class="value">Nothing soon</span>
     </div>
   {% else %}
     {% assign it = items[0] %}
@@ -17,7 +17,7 @@
         {% if it.poster %}<img class="image image--cover image-dither rounded w--full aspect--2/3" src="{{ it.poster }}" />{% endif %}
       </div>
       <div class="column w--full">
-        <span class="value value--medium lg:value--large">{{ it.title }}</span>
+        <span class="value lg:value--large">{{ it.title }}</span>
         {% if it.subtitle %}<span class="label">{{ it.subtitle }}</span>{% endif %}
         <div class="flex flex--row flex--wrap gap--small">
           <span class="label">{{ it.kind }}</span>

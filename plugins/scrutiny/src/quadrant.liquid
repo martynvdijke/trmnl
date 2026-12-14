@@ -8,7 +8,7 @@
     </div>
   {% else %}
     <div class="item">
-      <span class="value value--medium">{{ total }}</span>
+      <span class="value">{{ total }}</span>
       <span class="label">{% if total == 1 %}drive{% else %}drives{% endif %} · {{ failed_count }} failed</span>
     </div>
     {% if failed_count > 0 %}
