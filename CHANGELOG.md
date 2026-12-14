@@ -1,3 +1,10 @@
+## [1.8.10](https://github.com/martynvdijke/trmnl/compare/v1.8.9...v1.8.10) (2026-12-14)
+
+
+### Bug Fixes
+
+* **plugins:** replace invalid value--medium class ([04ad848](https://github.com/martynvdijke/trmnl/commit/04ad848ec515ea572ea7c94948b176a251f2beea))
+
 ## [1.8.9](https://github.com/martynvdijke/trmnl/compare/v1.8.8...v1.8.9) (2026-12-14)
 
 ## [1.8.8](https://github.com/martynvdijke/trmnl/compare/v1.8.7...v1.8.8) (2026-12-09)
