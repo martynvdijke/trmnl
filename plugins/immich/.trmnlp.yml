@@ -13,8 +13,9 @@ transform_runtime: enabled
 custom_fields:
   url: ""
   api_key: ""
-  album_id: "[]"
-  person_id: "[]"
+  album_id: ""
+  person_id: ""
+  proxy_url: ""
 
 # override variables
 variables:

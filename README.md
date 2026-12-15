@@ -52,6 +52,8 @@ devices:
 
 Configure via env vars: `IMMICH_URL`, `IMMICH_API_KEY`, `PORT` (default `8080`), and optional `TRMNL_PROXY_TOKEN`. Without a token the proxy binds to `127.0.0.1`; setting a token enables remote access and requires `Authorization: Bearer <token>` (or `?token=`). `HOST` overrides the bind address.
 
+The Immich plugin accepts an optional **Immich Photo Proxy URL** custom field. When set, the plugin builds image URLs as `<proxy>/api/trmnl/photo/<id>` and prefers them over direct Immich thumbnail URLs, so the Immich API key is not exposed in the rendered image URL. If the proxy has `TRMNL_PROXY_TOKEN` set, include the token in the proxy field as a query string (for example `https://trmnl-immich.example.com?token=<token>`) because an `<img>` request cannot send an Authorization header. Album and person filter IDs may be separated by commas or new lines; JSON arrays remain supported.
+
 ```bash
 task setup     # go mod download
 task dev       # run with air (auto-reload)

@@ -9,7 +9,7 @@ polling_url: "{{url}}/api/search/random"
 polling_headers: |
   x-api-key={{api_key}}
   Content-Type=application/json
-polling_body: '{"size":1,"type":"IMAGE","albumIds":{{album_id}},"personIds":{{person_id}}}'
+polling_body: '{"size":1,"type":"IMAGE","albumIds":{{ album_id | strip | replace: "[", "" | replace: "]", "" | replace: ",", " " | replace: ''"'', "" | split: " " | compact | json }},"personIds":{{ person_id | strip | replace: "[", "" | replace: "]", "" | replace: ",", " " | replace: ''"'', "" | split: " " | compact | json }}}'
 id: 444098
 oauth_enabled: 'false'
 oauth_pkce_enabled: 'no'
@@ -47,20 +47,26 @@ custom_fields:
   - keyname: album_id
     name: 'Album ID'
     field_type: string
-    description: 'Optional: restrict photos to this album'
-    placeholder: '[]'
-    help_text: 'JSON array of album UUIDs, e.g. ["<uuid>"]. Leave [] for the whole library'
+    description: 'Optional: restrict photos to these albums'
+    placeholder: 'uuid1, uuid2'
+    help_text: 'Album UUIDs separated by commas or new lines (a JSON array like ["<uuid>"] also works). Leave empty for the whole library.'
   - keyname: person_id
     name: 'Person ID'
     field_type: string
-    description: 'Optional: restrict photos to this person'
-    placeholder: '[]'
-    help_text: 'JSON array of person UUIDs, e.g. ["<uuid>"]. Leave [] for the whole library'
+    description: 'Optional: restrict photos to these people'
+    placeholder: 'uuid1, uuid2'
+    help_text: 'Person UUIDs separated by commas or new lines (a JSON array like ["<uuid>"] also works). Leave empty for the whole library.'
+  - keyname: proxy_url
+    name: 'Immich Photo Proxy URL (optional)'
+    field_type: url
+    description: 'Optional: base URL of the TRMNL Immich photo proxy'
+    placeholder: 'https://trmnl-immich.example.com'
+    help_text: 'When set, photos load from <proxy>/api/trmnl/photo/<id> without exposing the API key in the image URL. Add ?token=... if the proxy requires a token.'
   - keyname: bio
     name: About This Plugin
     category: images
     field_type: author_bio
-    description: I run Immich at home and wanted a gentle daily ritual rather than another dashboard, so this Recipe selects a random photo from my library and presents it full-screen on TRMNL. It supports a whole-library pick or filters for specific albums and people, shows the capture date and basic camera and location metadata, and keeps a large image as the focus. Add your Immich server URL and an API key created in Immich; optionally paste album or person UUIDs as JSON arrays. Everything stays between your Immich server and TRMNL. It is a quiet way to rediscover a photo you had forgotten. Source and setup notes are on GitHub.
+    description: I run Immich at home and wanted a gentle daily ritual rather than another dashboard, so this Recipe selects a random photo from my library and presents it full-screen on TRMNL. It supports a whole-library pick or filters for specific albums and people, shows the capture date and basic camera and location metadata, and keeps a large image as the focus. Add your Immich server URL and an API key created in Immich; optionally add album or person UUIDs separated by commas or new lines. For an extra layer of privacy, point the optional proxy URL at your own TRMNL Immich photo proxy so the API key never appears in the image URL. Everything stays between your Immich server and TRMNL. It is a quiet way to rediscover a photo you had forgotten. Source and setup notes are on GitHub.
     github_url: https://github.com/martynvdijke/trmnl
     learn_more_url: https://github.com/martynvdijke/trmnl
     email_address: martyn@vandijke.xyz

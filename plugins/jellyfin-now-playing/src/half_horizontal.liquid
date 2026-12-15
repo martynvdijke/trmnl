@@ -3,7 +3,7 @@
   {% if error %}
     <div class="item">
       <span class="value value--small">Not connected</span>
-      <span class="label">Check the URL and API key in this plugin's settings.</span>
+      <span class="label">Check this plugin's connection settings.</span>
       <span class="label label--small">{{ error | truncate: 90 }}</span>
     </div>
   {% elsif count == 0 %}

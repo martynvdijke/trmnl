@@ -158,6 +158,58 @@ class TransformTest(unittest.TestCase):
         self.assertEqual(out["image"], "")
         self.assertEqual(out["title"], "Sunset")
 
+    def test_normalize_ids_accepts_json_comma_and_newline_forms(self):
+        self.assertEqual(
+            transform.normalize_ids('["a", "b"]'),
+            '["a", "b"]',
+        )
+        self.assertEqual(transform.normalize_ids("a,b"), '["a", "b"]')
+        self.assertEqual(transform.normalize_ids("a\nb"), '["a", "b"]')
+        self.assertEqual(transform.normalize_ids(" a, b\nc "), '["a", "b", "c"]')
+        self.assertEqual(transform.normalize_ids(""), "[]")
+        self.assertEqual(transform.normalize_ids("[]"), "[]")
+        self.assertEqual(transform.normalize_ids([]), "[]")
+
+    def test_proxy_url_preferred_over_direct_immich_url(self):
+        asset = {"id": "abc", "type": "IMAGE"}
+        out = transform.run(
+            {
+                "data": [asset],
+                "trmnl": {
+                    "plugin_settings": {
+                        "custom_fields_values": {
+                            "url": "https://immich.example.com/",
+                            "api_key": "secret",
+                            "proxy_url": "https://proxy.example.com/",
+                            "album_id": "album-1, album-2",
+                            "person_id": "person-1\nperson-2",
+                        }
+                    }
+                },
+            }
+        )
+        self.assertEqual(out["image"], "https://proxy.example.com/api/trmnl/photo/abc")
+        self.assertEqual(out["album_ids"], '["album-1", "album-2"]')
+        self.assertEqual(out["person_ids"], '["person-1", "person-2"]')
+
+    def test_proxy_url_preserves_query_token(self):
+        asset = {"id": "abc", "type": "IMAGE"}
+        out = transform.run(
+            {
+                "data": [asset],
+                "trmnl": {
+                    "plugin_settings": {
+                        "custom_fields_values": {
+                            "proxy_url": "https://proxy.example.com?token=t0ken",
+                        }
+                    }
+                },
+            }
+        )
+        self.assertEqual(
+            out["image"], "https://proxy.example.com/api/trmnl/photo/abc?token=t0ken"
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
