@@ -1,3 +1,10 @@
+# [1.9.0](https://github.com/martynvdijke/trmnl/compare/v1.8.12...v1.9.0) (2026-12-15)
+
+
+### Features
+
+* **plugins:** clarify errors and harden immich plugin setup ([6205452](https://github.com/martynvdijke/trmnl/commit/6205452f6753c9526c0cd24b9c7058a574764a33))
+
 ## [1.8.12](https://github.com/martynvdijke/trmnl/compare/v1.8.11...v1.8.12) (2026-12-14)
 
 
