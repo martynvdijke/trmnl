@@ -1,3 +1,10 @@
+## [1.9.6](https://github.com/martynvdijke/trmnl/compare/v1.9.5...v1.9.6) (2026-12-16)
+
+
+### Bug Fixes
+
+* **boardgamegeek:** support required BGG application token ([32519ec](https://github.com/martynvdijke/trmnl/commit/32519eca0df87948a1122f0c8d6d365341bf6651))
+
 ## [1.9.5](https://github.com/martynvdijke/trmnl/compare/v1.9.4...v1.9.5) (2026-12-16)
 
 
