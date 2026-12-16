@@ -40,7 +40,10 @@ def _progress_pct(book):
         p = book.get(key)
         if isinstance(p, dict) and p.get("percentage") is not None:
             try:
-                return max(0, min(100, int(round(float(p["percentage"])))))
+                pct = float(p["percentage"])
+                if 0 < pct <= 1:
+                    pct *= 100
+                return max(0, min(100, int(round(pct))))
             except (TypeError, ValueError):
                 continue
     return 0
@@ -98,11 +101,20 @@ def run(input):
     if total_books is None:
         total_books = len(books)
 
-    with_progress = [b for b in books if _progress_pct(b) > 0]
-    with_progress.sort(key=lambda b: str(b.get("lastReadTime") or ""), reverse=True)
+    recently_read = [b for b in books if b.get("lastReadTime")]
+    recently_read.sort(key=lambda b: str(b.get("lastReadTime") or ""), reverse=True)
+    if len(recently_read) < 5:
+        seen = {id(b) for b in recently_read}
+        with_progress = [
+            b for b in books if id(b) not in seen and _progress_pct(b) > 0
+        ]
+        with_progress.sort(
+            key=lambda b: str(b.get("lastReadTime") or ""), reverse=True
+        )
+        recently_read.extend(with_progress[: 5 - len(recently_read)])
 
     reading = []
-    for b in with_progress[:5]:
+    for b in recently_read[:5]:
         meta = b.get("metadata")
         if not isinstance(meta, dict):
             meta = {}
