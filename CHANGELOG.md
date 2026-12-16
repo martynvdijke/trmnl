@@ -1,3 +1,10 @@
+## [1.9.1](https://github.com/martynvdijke/trmnl/compare/v1.9.0...v1.9.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* **forgejo:** use repository issue search endpoint ([f4b6586](https://github.com/martynvdijke/trmnl/commit/f4b658664c6fd3d719e20f16ef3eca3da8241b9d))
+
 # [1.9.0](https://github.com/martynvdijke/trmnl/compare/v1.8.12...v1.9.0) (2026-12-15)
 
 
