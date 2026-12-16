@@ -1,3 +1,10 @@
+## [1.9.4](https://github.com/martynvdijke/trmnl/compare/v1.9.3...v1.9.4) (2026-12-16)
+
+
+### Bug Fixes
+
+* **booklore:** accept top-level paginated poll payload ([eeca0cb](https://github.com/martynvdijke/trmnl/commit/eeca0cbddccf8ed54b7467d70b245e24d7e4a00f))
+
 ## [1.9.3](https://github.com/martynvdijke/trmnl/compare/v1.9.2...v1.9.3) (2026-12-16)
 
 
