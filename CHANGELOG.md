@@ -1,3 +1,13 @@
+## [1.9.9](https://github.com/martynvdijke/trmnl/compare/v1.9.8...v1.9.9) (2026-12-16)
+
+
+### Bug Fixes
+
+* **coming-soon:** include series art, Radarr dates and responsive layouts ([20c61b4](https://github.com/martynvdijke/trmnl/commit/20c61b49f5a6bcef8f7ef4f7620e960dbe9ebc60))
+* **forgejo:** table PRs, responsive stats and multi-repo CI ([b045b80](https://github.com/martynvdijke/trmnl/commit/b045b803098cdbbc9f61c353f521d3c25f31f031))
+* **freshrss:** count unread total once and center responsive number ([c2317fb](https://github.com/martynvdijke/trmnl/commit/c2317fb62fa551534bef5bfe1d53af4a07b1fa08))
+* **home-assistant:** table entities and responsive summaries ([a612a6b](https://github.com/martynvdijke/trmnl/commit/a612a6bbb0e548e91702ac8b1e137f67750840c2))
+
 ## [1.9.8](https://github.com/martynvdijke/trmnl/compare/v1.9.7...v1.9.8) (2026-12-16)
 
 
