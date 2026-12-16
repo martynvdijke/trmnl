@@ -22,12 +22,12 @@
   <div class="item">
     <div class="content">
       {% for b in reading %}
-      <div class="flex flex--col flex--left gap--small">
-        <div class="flex flex--row flex--between flex--center-y">
+      <div class="flex flex--col flex--left gap--small w--full">
+        <div class="flex flex--row flex--between flex--center-y gap w--full">
           <div class="value value--small lg:value--base" data-clamp="1">{{ b.title }}</div>
-          <div class="label label--small lg:label--large">{{ b.progress_pct }}%</div>
+          <div class="label label--small lg:label--large shrink-0">{{ b.progress_pct }}%</div>
         </div>
-        {% if b.author %}<div class="label label--small lg:label--large">{{ b.author }}</div>{% endif %}
+        {% if b.author %}<div class="label label--small lg:label--large" data-clamp="1">{{ b.author }}</div>{% endif %}
         <div class="progress-bar lg:progress-bar--large w--full">
           <div class="track">
             <div class="fill" style="width: {{ b.progress_pct }}%"></div>
