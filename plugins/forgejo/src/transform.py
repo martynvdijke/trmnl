@@ -50,14 +50,14 @@ def run(input):
         "Content-Type": "application/json",
     }
 
-    # /user/issues has no PR/issue filter param; PRs carry a pull_request field.
+    # Search issues assigned to or created by the user; PRs carry a pull_request field.
     try:
         items = _as_list(
-            _http("GET", base + "/api/v1/user/issues?state=open&limit=50", headers),
+            _http("GET", base + "/api/v1/repos/issues/search?state=open&limit=50", headers),
             "data",
         ) or []
     except Exception:
-        return {"error": "Could not reach Forgejo at " + base + "/api/v1/user/issues"}
+        return {"error": "Could not reach Forgejo at " + base + "/api/v1/repos/issues/search"}
 
     pr_list = []
     open_issues = 0
