@@ -1,3 +1,10 @@
+## [1.9.5](https://github.com/martynvdijke/trmnl/compare/v1.9.4...v1.9.5) (2026-12-16)
+
+
+### Bug Fixes
+
+* **adguard-home:** correct stats fields and tune layouts ([67c7892](https://github.com/martynvdijke/trmnl/commit/67c78925bf5cf2132e524802f017ed94cdcf8c3b))
+
 ## [1.9.4](https://github.com/martynvdijke/trmnl/compare/v1.9.3...v1.9.4) (2026-12-16)
 
 
