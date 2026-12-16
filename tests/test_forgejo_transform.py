@@ -31,7 +31,7 @@ class _Resp:
 
 def _fake_urlopen(req, timeout=None):
     url = req.full_url if hasattr(req, "full_url") else str(req)
-    if "/user/issues" in url:
+    if "/repos/issues/search" in url:
         return _Resp([
             {"title": "Fix bug", "pull_request": {"html_url": "x"},
              "repository": {"full_name": "me/app"}},
@@ -80,7 +80,7 @@ class TransformTest(unittest.TestCase):
     @patch("urllib.request.urlopen", _fake_urlopen)
     def test_unreachable(self, *_):
         def side(req, timeout=None):
-            if "/user/issues" in (req.full_url if hasattr(req, "full_url") else str(req)):
+            if "/repos/issues/search" in (req.full_url if hasattr(req, "full_url") else str(req)):
                 raise OSError("no")
             return _fake_urlopen(req, timeout)
         with patch("urllib.request.urlopen", side_effect=side):
