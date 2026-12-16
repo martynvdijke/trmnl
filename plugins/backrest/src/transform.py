@@ -98,6 +98,7 @@ def run(input):
         for o in ops
         if isinstance(o, dict)
         and _pick(o, "operationBackup", "operation_backup") is not None
+        and str(o.get("status") or "").upper() != "STATUS_PENDING"
     ]
 
     def _t(o):

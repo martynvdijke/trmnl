@@ -35,6 +35,8 @@ def _fake_urlopen(req, timeout=None):
         return _Resp({"plans": [{"id": "plan-main"}, {"id": "plan-media"}]})
     if "GetOperations" in url:
         return _Resp({"operations": [
+            {"id": "op3", "plan_id": "plan-main", "operationBackup": {},
+             "unixTimeStartMs": "1797000000000", "status": "STATUS_PENDING"},
             {"id": "op1", "plan_id": "plan-main", "operation_backup": {},
              "unix_time_start_ms": 1700000000000, "status": "STATUS_SUCCESS"},
             {"id": "op2", "plan_id": "plan-media", "operation_backup": {},
