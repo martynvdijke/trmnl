@@ -8,33 +8,41 @@
     </div>
   {% else %}
     {% if mode == "entities" %}
-      <div class="item">
-        {% for item in items %}
-          <div class="flex flex--row flex--between w--full">
-            <span class="value value--small">{{ item.name }}</span>
-            <span class="label">{{ item.state }}{% if item.unit != blank %} {{ item.unit }}{% endif %}</span>
-          </div>
-          {% unless forloop.last %}<div class="hr"></div>{% endunless %}
-        {% endfor %}
-        {% if items.size == 0 %}
+      <div class="flex flex--col gap w--full grow h--min-0">
+        {% if items.size > 0 %}
+          <table class="table lg:table--large w--full" data-table-limit="true">
+            {% for item in items %}
+              <tr>
+                <td><span class="title title--small lg:title--large" data-clamp="1">{{ item.name }}</span></td>
+                <td><span class="label lg:label--large">{{ item.state }}{% if item.unit != blank %} {{ item.unit }}{% endif %}</span></td>
+              </tr>
+            {% endfor %}
+          </table>
+        {% else %}
           <span class="label">No matching entities</span>
         {% endif %}
       </div>
     {% else %}
       <div class="item">
-        <span class="value value--large">{{ total }}</span>
-        <span class="label">entities</span>
+        <div class="flex flex--col flex--left gap--small">
+          <span class="value value--large lg:value--xxlarge">{{ total }}</span>
+          <span class="label lg:label--large">entities</span>
+        </div>
       </div>
       <div class="item">
-        <span class="value">{{ lights_on }}</span>
-        <span class="label">lights on · {{ counts.light }} lights</span>
+        <div class="flex flex--col flex--left gap--small">
+          <span class="value lg:value--xlarge">{{ lights_on }}</span>
+          <span class="label lg:label--large">lights on · {{ counts.light }} lights</span>
+        </div>
       </div>
       <div class="item">
-        <span class="label">{{ counts.sensor }} sensor · {{ counts.switch }} switch · {{ counts.climate }} climate</span>
+        <div class="flex flex--col flex--left gap--small">
+          <span class="label lg:label--large">{{ counts.sensor }} sensor · {{ counts.switch }} switch · {{ counts.climate }} climate</span>
+        </div>
       </div>
     {% endif %}
   {% endif %}
 </div>
 <div class="title_bar">
-    <span class="title">Home Assistant</span>
-  </div>
+  <span class="title">Home Assistant</span>
+</div>

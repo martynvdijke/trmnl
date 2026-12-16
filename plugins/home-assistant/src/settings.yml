@@ -44,7 +44,7 @@ custom_fields:
   help_text: "Create in Home Assistant: Profile > Security > Long-Lived Access Tokens"
 - keyname: entities
   name: Entity IDs (optional)
-  field_type: text
+  field_type: string
   description: Comma-separated entity IDs to display
   placeholder: light.living_room,sensor.temperature
   help_text: Leave empty to show a domain summary instead
