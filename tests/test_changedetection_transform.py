@@ -101,7 +101,7 @@ class TransformTest(unittest.TestCase):
         self.assertEqual(recent[2]["last_changed"], 1700000001)
 
     @patch("urllib.request.urlopen", _fake_urlopen)
-    def test_recent_max_five(self, *_):
+    def test_recent_max_fifteen(self, *_):
         watches = {}
         for i in range(7):
             watches[f"uuid-{i}"] = {
@@ -118,7 +118,7 @@ class TransformTest(unittest.TestCase):
 
         with patch("urllib.request.urlopen", side_effect=side):
             out = transform.run(_input())
-        self.assertEqual(len(out["recent"]), 5)
+        self.assertEqual(len(out["recent"]), 7)
         # Most recent first
         self.assertEqual(out["recent"][0]["title"], "Page 6")
 

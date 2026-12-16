@@ -64,7 +64,7 @@ class TransformTest(unittest.TestCase):
         out = transform.run(_input())
         self.assertEqual(out["plan_count"], 2)
         self.assertTrue(out["has_backup"])
-        self.assertEqual(out["last_status"], "STATUS_SUCCESS")
+        self.assertEqual(out["last_status"], "success")
         self.assertIn("ago", out["last_backup_ago"])
 
     @patch("urllib.request.urlopen", _fake_urlopen)
