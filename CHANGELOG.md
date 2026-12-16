@@ -1,3 +1,13 @@
+## [1.9.7](https://github.com/martynvdijke/trmnl/compare/v1.9.6...v1.9.7) (2026-12-16)
+
+
+### Bug Fixes
+
+* **audiobookshelf:** use listening sessions and framework progress ([87ddfff](https://github.com/martynvdijke/trmnl/commit/87ddfff379de2a7feaeba6d9c957d4b3d832ff43))
+* **backrest:** read camelCase operations and tidy layouts ([04f0051](https://github.com/martynvdijke/trmnl/commit/04f0051c9fbee44177e3ac3bf69719844523ce9f))
+* **booklore:** show recently read books and centered counts ([dd669a0](https://github.com/martynvdijke/trmnl/commit/dd669a0a88844d61ee8a91a7227119af6f161808))
+* **changedetection:** table recent changes and responsive sizing ([4bde020](https://github.com/martynvdijke/trmnl/commit/4bde020914521303ac9ee0b51e3287161272b317))
+
 ## [1.9.6](https://github.com/martynvdijke/trmnl/compare/v1.9.5...v1.9.6) (2026-12-16)
 
 
