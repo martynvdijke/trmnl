@@ -1,3 +1,10 @@
+## [1.9.3](https://github.com/martynvdijke/trmnl/compare/v1.9.2...v1.9.3) (2026-12-16)
+
+
+### Bug Fixes
+
+* **booklore:** poll paginated books endpoint ([e135fe2](https://github.com/martynvdijke/trmnl/commit/e135fe219194ad7b48a03c80ab6f8cf07790c119))
+
 ## [1.9.2](https://github.com/martynvdijke/trmnl/compare/v1.9.1...v1.9.2) (2026-12-16)
 
 
