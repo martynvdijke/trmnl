@@ -74,6 +74,11 @@ def run(input):
     books = None
     if isinstance(input, dict) and input.get("data") is not None:
         books = input.get("data")
+    elif isinstance(input, dict) and ("content" in input or "page" in input):
+        books = {
+            "content": input.get("content", []),
+            "page": input.get("page", {}),
+        }
     else:
         try:
             books = _http_json(base, headers=headers)

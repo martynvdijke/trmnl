@@ -117,5 +117,19 @@ class TransformTest(unittest.TestCase):
         self.assertEqual(out["total_books"], 18350)
         self.assertEqual(out["reading_count"], 1)
 
+    def test_uses_top_level_paginated_data_without_fetching(self):
+        payload = {
+            "content": [
+                {"title": "Dune", "lastReadTime": "2024-03-02T10:00:00Z",
+                 "metadata": {"authors": ["Frank Herbert"]},
+                 "epubProgress": {"percentage": 50}},
+            ],
+            "page": {"totalElements": 42},
+        }
+        with mock.patch.object(urllib.request, "urlopen", side_effect=AssertionError("should not fetch")):
+            out = transform.run({**_input(url="https://booklore.local", api_key="tok"), **payload})
+        self.assertEqual(out["total_books"], 42)
+        self.assertEqual(out["reading_count"], 1)
+
 if __name__ == "__main__":
     unittest.main()
