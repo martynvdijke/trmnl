@@ -22,19 +22,23 @@ USER_AGENT = "trmnl-boardgamegeek/1.0 (+https://github.com/martynvdijke/trmnl)"
 PLAY_COUNT = 10
 
 
-def _http_get(url, retries=5, delay=2.0):
+def _http_get(url, retries=3, delay=0.6):
     """GET a URL, retrying while BGG returns its 202 "still processing" reply."""
     last = None
     for attempt in range(retries):
         req = urllib_request.Request(url, headers={"User-Agent": USER_AGENT})
         try:
-            with urllib_request.urlopen(req, timeout=20) as resp:
+            with urllib_request.urlopen(req, timeout=2.5) as resp:
                 status = getattr(resp, "status", getattr(resp, "code", 200))
                 body = resp.read()
             if status == 200 and body.strip():
                 return body
             last = "HTTP %s" % status
-        except (HTTPError, URLError) as e:
+        except HTTPError as e:
+            last = str(e)
+            if e.code in (401, 403):
+                break
+        except URLError as e:
             last = str(e)
         if attempt < retries - 1:
             time.sleep(delay)

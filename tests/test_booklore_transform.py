@@ -92,5 +92,17 @@ class TransformTest(unittest.TestCase):
         self.assertEqual(out["reading"][0]["progress_pct"], 12)
 
 
+    def test_uses_polled_data_without_fetching(self):
+        books = [
+            {"title": "Dune", "lastReadTime": "2024-03-02T10:00:00Z",
+             "metadata": {"authors": ["Frank Herbert"]},
+             "epubProgress": {"percentage": 50}},
+        ]
+        with mock.patch.object(urllib.request, "urlopen", side_effect=AssertionError("should not fetch")):
+            out = transform.run({**_input(url="https://booklore.local", api_key="tok"), "data": books})
+        self.assertEqual(out["total_books"], 1)
+        self.assertEqual(out["reading_count"], 1)
+        self.assertEqual(out["reading"][0]["title"], "Dune")
+
 if __name__ == "__main__":
     unittest.main()

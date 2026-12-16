@@ -71,10 +71,14 @@ def run(input):
     headers = {"Authorization": "Bearer " + api_key} if api_key else {}
     base = url.rstrip("/") + "/api/v1/books"
 
-    try:
-        books = _http_json(base, headers=headers)
-    except RuntimeError as e:
-        return {"error": str(e)}
+    books = None
+    if isinstance(input, dict) and input.get("data") is not None:
+        books = input.get("data")
+    else:
+        try:
+            books = _http_json(base, headers=headers)
+        except RuntimeError as e:
+            return {"error": str(e)}
 
     if isinstance(books, dict):
         # Defensive: tolerate a wrapped/paginated shape if Booklore changes.
