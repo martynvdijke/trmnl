@@ -48,7 +48,7 @@ def run(input):
     for v in data.values():
         if not isinstance(v, dict):
             continue
-        title = v.get("title") or v.get("url") or ""
+        title = v.get("title") or v.get("page_title") or v.get("url") or ""
         last_changed = v.get("last_changed")
         candidates.append({"title": title, "last_changed": last_changed})
 
@@ -59,7 +59,7 @@ def run(input):
         return str(val)
 
     candidates.sort(key=sort_key, reverse=True)
-    recent = candidates[:5]
+    recent = candidates[:15]
 
     return {
         "total": total,
