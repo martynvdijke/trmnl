@@ -104,5 +104,18 @@ class TransformTest(unittest.TestCase):
         self.assertEqual(out["reading_count"], 1)
         self.assertEqual(out["reading"][0]["title"], "Dune")
 
+    def test_paginated_page_uses_total_elements(self):
+        page = {
+            "content": [
+                {"title": "Dune", "lastReadTime": "2024-03-02T10:00:00Z",
+                 "metadata": {"authors": ["Frank Herbert"]},
+                 "epubProgress": {"percentage": 50}},
+            ],
+            "page": {"totalElements": 18350},
+        }
+        out = transform.run({**_input(url="https://booklore.local", api_key="tok"), "data": page})
+        self.assertEqual(out["total_books"], 18350)
+        self.assertEqual(out["reading_count"], 1)
+
 if __name__ == "__main__":
     unittest.main()

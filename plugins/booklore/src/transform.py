@@ -80,12 +80,18 @@ def run(input):
         except RuntimeError as e:
             return {"error": str(e)}
 
+    total_books = None
     if isinstance(books, dict):
-        # Defensive: tolerate a wrapped/paginated shape if Booklore changes.
+        # Paginated Booklore response: {"content": [...], "page": {"totalElements": N}}
+        page = books.get("page") if isinstance(books.get("page"), dict) else {}
+        if isinstance(page.get("totalElements"), int):
+            total_books = page["totalElements"]
         books = books.get("content", books.get("data", []))
     if not isinstance(books, list):
         books = []
     books = [b for b in books if isinstance(b, dict)]
+    if total_books is None:
+        total_books = len(books)
 
     with_progress = [b for b in books if _progress_pct(b) > 0]
     with_progress.sort(key=lambda b: str(b.get("lastReadTime") or ""), reverse=True)
@@ -103,7 +109,7 @@ def run(input):
         })
 
     return {
-        "total_books": len(books),
+        "total_books": total_books,
         "reading": reading,
         "reading_count": len(reading),
     }
