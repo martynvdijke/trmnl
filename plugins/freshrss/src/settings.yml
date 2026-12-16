@@ -38,7 +38,7 @@ custom_fields:
   help_text: Please include the protocol (e.g. http or https)
 - keyname: username
   name: FreshRSS Username
-  field_type: text
+  field_type: string
   description: Your FreshRSS login email
   placeholder: user@example.com
   help_text: The email you use to sign in to FreshRSS

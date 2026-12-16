@@ -2,7 +2,7 @@ import json
 import sys
 from urllib import request as urllib_request
 from urllib.error import URLError, HTTPError
-from urllib.parse import quote
+from urllib.parse import quote, unquote
 
 
 def _get(values, key, default=""):
@@ -74,8 +74,34 @@ def run(input):
         return {"error": "invalid response from FreshRSS"}
 
     counts = data.get("unreadcounts", []) if isinstance(data, dict) else []
-    unread = sum(int(c.get("count", 0)) for c in counts if isinstance(c, dict))
-    return {"unread": unread, "feeds": len(counts)}
+    unread = next(
+        (
+            int(c.get("count", 0))
+            for c in counts
+            if isinstance(c, dict)
+            and c.get("id") == "user/-/state/com.google/reading-list"
+        ),
+        0,
+    )
+    feeds = sum(
+        1
+        for c in counts
+        if isinstance(c, dict) and str(c.get("id", "")).startswith("feed/")
+    )
+    labels = []
+    for c in counts:
+        if not isinstance(c, dict):
+            continue
+        entry_id = str(c.get("id", ""))
+        if entry_id.startswith("user/-/label/"):
+            labels.append(
+                {
+                    "name": unquote(entry_id.rsplit("/", 1)[-1]),
+                    "count": int(c.get("count", 0)),
+                }
+            )
+    labels.sort(key=lambda item: item["count"], reverse=True)
+    return {"unread": unread, "feeds": feeds, "labels": labels}
 
 
 if __name__ == "__main__":

@@ -67,12 +67,22 @@ class TransformTest(unittest.TestCase):
             "urllib.request.urlopen",
             _fake_urlopen(
                 "SID=abc\nAuth=def\n",
-                {"unreadcounts": [{"count": 5}, {"count": 3}]},
+                {
+                    "unreadcounts": [
+                        {"id": "user/-/state/com.google/reading-list", "count": 137},
+                        {"id": "feed/https://a.example/rss", "count": 125},
+                        {"id": "feed/https://b.example/rss", "count": 12},
+                        {"id": "user/-/label/Tech", "count": 125},
+                        {"id": "user/-/label/News", "count": 12},
+                    ]
+                },
             ),
         ):
             out = mod.run(inp)
-        self.assertEqual(out["unread"], 8)
+        self.assertEqual(out["unread"], 137)
         self.assertEqual(out["feeds"], 2)
+        self.assertEqual(out["labels"][0], {"name": "Tech", "count": 125})
+        self.assertEqual(len(out["labels"]), 2)
 
     def test_login_failure(self):
         with mock.patch("urllib.request.urlopen", lambda *a, **k: _Resp("")):

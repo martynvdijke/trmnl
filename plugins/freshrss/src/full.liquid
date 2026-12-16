@@ -1,28 +1,33 @@
 {% comment %}TRMNL fields: {{ url }} {{ username }} {{ password }}{% endcomment %}
-{% if error %}
-<div class="layout layout--col gap--small">
-  <div class="item">
-    <div class="content">
-      <div class="flex flex--row flex--wrap gap--small">FreshRSS</div>
-      <span class="value value--small">Not connected</span>
-      <span class="label">Check this plugin's connection settings.</span>
-      <span class="label label--small">{{ error | truncate: 90 }}</span>
+<div class="layout layout--col layout--center gap--small">
+  {% if error %}
+    <div class="item">
+      <div class="content flex flex--col flex--left gap--small">
+        <span class="value value--small">Not connected</span>
+        <span class="label">Check the URL, username and password in this plugin's settings.</span>
+        <span class="label label--small">{{ error | truncate: 90 }}</span>
+      </div>
     </div>
-  </div>
-</div>
-{% else %}
-
-<div class="layout layout--col gap--small">
-
-  <div class="item">
-    <div class="content">
-      <div class="value value--large">{{ unread }}</div>
-      <div class="label label--small">unread articles</div>
+  {% else %}
+    <div class="item">
+      <div class="content flex flex--col flex--left gap--small">
+        <div class="value value--xxxlarge lg:value--giga">{{ unread }}</div>
+        <div class="label lg:label--large">unread articles</div>
+        {% if labels.size > 0 %}
+          <div class="flex flex--row flex--wrap gap">
+            {% for l in labels limit: 4 %}
+              <div class="flex flex--row flex--left gap--small">
+                <span class="value value--small lg:value--large">{{ l.count }}</span>
+                <span class="label lg:label--large">{{ l.name }}</span>
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
     </div>
-  </div>
+  {% endif %}
 </div>
-{% endif %}
 <div class="title_bar">
-    <span class="title">FreshRSS</span>
-    <span class="label">{{ feeds }} feeds</span>
-  </div>
+  <span class="title">FreshRSS</span>
+  {% if feeds %}<span class="label">{{ feeds }} feed{% if feeds != 1 %}s{% endif %}</span>{% endif %}
+</div>

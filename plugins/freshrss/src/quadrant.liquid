@@ -1,22 +1,22 @@
 {% comment %}TRMNL fields: {{ url }} {{ username }} {{ password }}{% endcomment %}
-<div class="layout layout--col layout--stretch gap">
+<div class="layout layout--col layout--center gap--small">
   {% if error %}
     <div class="item">
-      <div class="content">
+      <div class="content flex flex--col flex--left gap--small">
         <span class="value value--small">Not connected</span>
-        <span class="label">Check this plugin's connection settings.</span>
+        <span class="label">Check the URL, username and password in this plugin's settings.</span>
         <span class="label label--small">{{ error | truncate: 90 }}</span>
       </div>
     </div>
   {% else %}
     <div class="item">
-      <div class="content">
-        <div class="value">{{ unread }}</div>
-        <div class="label label--small">unread</div>
+      <div class="content flex flex--col flex--left gap--small">
+        <div class="value value--xxlarge lg:value--xxxlarge">{{ unread }}</div>
+        <div class="label lg:label--large">unread</div>
       </div>
     </div>
   {% endif %}
 </div>
 <div class="title_bar">
-    <span class="title">FreshRSS</span>
-  </div>
+  <span class="title">FreshRSS</span>
+</div>
