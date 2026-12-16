@@ -100,6 +100,8 @@ class FakeUrlopen:
 
     def __call__(self, request, *args, **kwargs):
         url = getattr(request, "full_url", str(request))
+        auth = request.get_header("Authorization")
+        assert auth == "Bearer test-token", auth
         if "plays" in url:
             return FakeResponse(PLAYS_XML)
         if "thing" in url:
@@ -117,7 +119,10 @@ def test_runs_with_mocked_api():
             {
                 "trmnl": {
                     "plugin_settings": {
-                        "custom_fields_values": {"username": "testuser"}
+                        "custom_fields_values": {
+                            "username": "testuser",
+                            "api_token": "test-token",
+                        }
                     }
                 }
             }
@@ -144,7 +149,21 @@ def test_missing_username_errors():
     assert "error" in out
 
 
+def test_missing_token_errors():
+    out = transform.run(
+        {
+            "trmnl": {
+                "plugin_settings": {
+                    "custom_fields_values": {"username": "testuser"}
+                }
+            }
+        }
+    )
+    assert "Application Token" in out.get("error", ""), out
+
+
 if __name__ == "__main__":
     test_runs_with_mocked_api()
     test_missing_username_errors()
+    test_missing_token_errors()
     print("ALL TESTS PASSED")

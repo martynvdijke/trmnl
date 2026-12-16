@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """BoardGameGeek transform for trmnl.
 
-Fetches the user's recent plays and their owned collection from the public
+Fetches the user's recent plays and their owned collection from the
 BoardGameGeek XML API (v2), enriches plays with cover art via the thing
 endpoint, and surfaces one randomly chosen owned game as a "from your
-collection" feature. All HTTP is done with urllib (stdlib) and retries the
-API's 202 "processing" responses.
+collection" feature. BoardGameGeek requires a free Application Token, sent as
+a Bearer token. All HTTP is done with urllib (stdlib) and retries the API's
+202 "processing" responses.
 """
 
 import json
@@ -22,11 +23,14 @@ USER_AGENT = "trmnl-boardgamegeek/1.0 (+https://github.com/martynvdijke/trmnl)"
 PLAY_COUNT = 10
 
 
-def _http_get(url, retries=3, delay=0.6):
+def _http_get(url, token="", retries=3, delay=0.6):
     """GET a URL, retrying while BGG returns its 202 "still processing" reply."""
     last = None
+    headers = {"User-Agent": USER_AGENT}
+    if token:
+        headers["Authorization"] = "Bearer %s" % token
     for attempt in range(retries):
-        req = urllib_request.Request(url, headers={"User-Agent": USER_AGENT})
+        req = urllib_request.Request(url, headers=headers)
         try:
             with urllib_request.urlopen(req, timeout=2.5) as resp:
                 status = getattr(resp, "status", getattr(resp, "code", 200))
@@ -36,6 +40,10 @@ def _http_get(url, retries=3, delay=0.6):
             last = "HTTP %s" % status
         except HTTPError as e:
             last = str(e)
+            if e.code == 401:
+                raise RuntimeError(
+                    "BoardGameGeek requires an Application Token; add it in the plugin settings"
+                )
             if e.code in (401, 403):
                 break
         except URLError as e:
@@ -74,7 +82,7 @@ def _parse_plays(body):
     return plays
 
 
-def _fetch_images(ids):
+def _fetch_images(ids, token=""):
     """Batch the thing endpoint to map game id -> cover/thumbnail/year/rating."""
     meta = {}
     unique = list(dict.fromkeys(ids))
@@ -83,7 +91,7 @@ def _fetch_images(ids):
     for i in range(0, len(unique), 20):
         chunk = unique[i : i + 20]
         url = "%s/thing?id=%s&stats=1" % (BGG_API, ",".join(chunk))
-        root = _parse(_http_get(url))
+        root = _parse(_http_get(url, token))
         for item in root.findall("item"):
             oid = item.get("id")
             if not oid:
@@ -133,25 +141,32 @@ def _parse_collection(body):
 
 def run(input):
     username = ""
+    token = ""
     try:
         values = input["trmnl"]["plugin_settings"]["custom_fields_values"]
         username = (values.get("username") or "").strip()
+        token = (values.get("api_token") or "").strip()
     except (KeyError, TypeError, AttributeError):
         pass
     if not username:
         return {"error": "Set the username custom field to your BoardGameGeek username."}
+    if not token:
+        return {
+            "error": "BoardGameGeek requires a free Application Token; add it in the plugin settings."
+        }
 
     try:
         plays = _parse_plays(
             _http_get(
                 "%s/plays?username=%s&count=%d"
-                % (BGG_API, quote(username), PLAY_COUNT)
+                % (BGG_API, quote(username), PLAY_COUNT),
+                token,
             )
         )
     except RuntimeError as e:
         return {"error": "Could not load your plays from BoardGameGeek: %s" % e}
 
-    images = _fetch_images([p["id"] for p in plays])
+    images = _fetch_images([p["id"] for p in plays], token)
     for p in plays:
         m = images.get(p["id"], {})
         p["image"] = m.get("thumbnail", "")
@@ -163,7 +178,8 @@ def run(input):
         owned = _parse_collection(
             _http_get(
                 "%s/collection?username=%s&own=1&stats=1"
-                % (BGG_API, quote(username))
+                % (BGG_API, quote(username)),
+                token,
             )
         )
     except RuntimeError:

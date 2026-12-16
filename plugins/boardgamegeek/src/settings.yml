@@ -7,7 +7,7 @@ polling_verb: get
 framework_version: latest
 serverless_language: python
 polling_url: "https://boardgamegeek.com/xmlapi2/plays?username={{username}}&count=10"
-polling_headers: ''
+polling_headers: Authorization=Bearer {{api_token}}
 polling_body: ''
 oauth_enabled: 'false'
 oauth_pkce_enabled: 'no'
@@ -36,11 +36,17 @@ custom_fields:
   description: Your BoardGameGeek username
   placeholder: your_bgg_username
   help_text: Used to load your plays and owned collection from BoardGameGeek.
+- keyname: api_token
+  name: BoardGameGeek Application Token
+  field_type: password
+  description: Free XML API Application Token from boardgamegeek.com/applications
+  placeholder: your_bgg_application_token
+  help_text: BoardGameGeek requires an approved Application Token for XML API requests.
 - keyname: bio
   name: About This Plugin
   category: games
   field_type: author_bio
-  description: I log board game plays on BoardGameGeek and wanted the collection to have a place in my daily routine, so this Recipe turns recent plays and owned games into a small e-ink shelf. It shows your latest logged plays with cover art, a featured game from your collection, and quick counts such as owned and unplayed titles. Add your BoardGameGeek username; the public XML API needs no password. The plugin is read-only and caches only what TRMNL needs to render the screen. It is useful for game groups who like a rotating recommendation or a reminder of what is waiting on the shelf. Source and setup notes are on GitHub.
+  description: I log board game plays on BoardGameGeek and wanted the collection to have a place in my daily routine, so this Recipe turns recent plays and owned games into a small e-ink shelf. It shows your latest logged plays with cover art, a featured game from your collection, and quick counts such as owned and unplayed titles. Add your BoardGameGeek username and a free approved BoardGameGeek Application Token; the plugin is read-only. The plugin is read-only and caches only what TRMNL needs to render the screen. It is useful for game groups who like a rotating recommendation or a reminder of what is waiting on the shelf. Source and setup notes are on GitHub.
   github_url: https://github.com/martynvdijke/trmnl
   learn_more_url: https://github.com/martynvdijke/trmnl
   email_address: martyn@vandijke.xyz
