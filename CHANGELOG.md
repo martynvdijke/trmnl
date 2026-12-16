@@ -1,3 +1,10 @@
+## [1.9.12](https://github.com/martynvdijke/trmnl/compare/v1.9.11...v1.9.12) (2026-12-16)
+
+
+### Bug Fixes
+
+* **booklore:** constrain read rows and flatten quadrant layout ([ffaec85](https://github.com/martynvdijke/trmnl/commit/ffaec85ede64f3d90fd1c7cf9fe116fed16bfe7c))
+
 ## [1.9.11](https://github.com/martynvdijke/trmnl/compare/v1.9.10...v1.9.11) (2026-12-16)
 
 
