@@ -1,3 +1,10 @@
+## [1.9.8](https://github.com/martynvdijke/trmnl/compare/v1.9.7...v1.9.8) (2026-12-16)
+
+
+### Bug Fixes
+
+* **immich:** reference proxy_url field in markup for lint ([7f57644](https://github.com/martynvdijke/trmnl/commit/7f576441435b4b532afe770cc913f65a8588459f))
+
 ## [1.9.7](https://github.com/martynvdijke/trmnl/compare/v1.9.6...v1.9.7) (2026-12-16)
 
 
