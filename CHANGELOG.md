@@ -1,3 +1,10 @@
+## [1.9.10](https://github.com/martynvdijke/trmnl/compare/v1.9.9...v1.9.10) (2026-12-16)
+
+
+### Bug Fixes
+
+* **adguard-home,audiobookshelf:** address second trmy review ([cbedf44](https://github.com/martynvdijke/trmnl/commit/cbedf44bb9d2cb77d7f8564cf4c88cb65a2abb61))
+
 ## [1.9.9](https://github.com/martynvdijke/trmnl/compare/v1.9.8...v1.9.9) (2026-12-16)
 
 
