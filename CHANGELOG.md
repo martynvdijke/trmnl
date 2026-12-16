@@ -1,3 +1,10 @@
+## [1.9.11](https://github.com/martynvdijke/trmnl/compare/v1.9.10...v1.9.11) (2026-12-16)
+
+
+### Bug Fixes
+
+* **backrest:** skip pending operations and grid plan names ([725af7e](https://github.com/martynvdijke/trmnl/commit/725af7e42ac8db836fdfa2468fbf61e2c39dca67))
+
 ## [1.9.10](https://github.com/martynvdijke/trmnl/compare/v1.9.9...v1.9.10) (2026-12-16)
 
 
