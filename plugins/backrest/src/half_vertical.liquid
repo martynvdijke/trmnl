@@ -2,21 +2,27 @@
 <div class="layout layout--col layout--stretch gap">
   {% if error %}
     <div class="item">
-      <span class="value value--small">Not connected</span>
-      <span class="label">Check this plugin's connection settings.</span>
-      <span class="label label--small">{{ error | truncate: 90 }}</span>
+      <div class="flex flex--col flex--left gap--small">
+        <span class="value value--small">Not connected</span>
+        <span class="label">Check this plugin's connection settings.</span>
+        <span class="label label--small">{{ error | truncate: 90 }}</span>
+      </div>
     </div>
   {% else %}
     <div class="item">
-      <span class="value value--large">{{ last_backup_ago }}</span>
-      <span class="label">last backup</span>
+      <div class="flex flex--col flex--left gap--small">
+        <span class="value value--large lg:value--xxlarge">{{ last_backup_ago }}</span>
+        <span class="label lg:label--large">last backup</span>
+      </div>
     </div>
     <div class="item">
-      <span class="value">{{ plan_count }}</span>
-      <span class="label">{% if plan_count == 1 %}plan{% else %}plans{% endif %}{% if stale %} · stale{% endif %}</span>
+      <div class="flex flex--col flex--left gap--small">
+        <span class="value value--large lg:value--xlarge">{{ plan_count }}</span>
+        <span class="label lg:label--large">{% if plan_count == 1 %}plan{% else %}plans{% endif %}{% if stale %} · stale{% endif %}</span>
+      </div>
     </div>
   {% endif %}
 </div>
 <div class="title_bar">
-    <span class="title">Backrest</span>
-  </div>
+  <span class="title">Backrest</span>
+</div>

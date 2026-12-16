@@ -85,13 +85,23 @@ def run(input):
     if not isinstance(ops, list):
         ops = []
 
-    # A backup operation carries the oneof field "operation_backup".
+    # A backup operation carries the oneof field operationBackup (Connect's
+    # JSON uses lowerCamelCase). Accept the snake_case spelling too.
+    def _pick(d, *keys):
+        for k in keys:
+            if k in d and d[k] is not None:
+                return d[k]
+        return None
+
     backups = [
-        o for o in ops if isinstance(o, dict) and o.get("operation_backup") is not None
+        o
+        for o in ops
+        if isinstance(o, dict)
+        and _pick(o, "operationBackup", "operation_backup") is not None
     ]
 
     def _t(o):
-        return _num(o.get("unix_time_start_ms"))
+        return _num(_pick(o, "unixTimeStartMs", "unix_time_start_ms"))
 
     last_backup_ms = 0
     last_status = ""
@@ -99,7 +109,8 @@ def run(input):
         backups.sort(key=_t, reverse=True)
         b = backups[0]
         last_backup_ms = _t(b)
-        last_status = b.get("status") or ""
+        raw_status = b.get("status") or ""
+        last_status = str(raw_status).replace("STATUS_", "").lower()
 
     age_days = 0.0
     if last_backup_ms:
