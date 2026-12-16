@@ -32,13 +32,19 @@ class _Resp:
 def _fake_urlopen(req, timeout=None):
     url = req.full_url if hasattr(req, "full_url") else str(req)
     if url.endswith("/control/stats"):
-        return _Resp({"num_dns_queries": 10000, "num_blocked_filtering": 1500})
-    if url.endswith("/control/top_blocked_domains"):
-        return _Resp([
-            ["ads.example.com", 500],
-            ["tracker.net", 300],
-            ["spam.com", 100],
-        ])
+        return _Resp({
+            "num_dns_queries": 10000,
+            "num_blocked_filtering": 1500,
+            "dns_queries": [10, 20, 30],
+            "blocked_filtering": [1, 2, 3],
+            "replaced_safebrowsing": [0, 1, 0],
+            "replaced_parental": [0, 0, 1],
+            "top_blocked_domains": [
+                {"ads.example.com": 500},
+                {"tracker.net": 300},
+                {"spam.com": 100},
+            ],
+        })
     return _Resp({})
 
 
@@ -73,17 +79,14 @@ class TransformTest(unittest.TestCase):
         self.assertEqual(out["top_blocked"][1]["domain"], "tracker.net")
 
     @patch("urllib.request.urlopen", _fake_urlopen)
-    def test_dict_blocked_entries(self, *_):
-        def side(req, timeout=None):
-            url = req.full_url if hasattr(req, "full_url") else str(req)
-            if url.endswith("/control/top_blocked_domains"):
-                return _Resp([{"domain": "x.com", "count": 9}])
-            return _fake_urlopen(req, timeout)
-
-        with patch("urllib.request.urlopen", side_effect=side):
-            out = transform.run(_input())
-        self.assertEqual(out["top_blocked"][0]["domain"], "x.com")
-        self.assertEqual(out["top_blocked"][0]["count"], 9)
+    def test_hourly_series_and_compact_counts(self, *_):
+        out = transform.run(_input())
+        self.assertEqual(len(out["queries_series"]), 3)
+        self.assertEqual(out["queries_series"][1]["y"], 20)
+        self.assertEqual(out["blocked_series"][1]["y"], 3)
+        self.assertEqual(out["queries_display"], "10k")
+        self.assertEqual(out["top_blocked"][0]["domain"], "ads.example.com")
+        self.assertEqual(out["top_blocked"][0]["count"], 500)
 
 
 if __name__ == "__main__":

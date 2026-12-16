@@ -28,13 +28,29 @@ def _num(value):
 
 def _normalize_blocked(entry):
     if isinstance(entry, dict):
-        return {
-            "domain": entry.get("domain") or "",
-            "count": _num(entry.get("count")),
-        }
+        if "domain" in entry or "count" in entry:
+            return {
+                "domain": entry.get("domain") or "",
+                "count": _num(entry.get("count")),
+            }
+        # AdGuard Home returns top_blocked_domains as {"example.com": 123}.
+        if len(entry) == 1:
+            domain, count = next(iter(entry.items()))
+            return {"domain": str(domain), "count": _num(count)}
     if isinstance(entry, (list, tuple)) and len(entry) >= 2:
         return {"domain": str(entry[0]), "count": _num(entry[1])}
     return {"domain": "", "count": 0}
+
+
+def _compact(value):
+    """Compact large counts so they fit narrow TRMNL grid tiles."""
+    if value >= 1_000_000:
+        out = f"{value / 1_000_000:.2f}".rstrip("0").rstrip(".")
+        return out + "M"
+    if value >= 10_000:
+        out = f"{value / 1_000:.1f}".rstrip("0").rstrip(".")
+        return out + "k"
+    return str(value)
 
 
 def _hourly_series(stats):
@@ -50,7 +66,7 @@ def _hourly_series(stats):
         v = stats.get(key)
         return v if isinstance(v, list) else []
 
-    query_counts = arr("num_dns_queries")
+    query_counts = arr("dns_queries")
     n = len(query_counts)
     if n == 0:
         return [], []
@@ -67,10 +83,10 @@ def _hourly_series(stats):
 
     blocked_per_hour = []
     raw_blocked = [
-        arr("num_blocked_filtering"),
-        arr("num_replaced_safebrowsing"),
-        arr("num_replaced_parental"),
-        arr("num_replaced_safesearch"),
+        arr("blocked_filtering"),
+        arr("replaced_safebrowsing"),
+        arr("replaced_parental"),
+        arr("replaced_safesearch"),
     ]
     for i in range(n):
         total = 0
@@ -109,10 +125,7 @@ def run(input):
     except Exception:
         return {"error": "Could not fetch AdGuard stats. Check the url, username and password custom fields."}
 
-    try:
-        top_raw = _http(base + "/control/top_blocked_domains", headers) or []
-    except Exception:
-        top_raw = []
+    top_raw = stats.get("top_blocked_domains")
     if not isinstance(top_raw, list):
         top_raw = []
 
@@ -134,6 +147,8 @@ def run(input):
         "queries": queries,
         "blocked": blocked,
         "blocked_pct": blocked_pct,
+        "queries_display": _compact(queries),
+        "blocked_display": _compact(blocked),
         "top_blocked": top_blocked,
         "top_blocked_domain": top_blocked_domain,
         "queries_series": queries_series,

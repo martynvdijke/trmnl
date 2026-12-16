@@ -8,10 +8,10 @@
     </div>
 
     <div class="grid grid--cols-4 portrait:grid--cols-2 gap--small">
-      {% render "ag_metric" with value: queries, label: "DNS Queries" %}
-      {% render "ag_metric" with value: blocked, label: "Blocked" %}
+      {% render "ag_metric" with value: queries_display, label: "DNS Queries" %}
+      {% render "ag_metric" with value: blocked_display, label: "Blocked" %}
       {% render "ag_metric" with value: blocked_pct, label: "Blocked", sub: "of all queries", value_suffix: "%" %}
-      {% render "ag_metric" with value: top_blocked_domain, label: "Top blocked", value_class: "value--small lg:value--base" %}
+      {% render "ag_metric" with value: top_blocked_domain, label: "Top blocked", value_class: "value--small lg:value--base", as_title: true %}
     </div>
   {%- else -%}
     {% render "ag_notice" with title: no_data_title, body: no_data_body %}

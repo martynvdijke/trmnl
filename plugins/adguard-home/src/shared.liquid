@@ -4,8 +4,7 @@
   to every view, so the variables and {% template %} partials below are
   available in all layouts.
 
-  Source: src/transform.py GETs /control/stats and /control/top_blocked_domains
-  (HTTP Basic) and reshapes them into
+  Source: src/transform.py GETs /control/stats (HTTP Basic) and reshapes it into
     queries / blocked / blocked_pct — period totals
     queries_series / blocked_series — per-hour [{ts, y}] points, oldest first
     top_blocked — top 3 blocked domains
@@ -27,9 +26,14 @@
   scope.
 {%- endcomment -%}
 {% template ag_metric %}
-<div class="item bg--white rounded--medium">
+<div class="item bg--white rounded--medium pb--4">
   <div class="content w--full">
     <div class="px--4 pt--4 w--full">
+      {%- if as_title -%}
+      <span class="title title--small lg:title--base {{ value_class }}" data-clamp="1">
+        {%- if value == blank -%}—{%- else -%}{{- value -}}{{- value_suffix -}}{%- endif -%}
+      </span>
+      {%- else -%}
       <span class="value value--tnums {{ value_class }}" data-fit-value="true">
         {%- if value == blank -%}
           —
@@ -37,15 +41,14 @@
           {{- value -}}{{- value_suffix -}}
         {%- endif -%}
       </span>
+      {%- endif -%}
     </div>
     <span class="label px--4">{{ label }}</span>
-    <span class="label px--4 pb--4 {{ sub_class }}">
-      {%- if sub == blank -%}
-        —
-      {%- else -%}
-        {{- sub -}}
-      {%- endif -%}
+    {%- if sub != blank -%}
+    <span class="label px--4 {{ sub_class }}">
+      {{- sub -}}
     </span>
+    {%- endif -%}
   </div>
 </div>
 {% endtemplate %}
