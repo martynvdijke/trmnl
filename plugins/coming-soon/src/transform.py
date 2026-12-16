@@ -4,8 +4,8 @@
 Works for both Sonarr and Radarr. The calendar endpoint returns episodes
 (when an item has a "series" key) and movies (otherwise). This transform
 fetches the next two weeks of releases, keeps only those still in the future,
-sorts them, and builds a poster URL for each so the TRMNL device can fetch the
-art directly.
+sorts them, and uses the poster address supplied by Sonarr/Radarr so the TRMNL
+device can fetch art without receiving the API key.
 """
 
 import datetime
@@ -30,14 +30,30 @@ def _parse(dt):
         return None
 
 
+def _poster(base, images, poster_id):
+    if isinstance(images, list):
+        for image in images:
+            if not isinstance(image, dict):
+                continue
+            if image.get("coverType") == "poster":
+                remote = image.get("remoteUrl") or image.get("url")
+                if remote:
+                    return remote
+    if poster_id:
+        return base + "/MediaCover/" + str(poster_id) + "/poster.jpg"
+    return None
+
+
 def run(input):
     url = ""
     api_key = ""
+    utc_offset = 0
     try:
         fields = input["trmnl"]["plugin_settings"]["custom_fields_values"]
         url = fields.get("url") or ""
         api_key = fields.get("api_key") or ""
-    except (KeyError, TypeError):
+        utc_offset = int(input.get("trmnl", {}).get("user", {}).get("utc_offset") or 0)
+    except (KeyError, TypeError, ValueError):
         pass
     if not url:
         return {"error": "Set the url custom field to your Sonarr/Radarr server address."}
@@ -46,7 +62,14 @@ def run(input):
     now = datetime.datetime.now(datetime.timezone.utc)
     start = now.strftime("%Y-%m-%d")
     end = (now + datetime.timedelta(days=14)).strftime("%Y-%m-%d")
-    cal_url = base + "/api/v3/calendar?start=" + start + "&end=" + end
+    cal_url = (
+        base
+        + "/api/v3/calendar?start="
+        + start
+        + "&end="
+        + end
+        + "&includeSeries=true"
+    )
 
     try:
         items = _http(cal_url, {"X-Api-Key": api_key}) or []
@@ -55,12 +78,10 @@ def run(input):
     if not isinstance(items, list):
         items = []
 
+    offset = datetime.timedelta(seconds=utc_offset)
     collected = []
     for it in items:
         if not isinstance(it, dict):
-            continue
-        air = _parse(it.get("airDateUtc"))
-        if air is None or air < now:
             continue
 
         series = it.get("series")
@@ -68,19 +89,31 @@ def run(input):
             kind = "Episode"
             series_title = series.get("title") or ""
             poster_id = series.get("id")
+            images = series.get("images") or it.get("images") or []
+            air = _parse(it.get("airDateUtc"))
             title = it.get("title") or ""
             subtitle = series_title
         else:
             kind = "Movie"
             series_title = ""
             poster_id = it.get("id")
+            images = it.get("images") or []
+            air = _parse(
+                it.get("airDateUtc")
+                or it.get("digitalRelease")
+                or it.get("physicalRelease")
+                or it.get("inCinemas")
+            )
             title = it.get("title") or ""
             subtitle = str(it.get("year") or "")
 
-        if not poster_id:
+        if air is None or air < now:
             continue
 
-        poster = base + "/MediaCover/" + str(poster_id) + "/poster.jpg"
+        poster = _poster(base, images, poster_id)
+        if not poster:
+            continue
+
         collected.append(
             {
                 "title": title,
@@ -96,7 +129,7 @@ def run(input):
     out = []
     for c in collected:
         dt = c.pop("_dt")
-        c["air"] = dt.strftime("%b %d %H:%M")
+        c["air"] = (dt + offset).strftime("%b %d %H:%M")
         out.append(c)
 
     movies = sum(1 for c in out if c["kind"] == "Movie")

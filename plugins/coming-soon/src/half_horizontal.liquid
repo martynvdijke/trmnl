@@ -12,21 +12,20 @@
     </div>
   {% else %}
     {% assign it = items[0] %}
-    <div class="columns">
-      <div class="column" style="flex: 0 0 96px; width: 96px">
+    <div class="columns w--full">
+      <div class="column w--24 lg:w--40 shrink-0">
         {% if it.poster %}<img class="image image--cover image-dither rounded w--full aspect--2/3" src="{{ it.poster }}" />{% endif %}
       </div>
       <div class="column w--full">
-        <span class="value lg:value--large">{{ it.title }}</span>
-        {% if it.subtitle %}<span class="label">{{ it.subtitle }}</span>{% endif %}
-        <div class="flex flex--row flex--wrap gap--small">
-          <span class="label">{{ it.kind }}</span>
-          <span class="label">{{ it.air }}</span>
+        <div class="flex flex--col flex--left gap--small">
+          <span class="title lg:title--xlarge clamp--2">{{ it.title }}</span>
+          {% if it.subtitle %}<span class="label lg:label--large clamp--1">{{ it.subtitle }}</span>{% endif %}
+          <span class="label lg:label--large">{{ it.kind }} · {{ it.air }}</span>
         </div>
       </div>
     </div>
   {% endif %}
 </div>
 <div class="title_bar">
-    <span class="title">Coming Soon · {{ count }}</span>
-  </div>
+  <span class="title">Coming Soon · {{ count }}</span>
+</div>

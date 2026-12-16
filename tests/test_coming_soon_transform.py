@@ -38,7 +38,11 @@ def _fake_urlopen(req, timeout=None):
     return _Resp([
         {
             "id": 1,
-            "series": {"id": 1, "title": "My Show"},
+            "series": {
+                "id": 1,
+                "title": "My Show",
+                "images": [{"coverType": "poster", "remoteUrl": "https://art.example.com/pilot.jpg"}],
+            },
             "title": "Pilot",
             "airDateUtc": _future_iso(2),
         },
@@ -46,8 +50,7 @@ def _fake_urlopen(req, timeout=None):
             "id": 2,
             "title": "Big Movie",
             "year": 2099,
-            "airDateUtc": _future_iso(5),
-            "releaseDate": _future_iso(5),
+            "digitalRelease": _future_iso(5),
         },
     ])
 
@@ -68,17 +71,21 @@ class TransformTest(unittest.TestCase):
         out = transform.run({"trmnl": {"plugin_settings": {"custom_fields_values": {"url": ""}}}})
         self.assertIn("error", out)
 
-    @patch("urllib.request.urlopen", _fake_urlopen)
-    def test_calendar_reshaped(self, *_):
+    @patch("urllib.request.urlopen")
+    def test_calendar_reshaped(self, mocked):
+        mocked.side_effect = _fake_urlopen
         out = transform.run(_input())
+        self.assertIn("includeSeries=true", mocked.call_args[0][0].full_url)
+        self.assertNotIn("k", mocked.call_args[0][0].full_url)
         self.assertEqual(out["count"], 2)
         self.assertEqual(out["movies"], 1)
         self.assertEqual(out["episodes"], 1)
         self.assertEqual(out["window_days"], 14)
         kinds = {i["kind"] for i in out["items"]}
         self.assertEqual(kinds, {"Movie", "Episode"})
-        for it in out["items"]:
-            self.assertIn("MediaCover", it["poster"])
+        posters = {it["kind"]: it["poster"] for it in out["items"]}
+        self.assertEqual(posters["Episode"], "https://art.example.com/pilot.jpg")
+        self.assertIn("MediaCover", posters["Movie"])
         # Sorted by air date: episode (day 2) before movie (day 5)
         self.assertEqual(out["items"][0]["kind"], "Episode")
 

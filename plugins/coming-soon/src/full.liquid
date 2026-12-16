@@ -12,25 +12,24 @@
       <span class="label">No releases in the next {{ window_days }} days</span>
     </div>
   {% else %}
-    {% for it in items limit: 4 %}
-      <div class="item">
-        <div class="columns">
-          <div class="column" style="flex: 0 0 56px; width: 56px">
-            {% if it.poster %}<img class="image image--cover image-dither rounded w--full aspect--2/3" src="{{ it.poster }}" />{% endif %}
-          </div>
-          <div class="column w--full gap--none">
-            <span class="value lg:value--large">{{ it.title }}</span>
-            {% if it.subtitle %}<span class="label">{{ it.subtitle }}</span>{% endif %}
-            <div class="flex flex--row flex--wrap gap--small">
-              <span class="label">{{ it.kind }} · {{ it.air }}</span>
+    <div class="columns h--full" data-overflow="true" data-overflow-max-cols="1" data-overflow-counter="true">
+      <div class="column h--full w--full">
+        {% for it in items %}
+          <div class="item w--full">
+            <div class="content flex flex--row flex--left gap w--full">
+              {% if it.poster %}<img class="image image--cover image-dither rounded w--14 lg:w--24 shrink-0 aspect--2/3" src="{{ it.poster }}" />{% endif %}
+              <div class="flex flex--col flex--left gap--small grow">
+                <span class="title title--small lg:title--large clamp--2">{{ it.title }}</span>
+                {% if it.subtitle %}<span class="label lg:label--large clamp--1">{{ it.subtitle }}</span>{% endif %}
+                <span class="label lg:label--large">{{ it.kind }} · {{ it.air }}</span>
+              </div>
             </div>
           </div>
-        </div>
+        {% endfor %}
       </div>
-      {% unless forloop.last %}<div class="hr"></div>{% endunless %}
-    {% endfor %}
+    </div>
   {% endif %}
 </div>
 <div class="title_bar">
-    <span class="title">Coming Soon · {{ count }} in {{ window_days }}d</span>
-  </div>
+  <span class="title">Coming Soon · {{ count }} in {{ window_days }}d</span>
+</div>
