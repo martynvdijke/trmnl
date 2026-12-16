@@ -11,13 +11,13 @@
       <span class="value value--small">Nothing playing</span>
     </div>
   {% else %}
-    <div class="item">
-      <span class="value">{{ title }}</span>
-      {% if author %}<span class="label">{{ author }}</span>{% endif %}
-      <span class="label">{{ progress }}%</span>
+    <div class="flex flex--col flex--left gap w--full">
+      <span class="title lg:title--large" data-clamp="3">{{ title }}</span>
+      {% if author %}<span class="label lg:label--large">{{ author }}</span>{% endif %}
+      <span class="label lg:label--large">{{ progress }}% · {{ current_hours }} h</span>
     </div>
   {% endif %}
 </div>
 <div class="title_bar">
-    <span class="title">Listening</span>
-  </div>
+  <span class="title">Listening</span>
+</div>

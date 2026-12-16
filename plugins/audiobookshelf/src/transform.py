@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Audiobookshelf currently-listening transform for trmnl-audiobookshelf.
 
-Audiobookshelf requires a bearer token. This transform fetches the recent
-listening sessions and picks the one currently in progress (active first,
-otherwise the most recently updated in-progress session), then reshapes it
-into a cover + progress summary for the Liquid templates.
+Audiobookshelf requires a bearer token. This transform fetches the token
+owner's recent listening sessions and picks the most recently updated
+in-progress session, then reshapes it into a cover + progress summary for the
+Liquid templates. Sessions expose currentTime/duration in seconds rather than
+a precomputed progress percentage, and the author is in displayAuthor.
 
 Network is attempted but wrapped in try/except so a missing server or an
 offline sandbox degrades to a clear error rather than a crash.
@@ -25,7 +26,7 @@ def _http(method, url, headers=None, data=None, timeout=10):
 
 def _num(value):
     try:
-        return int(value or 0)
+        return int(float(value or 0))
     except (TypeError, ValueError):
         return 0
 
@@ -35,6 +36,22 @@ def _float(value):
         return float(value or 0)
     except (TypeError, ValueError):
         return 0.0
+
+
+def _author(session, meta):
+    author = (session.get("displayAuthor") or "").strip()
+    if author:
+        return author
+    if isinstance(meta.get("author"), str) and meta["author"].strip():
+        return meta["author"].strip()
+    authors = meta.get("authors") or []
+    if isinstance(authors, list):
+        for item in authors:
+            if isinstance(item, dict) and item.get("name"):
+                return str(item["name"]).strip()
+            if isinstance(item, str) and item.strip():
+                return item.strip()
+    return ""
 
 
 def run(input):
@@ -58,30 +75,44 @@ def run(input):
     try:
         data = _http(
             "GET",
-            base + "/api/sessions?sort=updatedAt&itemsPerPage=20",
+            base + "/api/me/listening-sessions?sort=updatedAt&itemsPerPage=20",
             headers,
         ) or {}
     except Exception:
-        return {"error": "Could not reach Audiobookshelf at " + base + "/api/sessions"}
+        return {
+            "error": "Could not reach Audiobookshelf at "
+            + base
+            + "/api/me/listening-sessions"
+        }
 
     sessions = data.get("sessions", data) if isinstance(data, dict) else data
     if not isinstance(sessions, list):
         sessions = []
 
-    current = None
-    for s in sessions:
-        if isinstance(s, dict) and s.get("isActive"):
-            current = s
-            break
-    if current is None:
+    def updated(s):
+        return _num(s.get("updatedAt") or 0)
+
+    def started(s):
+        return _num(s.get("startedAt") or 0)
+
+    def in_progress(s):
+        duration = _float(s.get("duration") or 0)
+        current = _float(s.get("currentTime") or 0)
+        return duration > 0 and 0 < current < duration
+
+    candidates = [
+        s for s in sessions if isinstance(s, dict) and in_progress(s)
+    ]
+    if not candidates:
         candidates = [
             s
             for s in sessions
-            if isinstance(s, dict) and _float(s.get("progress") or 0) < 1
+            if isinstance(s, dict) and _float(s.get("currentTime") or 0) > 0
         ]
-        if candidates:
-            candidates.sort(key=lambda s: _num(s.get("updatedAt") or 0), reverse=True)
-            current = candidates[0]
+    if not candidates:
+        candidates = [s for s in sessions if isinstance(s, dict)]
+    candidates.sort(key=lambda s: (updated(s), started(s)), reverse=True)
+    current = candidates[0] if candidates else None
 
     if current is None:
         return {
@@ -91,14 +122,20 @@ def run(input):
             "progress": 0,
             "current_time": 0,
             "duration": 0,
+            "current_hours": "0.0",
+            "duration_hours": "0.0",
             "cover": "",
             "is_active": False,
         }
 
     meta = current.get("mediaMetadata", {}) or {}
     title = current.get("displayTitle") or meta.get("title") or ""
-    author = meta.get("author") or ""
-    progress = round(_float(current.get("progress") or 0) * 100)
+    author = _author(current, meta)
+    current_seconds = _float(current.get("currentTime") or 0)
+    duration_seconds = _float(current.get("duration") or 0)
+    progress = 0
+    if duration_seconds > 0:
+        progress = int(round(max(0.0, min(1.0, current_seconds / duration_seconds)) * 100))
     library_item_id = current.get("libraryItemId") or ""
     cover = (base + "/api/items/" + library_item_id + "/cover") if library_item_id else ""
 
@@ -107,10 +144,12 @@ def run(input):
         "title": title,
         "author": author,
         "progress": progress,
-        "current_time": _num(current.get("currentTime") or 0),
-        "duration": _num(current.get("duration") or 0),
+        "current_time": _num(current_seconds),
+        "duration": _num(duration_seconds),
+        "current_hours": "%.1f" % (current_seconds / 3600.0),
+        "duration_hours": "%.1f" % (duration_seconds / 3600.0),
         "cover": cover,
-        "is_active": bool(current.get("isActive")),
+        "is_active": False,
     }
 
 

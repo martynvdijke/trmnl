@@ -12,15 +12,21 @@
     </div>
   {% else %}
     <div class="columns">
-      <div class="column" style="flex: 0 0 96px; width: 96px">
-        {% if cover %}<img class="image image--cover image-dither rounded w--full aspect--2/3" src="{{ cover }}" />{% endif %}
+      <div class="column w--24 lg:w--40 shrink-0">
+        {% if cover %}<img class="image image--contain image-dither rounded w--full aspect--2/3" src="{{ cover }}" />{% endif %}
       </div>
       <div class="column w--full">
-        <span class="value lg:value--large">{{ title }}</span>
-        {% if author %}<span class="label">{{ author }}</span>{% endif %}
+        <span class="title title--large lg:value--large" data-clamp="3">{{ title }}</span>
+        {% if author %}<span class="label lg:label--large">{{ author }}</span>{% endif %}
         {% if duration > 0 %}
-          <div class="bar grow">
-            <div class="bar__fill" style="width: {{ progress }}%"></div>
+          <div class="progress-bar lg:progress-bar--large w--full">
+            <div class="content">
+              <span class="label lg:label--large">{{ current_hours }} of {{ duration_hours }} h</span>
+              <span class="label lg:label--large">{{ progress }}%</span>
+            </div>
+            <div class="track">
+              <div class="fill" style="width: {{ progress }}%"></div>
+            </div>
           </div>
         {% endif %}
       </div>
@@ -28,5 +34,5 @@
   {% endif %}
 </div>
 <div class="title_bar">
-    <span class="title">Currently Listening</span>
-  </div>
+  <span class="title">Currently Listening</span>
+</div>
