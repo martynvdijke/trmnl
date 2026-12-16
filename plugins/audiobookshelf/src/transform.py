@@ -38,6 +38,24 @@ def _float(value):
         return 0.0
 
 
+def _cover_exists(url, headers):
+    """Return True only when the cover URL actually serves an image."""
+    for method in ("HEAD", "GET"):
+        try:
+            req = urllib.request.Request(url, headers=headers, method=method)
+            with urllib.request.urlopen(req, timeout=5) as resp:
+                status = getattr(resp, "status", None) or (
+                    resp.getcode() if hasattr(resp, "getcode") else 200
+                )
+                if 200 <= int(status or 200) < 400:
+                    return True
+        except Exception as e:
+            if method == "HEAD" and getattr(e, "code", None) in (405, 501):
+                continue
+            return False
+    return False
+
+
 def _author(session, meta):
     author = (session.get("displayAuthor") or "").strip()
     if author:
@@ -137,7 +155,11 @@ def run(input):
     if duration_seconds > 0:
         progress = int(round(max(0.0, min(1.0, current_seconds / duration_seconds)) * 100))
     library_item_id = current.get("libraryItemId") or ""
-    cover = (base + "/api/items/" + library_item_id + "/cover") if library_item_id else ""
+    cover = ""
+    if library_item_id:
+        candidate = base + "/api/items/" + library_item_id + "/cover"
+        if _cover_exists(candidate, headers):
+            cover = candidate
 
     return {
         "has_session": True,

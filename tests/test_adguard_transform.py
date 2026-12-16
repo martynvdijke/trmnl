@@ -87,6 +87,20 @@ class TransformTest(unittest.TestCase):
         self.assertEqual(out["queries_display"], "10k")
         self.assertEqual(out["top_blocked"][0]["domain"], "ads.example.com")
         self.assertEqual(out["top_blocked"][0]["count"], 500)
+        self.assertEqual(out["span_hours"], 3)
+
+    @patch("urllib.request.urlopen", _fake_urlopen)
+    def test_day_units_span(self, *_):
+        with patch.object(transform, "_http") as http:
+            http.return_value = {
+                "time_units": "days",
+                "dns_queries": [1, 2, 3, 4, 5, 6, 7],
+                "blocked_filtering": [0, 0, 0, 0, 0, 0, 0],
+            }
+            out = transform.run(_input())
+        self.assertEqual(out["span_hours"], 7 * 24)
+        self.assertEqual(len(out["queries_series"]), 7)
+        self.assertEqual(out["queries_series"][1]["ts"] - out["queries_series"][0]["ts"], 86400)
 
 
 if __name__ == "__main__":

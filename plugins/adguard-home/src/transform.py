@@ -69,17 +69,22 @@ def _hourly_series(stats):
     query_counts = arr("dns_queries")
     n = len(query_counts)
     if n == 0:
-        return [], []
+        return [], [], 0
 
     import datetime
 
-    hour_start = datetime.datetime.now(datetime.timezone.utc).replace(
-        minute=0, second=0, microsecond=0
+    time_units = str(stats.get("time_units") or "hours").lower()
+    is_days = time_units.startswith("day")
+    step = 86400 if is_days else 3600
+    midnight = datetime.datetime.now(datetime.timezone.utc).replace(
+        hour=0, minute=0, second=0, microsecond=0
     )
-
-    def stamps():
-        base = int(hour_start.timestamp())
-        return [base - (n - 1 - i) * 3600 for i in range(n)]
+    base = int(midnight.timestamp()) if is_days else int(
+        datetime.datetime.now(datetime.timezone.utc).replace(
+            minute=0, second=0, microsecond=0
+        ).timestamp()
+    )
+    ts = [base - (n - 1 - i) * step for i in range(n)]
 
     blocked_per_hour = []
     raw_blocked = [
@@ -95,10 +100,10 @@ def _hourly_series(stats):
                 total += _num(source[i])
         blocked_per_hour.append(total)
 
-    ts = stamps()
     queries_series = [{"ts": ts[i], "y": _num(query_counts[i])} for i in range(n)]
     blocked_series = [{"ts": ts[i], "y": blocked_per_hour[i]} for i in range(n)]
-    return queries_series, blocked_series
+    span_hours = n * (24 if is_days else 1)
+    return queries_series, blocked_series, span_hours
 
 
 def run(input):
@@ -141,7 +146,7 @@ def run(input):
     top_blocked = [_normalize_blocked(e) for e in top_raw[:3]]
     top_blocked_domain = top_blocked[0]["domain"] if top_blocked else ""
 
-    queries_series, blocked_series = _hourly_series(stats)
+    queries_series, blocked_series, span_hours = _hourly_series(stats)
 
     return {
         "queries": queries,
@@ -153,6 +158,7 @@ def run(input):
         "top_blocked_domain": top_blocked_domain,
         "queries_series": queries_series,
         "blocked_series": blocked_series,
+        "span_hours": span_hours,
     }
 
 

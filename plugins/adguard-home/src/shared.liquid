@@ -82,7 +82,7 @@
         legend: { enabled: true, align: "right", verticalAlign: "top", margin: px(4), padding: 0, symbolWidth: px(28), itemStyle: { fontSize: font, fontWeight: "400", color: ink } },
         xAxis: {
           type: "datetime", labels: labels, tickPixelInterval: px(110),
-          dateTimeLabelFormats: { hour: "%H:%M", day: "%H:%M" },
+          dateTimeLabelFormats: { hour: "%H:%M", day: "%a" },
           lineWidth: px(1), lineColor: ink, tickWidth: 0,
           gridLineWidth: px(1), gridLineColor: ink, gridLineDashStyle: "Dot"
         },
@@ -125,6 +125,6 @@
     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline>
   </svg>
   <span class="title">AdGuard Home</span>
-  <span class="instance">Past 24 hours{%- if top_domain != blank %} · top: {{ top_domain | truncate: 20 }}{% endif -%}</span>
+  <span class="instance">{%- if span_hours > 24 -%}Past {{ span_hours | divided_by: 24 }} days{%- else -%}Past 24 hours{%- endif -%}{%- if top_domain != blank %} · top: {{ top_domain | truncate: 20 }}{% endif -%}</span>
 </div>
 {% endtemplate %}

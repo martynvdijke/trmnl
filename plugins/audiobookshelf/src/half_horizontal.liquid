@@ -11,11 +11,13 @@
       <span class="value">Nothing playing</span>
     </div>
   {% else %}
-    <div class="columns">
-      <div class="column w--24 lg:w--40 shrink-0">
-        {% if cover %}<img class="image image--contain image-dither rounded w--full aspect--2/3" src="{{ cover }}" />{% endif %}
-      </div>
-      <div class="column w--full">
+    <div class="flex flex--row gap--large w--full h--full">
+      {% if cover != blank %}
+        <div class="flex h--full shrink-0">
+          <img class="image image--contain image-dither rounded h--full" src="{{ cover }}" />
+        </div>
+      {% endif %}
+      <div class="flex flex--col flex--left gap grow w--full">
         <span class="title title--large lg:value--large" data-clamp="3">{{ title }}</span>
         {% if author %}<span class="label lg:label--large">{{ author }}</span>{% endif %}
         {% if duration > 0 %}
