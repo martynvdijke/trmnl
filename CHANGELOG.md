@@ -1,3 +1,10 @@
+## [1.9.2](https://github.com/martynvdijke/trmnl/compare/v1.9.1...v1.9.2) (2026-12-16)
+
+
+### Bug Fixes
+
+* **plugins:** use polled Booklore data and bound BGG retries ([fa3876e](https://github.com/martynvdijke/trmnl/commit/fa3876ee434c63b00602f5f799c8fe8b541f304c))
+
 ## [1.9.1](https://github.com/martynvdijke/trmnl/compare/v1.9.0...v1.9.1) (2026-12-16)
 
 
