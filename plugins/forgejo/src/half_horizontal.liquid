@@ -8,19 +8,25 @@
     </div>
   {% else %}
     <div class="item">
-      <span class="value value--large">{{ open_prs }}</span>
-      <span class="label">PRs</span>
+      <div class="flex flex--col flex--left gap--small">
+        <span class="value value--large lg:value--xxlarge">{{ open_prs }}</span>
+        <span class="label lg:label--large">PRs</span>
+      </div>
     </div>
     <div class="item">
-      <span class="value">{{ open_issues }}</span>
-      <span class="label">issues</span>
+      <div class="flex flex--col flex--left gap--small">
+        <span class="value lg:value--xlarge">{{ open_issues }}</span>
+        <span class="label lg:label--large">issues</span>
+      </div>
     </div>
     <div class="item">
-      <span class="value">{{ ci_running }}</span>
-      <span class="label">CI</span>
+      <div class="flex flex--col flex--left gap--small">
+        <span class="value lg:value--xlarge">{{ ci_running }}</span>
+        <span class="label lg:label--large">CI</span>
+      </div>
     </div>
   {% endif %}
 </div>
 <div class="title_bar">
-    <span class="title">Forgejo</span>
-  </div>
+  <span class="title">Forgejo</span>
+</div>

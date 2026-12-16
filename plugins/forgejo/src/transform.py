@@ -3,8 +3,8 @@
 
 Forgejo requires a token. This transform reads the authenticated user's open
 issues (which include pull requests) and splits them by the presence of the
-``pull_request`` field, then best-effort fetches the CI (Forgejo Actions) runs
-for the user's first repository to surface running workflows and the last run
+``pull_request`` field, then best-effort checks the CI (Forgejo Actions) runs
+across the user's repositories to surface running workflows and the latest run
 result.
 
 Network is attempted but wrapped in try/except so a missing server or an
@@ -72,23 +72,38 @@ def run(input):
 
     ci_running = 0
     last_ci = ""
+    latest_key = ""
     try:
-        repos = _as_list(_http("GET", base + "/api/v1/user/repos?limit=1", headers), "data") or []
-        if repos and isinstance(repos[0], dict):
-            full = repos[0].get("full_name", "")
-            if full:
-                runs = _as_list(
-                    _http("GET", base + "/api/v1/repos/" + full + "/actions/runs?limit=10", headers),
-                    "workflow_runs",
-                ) or []
-                ci_running = sum(
-                    1 for r in runs if isinstance(r, dict) and r.get("status") == "running"
-                )
-                done = [r for r in runs if isinstance(r, dict) and r.get("status") != "running"]
-                if done:
-                    last_ci = done[0].get("conclusion") or done[0].get("status") or ""
+        repos = _as_list(_http("GET", base + "/api/v1/user/repos?limit=20", headers), "data") or []
     except Exception:
-        pass
+        repos = []
+    for repo in repos[:20]:
+        if not isinstance(repo, dict):
+            continue
+        full = repo.get("full_name", "")
+        if not full:
+            continue
+        try:
+            runs = _as_list(
+                _http("GET", base + "/api/v1/repos/" + full + "/actions/runs?limit=10", headers),
+                "workflow_runs",
+            ) or []
+        except Exception:
+            # Repositories without Actions enabled answer 404; skip them.
+            continue
+        for r in runs:
+            if not isinstance(r, dict):
+                continue
+            if r.get("status") == "running":
+                ci_running += 1
+                continue
+            conclusion = r.get("conclusion") or r.get("status") or ""
+            if not conclusion:
+                continue
+            key = str(r.get("updated_at") or r.get("created_at") or "")
+            if not last_ci or (key and key >= latest_key):
+                last_ci = conclusion
+                latest_key = key
 
     return {
         "open_prs": len(pr_list),

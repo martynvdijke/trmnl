@@ -77,6 +77,21 @@ class TransformTest(unittest.TestCase):
         self.assertEqual(len(out["prs"]), 2)
         self.assertEqual(out["prs"][0]["repo"], "me/app")
 
+    @patch("urllib.request.urlopen")
+    def test_checks_repos_without_actions(self, mocked):
+        def side(req, timeout=None):
+            url = req.full_url if hasattr(req, "full_url") else str(req)
+            if "/user/repos" in url:
+                return _Resp([{"full_name": "me/no-actions"}, {"full_name": "me/app"}])
+            if "/repos/me/no-actions/actions/runs" in url:
+                raise OSError("404")
+            return _fake_urlopen(req, timeout)
+
+        mocked.side_effect = side
+        out = transform.run(_input())
+        self.assertEqual(out["ci_running"], 1)
+        self.assertEqual(out["last_ci"], "success")
+
     @patch("urllib.request.urlopen", _fake_urlopen)
     def test_unreachable(self, *_):
         def side(req, timeout=None):

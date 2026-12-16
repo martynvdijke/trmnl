@@ -9,39 +9,42 @@
   {% else %}
     <div class="item">
       <div class="flex flex--row flex--between w--full">
-        <div class="flex flex--col">
-          <span class="value value--large">{{ open_prs }}</span>
-          <span class="label">open PRs</span>
+        <div class="flex flex--col flex--left gap--small">
+          <span class="value value--large lg:value--xxlarge">{{ open_prs }}</span>
+          <span class="label lg:label--large">open PRs</span>
         </div>
-        <div class="flex flex--col">
-          <span class="value value--large">{{ open_issues }}</span>
-          <span class="label">issues</span>
+        <div class="flex flex--col flex--left gap--small">
+          <span class="value lg:value--xlarge">{{ open_issues }}</span>
+          <span class="label lg:label--large">issues</span>
         </div>
-        <div class="flex flex--col">
-          <span class="value value--large">{{ ci_running }}</span>
-          <span class="label">CI running</span>
+        <div class="flex flex--col flex--left gap--small">
+          <span class="value lg:value--xlarge">{{ ci_running }}</span>
+          <span class="label lg:label--large">CI running</span>
         </div>
       </div>
     </div>
-    {% if last_ci %}
+    {% if last_ci != blank %}
       <div class="item">
-        <span class="label label--small">Last CI: {{ last_ci }}</span>
+        <span class="label lg:label--large">Last CI: {{ last_ci }}</span>
       </div>
     {% endif %}
-    <div class="hr"></div>
-    <div class="item">
-      <span class="label label--small">Pull Requests</span>
-      {% for p in prs limit: 5 %}
-        <div class="flex flex--row flex--between w--full">
-          <span class="value value--small">{{ p.title }}</span>
-          <span class="label">{{ p.repo }}</span>
-        </div>
-        {% unless forloop.last %}<div class="hr"></div>{% endunless %}
-      {% endfor %}
-      {% if prs.size > 5 %}<span class="label label--small">+ {{ prs.size | minus: 5 }} more</span>{% endif %}
+    <div class="flex flex--col gap w--full grow h--min-0">
+      <span class="label lg:label--large">Pull Requests</span>
+      {% if prs.size > 0 %}
+        <table class="table lg:table--large h--full" data-table-limit="true">
+          {% for p in prs %}
+            <tr>
+              <td><span class="title title--small lg:title--large" data-clamp="1">{{ p.title }}</span></td>
+              <td><span class="label lg:label--large" data-clamp="1">{{ p.repo }}</span></td>
+            </tr>
+          {% endfor %}
+        </table>
+      {% else %}
+        <span class="label lg:label--large">No open pull requests</span>
+      {% endif %}
     </div>
   {% endif %}
 </div>
 <div class="title_bar">
-    <span class="title">Forgejo</span>
-  </div>
+  <span class="title">Forgejo</span>
+</div>
