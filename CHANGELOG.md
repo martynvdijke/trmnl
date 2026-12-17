@@ -1,3 +1,10 @@
+## [1.9.16](https://github.com/martynvdijke/trmnl/compare/v1.9.15...v1.9.16) (2026-12-17)
+
+
+### Bug Fixes
+
+* **mealie,paperless-ngx:** address trmy review findings ([71e0bc0](https://github.com/martynvdijke/trmnl/commit/71e0bc025c3707c67763f449ffdf8378ceb9ca3e))
+
 ## [1.9.15](https://github.com/martynvdijke/trmnl/compare/v1.9.14...v1.9.15) (2026-12-17)
 
 
