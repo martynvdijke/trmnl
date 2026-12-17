@@ -1,3 +1,10 @@
+## [1.9.15](https://github.com/martynvdijke/trmnl/compare/v1.9.14...v1.9.15) (2026-12-17)
+
+
+### Bug Fixes
+
+* **wallabag,home-assistant:** address trmy review findings ([a5d7717](https://github.com/martynvdijke/trmnl/commit/a5d7717607d0946665aba48cfba13c89a9216e25))
+
 ## [1.9.14](https://github.com/martynvdijke/trmnl/compare/v1.9.13...v1.9.14) (2026-12-17)
 
 
