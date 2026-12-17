@@ -7,18 +7,32 @@
       <span class="label label--small">{{ error | truncate: 90 }}</span>
     </div>
   {% else %}
-    <div class="item">
-      <span class="value">{{ down }}</span>
-      <span class="label">down · {{ up }} up</span>
-    </div>
-    {% if down_monitors.size > 0 %}
-      <div class="item">
-        <span class="value value--small">{{ down_monitors[0].name }}</span>
-        <span class="label">first down</span>
+    <div class="grid grid--cols-3 w--full">
+      <div class="flex flex--col flex--left">
+        <span class="value value--large lg:value--xlarge">{{ total }}</span>
+        <span class="label lg:label--large">{% if total == 1 %}monitor{% else %}monitors{% endif %}</span>
       </div>
-    {% endif %}
+      <div class="flex flex--col flex--left">
+        <span class="value value--large lg:value--xlarge">{{ up }}</span>
+        <span class="label lg:label--large">up</span>
+      </div>
+      <div class="flex flex--col flex--left">
+        <span class="value value--large lg:value--xlarge">{{ down }}</span>
+        <span class="label lg:label--large">down</span>
+      </div>
+    </div>
+    <div class="w--full grow h--min-0">
+      <table class="table lg:table--large w--full" data-table-limit="true">
+        {% for m in monitors %}
+          <tr>
+            <td><span class="title title--small lg:title--large" data-clamp="1">{{ m.name }}</span></td>
+            <td><span class="label lg:label--large{% if m.status == 'down' %} label--filled{% endif %}">{{ m.status }}{% if m.message != blank %} · {{ m.message }}{% endif %}</span></td>
+          </tr>
+        {% endfor %}
+      </table>
+    </div>
   {% endif %}
 </div>
 <div class="title_bar">
-    <span class="title">Uptime Kuma</span>
-  </div>
+  <span class="title">Uptime Kuma</span>
+</div>

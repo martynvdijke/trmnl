@@ -7,18 +7,32 @@
       <span class="label label--small">{{ error | truncate: 90 }}</span>
     </div>
   {% else %}
-    <div class="item">
-      <span class="value">{{ total }}</span>
-      <span class="label">{% if total == 1 %}drive{% else %}drives{% endif %} · {{ failed_count }} failed</span>
-    </div>
-    {% if failed_count > 0 %}
-      <div class="item">
-        <span class="value value--small">{{ failed | join: ", " }}</span>
-        <span class="label">failing</span>
+    <div class="grid grid--cols-3 w--full">
+      <div class="flex flex--col flex--left">
+        <span class="value value--large lg:value--xlarge">{{ total }}</span>
+        <span class="label lg:label--large">{% if total == 1 %}drive{% else %}drives{% endif %}</span>
       </div>
-    {% endif %}
+      <div class="flex flex--col flex--left">
+        <span class="value value--large lg:value--xlarge">{{ failed_count }}</span>
+        <span class="label lg:label--large">failed</span>
+      </div>
+      <div class="flex flex--col flex--left">
+        <span class="value value--large lg:value--xlarge">{{ warned_count }}</span>
+        <span class="label lg:label--large">warned</span>
+      </div>
+    </div>
+    <div class="w--full grow h--min-0">
+      <table class="table lg:table--large w--full" data-table-limit="true">
+        {% for d in devices %}
+          <tr>
+            <td><span class="title title--small lg:title--large" data-clamp="1">{{ d.name }}</span></td>
+            <td><span class="label lg:label--large{% if d.status == 'FAIL' %} label--filled{% endif %}">{{ d.status }}{% if d.temp > 0 %} · {{ d.temp }}°C{% endif %}</span></td>
+          </tr>
+        {% endfor %}
+      </table>
+    </div>
   {% endif %}
 </div>
 <div class="title_bar">
-    <span class="title">Scrutiny</span>
-  </div>
+  <span class="title">Scrutiny</span>
+</div>

@@ -7,34 +7,32 @@
       <span class="label label--small">{{ error | truncate: 90 }}</span>
     </div>
   {% else %}
-    <div class="item">
-      <div class="flex flex--row flex--between w--full">
-        <div class="flex flex--col">
-          <span class="value value--large">{{ inbox_count }}</span>
-          <span class="label">Inbox</span>
-        </div>
-        <div class="flex flex--col">
-          <span class="value value--large">{{ total_documents }}</span>
-          <span class="label">Total</span>
-        </div>
+    <div class="grid grid--cols-2 w--full">
+      <div class="flex flex--col flex--left">
+        <span class="value value--large lg:value--xlarge">{{ inbox_count }}</span>
+        <span class="label lg:label--large">Inbox</span>
+      </div>
+      <div class="flex flex--col flex--left">
+        <span class="value value--large lg:value--xlarge">{{ total_documents }}</span>
+        <span class="label lg:label--large">Total</span>
       </div>
     </div>
     {% if recent.size > 0 %}
       <div class="hr"></div>
-      <div class="item">
-        <span class="label label--small">Recent</span>
-        {% for doc in recent limit: 5 %}
-          <div class="flex flex--row flex--between w--full">
-            <span class="value value--small">{{ doc.title }}</span>
-            <span class="label">{{ doc.created }}</span>
-          </div>
-          {% unless forloop.last %}<div class="hr"></div>{% endunless %}
-        {% endfor %}
-        {% if recent.size > 5 %}<span class="label label--small">+ {{ recent.size | minus: 5 }} more</span>{% endif %}
+      <div class="flex flex--col flex--left gap w--full grow h--min-0">
+        <span class="label lg:label--large">Recent</span>
+        <table class="table lg:table--large w--full" data-table-limit="true">
+          {% for doc in recent %}
+            <tr>
+              <td><span class="title title--small lg:title--large" data-clamp="1">{{ doc.title }}</span></td>
+              <td><span class="label lg:label--large">{{ doc.created }}</span></td>
+            </tr>
+          {% endfor %}
+        </table>
       </div>
     {% endif %}
   {% endif %}
 </div>
 <div class="title_bar">
-    <span class="title">Paperless-ngx</span>
-  </div>
+  <span class="title">Paperless-ngx</span>
+</div>

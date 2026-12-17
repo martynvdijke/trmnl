@@ -31,7 +31,9 @@ def _num(value):
 
 
 def _bucket(status):
-    """Map Scrutiny's status strings (passed/failed/warning) to FAIL/WARN/OK."""
+    """Map Scrutiny's status codes/strings to FAIL/WARN/OK."""
+    if isinstance(status, int):
+        return "FAIL" if status & 3 else "OK"
     s = str(status or "").lower()
     if "fail" in s:
         return "FAIL"

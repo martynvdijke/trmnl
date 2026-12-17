@@ -30,10 +30,23 @@ class _Resp:
 
 
 def _fake_urlopen(req, timeout=None):
+    url = req.full_url if hasattr(req, "full_url") else str(req)
+    if "/heartbeat/" in url:
+        return _Resp({
+            "heartbeatList": {
+                "1": [{"status": 1}],
+                "2": [{"status": 0, "msg": "502"}],
+            }
+        })
     return _Resp({
-        "monitors": [
-            {"name": "Website", "status": "up", "online": True},
-            {"name": "API", "status": "down", "online": False, "message": "502"},
+        "publicGroupList": [
+            {
+                "monitorList": [
+                    {"id": 1, "name": "Website"},
+                    {"id": 2, "name": "API"},
+                    {"id": 3, "name": "New Monitor"},
+                ]
+            }
         ]
     })
 
@@ -57,19 +70,23 @@ class TransformTest(unittest.TestCase):
     @patch("urllib.request.urlopen", _fake_urlopen)
     def test_status_reshaped(self, *_):
         out = transform.run(_input())
-        self.assertEqual(out["total"], 2)
+        self.assertEqual(out["total"], 3)
         self.assertEqual(out["up"], 1)
         self.assertEqual(out["down"], 1)
-        self.assertEqual(out["pending"], 0)
+        self.assertEqual(out["pending"], 1)
         self.assertEqual(len(out["down_monitors"]), 1)
         self.assertEqual(out["down_monitors"][0]["name"], "API")
         self.assertEqual(out["down_monitors"][0]["message"], "502")
+        self.assertEqual(out["monitors"][0]["name"], "API")
         self.assertFalse(out["all_up"])
 
     @patch("urllib.request.urlopen", _fake_urlopen)
     def test_all_up(self, *_):
         def side(req, timeout=None):
-            return _Resp({"monitors": [{"name": "Website", "status": "up", "online": True}]})
+            url = req.full_url if hasattr(req, "full_url") else str(req)
+            if "/heartbeat/" in url:
+                return _Resp({"heartbeatList": {"1": [{"status": 1}]}})
+            return _Resp({"publicGroupList": [{"monitorList": [{"id": 1, "name": "Website"}]}]})
 
         with patch("urllib.request.urlopen", side_effect=side):
             out = transform.run(_input())

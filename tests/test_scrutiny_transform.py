@@ -41,7 +41,7 @@ def _fake_urlopen(req, timeout=None):
                 },
                 "uuid-2": {
                     "device": {"device_name": "sdb", "model_name": "Seagate",
-                               "device_status": "failed"},
+                               "device_status": 1},
                     "smart": {"temp": 55, "power_on_hours": 30000},
                 },
                 "uuid-3": {

@@ -63,7 +63,7 @@ class TransformTest(unittest.TestCase):
         }
         certs = [
             {"domain_names": ["far.example.com"], "expiresOn": "2099-01-01T00:00:00.000Z"},
-            {"domain_names": ["soon.example.com"], "expiresOn": "2026-08-25T00:00:00.000Z"},
+            {"domain_names": ["soon.example.com"], "expires_on": "2027-01-10 00:00:00"},
         ]
         with mock.patch(
             "urllib.request.urlopen",

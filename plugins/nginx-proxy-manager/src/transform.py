@@ -82,7 +82,9 @@ def run(input):
     for c in certs_raw:
         domains = c.get("domain_names") or []
         domain = domains[0] if domains else (c.get("domain") or "unknown")
-        days = _days_left(c.get("expiresOn") or c.get("notAfter"))
+        days = _days_left(
+            c.get("expires_on") or c.get("expiresOn") or c.get("notAfter")
+        )
         expiring_soon = bool(days is not None and days <= 30)
         if expiring_soon:
             expiring_soon_count += 1

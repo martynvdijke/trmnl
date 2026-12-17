@@ -1,30 +1,38 @@
 {% comment %}TRMNL fields: {{ url }} {{ username }} {{ password }}{% endcomment %}
-{% if error %}
 <div class="layout layout--col gap--small">
-  <div class="item">
-    <div class="content">
-      <span class="value value--small">Not connected</span>
-      <span class="label">Check this plugin's connection settings.</span>
-      <span class="label label--small">{{ error | truncate: 90 }}</span>
+  {% if error %}
+    <div class="item">
+      <div class="content">
+        <span class="value value--small">Not connected</span>
+        <span class="label">Check this plugin's connection settings.</span>
+        <span class="label label--small">{{ error | truncate: 90 }}</span>
+      </div>
     </div>
-  </div>
-</div>
-{% else %}
-
-<div class="layout layout--col gap--small">
-
-  <div class="item">
-    <div class="content">
-      <div class="value">{{ count }}</div>
-      <div class="label label--small">certificates</div>
-      {% if expiring_soon_count > 0 %}
-      <div class="flex flex--row flex--wrap gap--small">{{ expiring_soon_count }} expiring soon</div>
-      {% endif %}
+  {% else %}
+    <div class="item">
+      <div class="content">
+        <div class="value value--large lg:value--xlarge">{{ count }}</div>
+        <div class="label lg:label--large">certificates</div>
+        {% if expiring_soon_count > 0 %}
+          <div class="label lg:label--large">{{ expiring_soon_count }} expiring soon</div>
+        {% endif %}
+      </div>
     </div>
-  </div>
+    {% if count > 0 %}
+      <div class="w--full grow h--min-0">
+        <table class="table lg:table--large w--full" data-table-limit="true">
+          {% for c in certs %}
+            <tr>
+              <td><span class="label lg:label--large" data-clamp="1">{{ c.domain }}</span></td>
+              <td><span class="label lg:label--large{% if c.expiring_soon %} label--filled{% endif %}">{{ c.days_left }}d</span></td>
+            </tr>
+          {% endfor %}
+        </table>
+      </div>
+    {% endif %}
+  {% endif %}
 </div>
-{% endif %}
 <div class="title_bar">
-    <span class="title">NPM Certs</span>
-    <span class="label">{{ count }}</span>
-  </div>
+  <span class="title">NPM Certs</span>
+  <span class="label">{{ count }}</span>
+</div>

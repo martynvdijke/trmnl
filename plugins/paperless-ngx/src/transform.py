@@ -55,7 +55,7 @@ def run(input):
 
     recent = []
     try:
-        doc_data = _http(base + "/api/documents/?page_size=5&ordering=-created", headers=headers) or {}
+        doc_data = _http(base + "/api/documents/?page_size=20&ordering=-created", headers=headers) or {}
         results = doc_data.get("results")
         if not isinstance(results, list):
             results = []

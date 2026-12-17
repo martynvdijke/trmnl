@@ -38,7 +38,7 @@ custom_fields:
   help_text: Please include the protocol (e.g. http or https)
 - keyname: username
   name: NPM Username
-  field_type: text
+  field_type: string
   description: Your Nginx Proxy Manager login email
   placeholder: admin@example.com
   help_text: The email you use to sign in to NPM
