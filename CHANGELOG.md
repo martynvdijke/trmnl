@@ -1,3 +1,10 @@
+## [1.9.13](https://github.com/martynvdijke/trmnl/compare/v1.9.12...v1.9.13) (2026-12-17)
+
+
+### Bug Fixes
+
+* **central:** address trmy review findings for five plugins ([1181b2b](https://github.com/martynvdijke/trmnl/commit/1181b2b3c7e680cf470e29065a94f7284cf1b321))
+
 ## [1.9.12](https://github.com/martynvdijke/trmnl/compare/v1.9.11...v1.9.12) (2026-12-16)
 
 
