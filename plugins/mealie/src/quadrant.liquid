@@ -11,13 +11,13 @@
     <div class="grid grid--cols-2">
       <div class="item">
         <div class="content">
-          <span class="value value--small lg:value--base">{{ name }}</span>
-          {% if total_time %}<span class="label">{{ total_time }}</span>{% endif %}
-          {% if servings %}<span class="label label--small">{{ servings }} servings</span>{% endif %}
+          <span class="title lg:title--large" data-clamp="3" data-clamp-lg="4">{{ name }}</span>
+          {% if total_time != blank %}<span class="label lg:label--large">{{ total_time }}</span>{% endif %}
+          {% if servings > 0 %}<span class="label label--small lg:label--large">{{ servings | round }} servings</span>{% endif %}
         </div>
       </div>
       <div class="item">
-        {% if image %}
+        {% if image != blank %}
           <img class="image image--cover image-dither rounded w--full aspect--4/3" src="{{ image }}" />
         {% elsif rating %}
           <div class="content">
@@ -29,5 +29,5 @@
   {% endif %}
 </div>
 <div class="title_bar">
-    <span class="title">Recipe</span>
-  </div>
+  <span class="title">Recipe</span>
+</div>

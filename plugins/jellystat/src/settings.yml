@@ -38,7 +38,7 @@ custom_fields:
   help_text: Please include the protocol (e.g. http or https)
 - keyname: username
   name: Jellystat Username
-  field_type: text
+  field_type: string
   description: Username for your Jellystat account
   placeholder: Your Jellystat username
   help_text: The account used to sign in to Jellystat

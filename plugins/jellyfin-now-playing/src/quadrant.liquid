@@ -12,23 +12,25 @@
     </div>
   {% else %}
     {% assign p = playing[0] %}
-    <div class="item">
-      <span class="value">{{ p.title }}</span>
-      {% if p.subtitle %}<span class="label">{{ p.subtitle }}</span>{% endif %}
+    <div class="flex flex--col flex--left gap--small w--full">
+      <span class="title lg:title--xlarge" data-clamp="1">{{ p.title }}</span>
+      {% if p.subtitle %}<span class="label lg:label--large">{{ p.subtitle }}</span>{% endif %}
       <div class="flex flex--row flex--wrap gap--small">
-        {% if p.user %}<span class="label">{{ p.user }}</span>{% endif %}
+        {% if p.user %}<span class="label lg:label--large">{{ p.user }}</span>{% endif %}
       </div>
       {% if p.runtime_min > 0 %}
-        <div class="flex flex--row flex--wrap gap--small">
-          <span class="label">{{ p.position_min }} / {{ p.runtime_min }} min</span>
-        </div>
-        <div class="bar grow">
-          <div class="bar__fill" style="width: {{ p.progress }}%"></div>
+        <div class="progress-bar lg:progress-bar--large w--full">
+          <div class="content">
+            <span class="label lg:label--large">{{ p.position_min }} / {{ p.runtime_min }} min</span>
+          </div>
+          <div class="track">
+            <div class="fill" style="width: {{ p.progress }}%"></div>
+          </div>
         </div>
       {% endif %}
     </div>
   {% endif %}
 </div>
 <div class="title_bar">
-    <span class="title">Now Playing</span>
-  </div>
+  <span class="title">Now Playing</span>
+</div>

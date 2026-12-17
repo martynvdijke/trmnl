@@ -63,9 +63,10 @@ def _fetch_detail(url, api_key, slug):
 
 def _summary_card(recipe, url, detail):
     image = ""
-    file_name = recipe.get("image") or ""
-    if file_name:
-        image = f"{url}/api/media/recipes/{recipe.get('id', '')}/images/{file_name}"
+    if recipe.get("image"):
+        image = (
+            f"{url}/api/media/recipes/{recipe.get('id', '')}/images/original.webp"
+        )
 
     card = {
         "name": recipe.get("name", ""),
@@ -84,9 +85,12 @@ def _summary_card(recipe, url, detail):
     }
 
     if detail:
-        card["ingredients"] = [
-            _format_ingredient(i) for i in (detail.get("recipeIngredient") or [])
-        ]
+        ingredients = []
+        for item in detail.get("recipeIngredient") or []:
+            text = _format_ingredient(item).strip()
+            if text and text not in ("0", "0.0"):
+                ingredients.append(text)
+        card["ingredients"] = ingredients
         card["instructions"] = [
             _text(i.get("text", "")).strip()
             for i in (detail.get("recipeInstructions") or [])

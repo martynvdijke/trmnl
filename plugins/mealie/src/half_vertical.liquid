@@ -8,21 +8,21 @@
       </div>
     </div>
   {% else %}
-    <div class="grid grid--cols-2">
+    <div class="grid grid--cols-2 lg:portrait:grid--cols-1">
       <div class="item">
         <div class="content">
-          <span class="value">{{ name }}</span>
-          {% if total_time %}<span class="label">{{ total_time }}</span>{% endif %}
-          {% if servings %}<span class="label">{{ servings }} servings</span>{% endif %}
-          {% if prep_time %}<span class="label label--small">Prep {{ prep_time }}</span>{% endif %}
+          <span class="title lg:title--xlarge" data-clamp="3" data-clamp-lg="5">{{ name }}</span>
+          {% if total_time != blank %}<span class="label lg:label--large">{{ total_time }}</span>{% endif %}
+          {% if servings > 0 %}<span class="label lg:label--large">{{ servings | round }} servings</span>{% endif %}
+          {% if prep_time != blank %}<span class="label label--small lg:label--base">Prep {{ prep_time }}</span>{% endif %}
         </div>
       </div>
       <div class="item">
-        {% if image %}
+        {% if image != blank %}
           <img class="image image--cover image-dither rounded w--full aspect--16/9" src="{{ image }}" />
         {% elsif description %}
           <div class="content">
-            <span class="label label--small">{{ description | truncate: 60 }}</span>
+            <span class="label label--small lg:label--base" data-clamp="2">{{ description }}</span>
           </div>
         {% endif %}
       </div>
@@ -30,12 +30,15 @@
     {% if ingredients.size > 0 %}
       <div class="item">
         <div class="content">
-          <span class="label label--small">Ingredients</span>
-          {% for ingredient in ingredients limit: 4 %}
-            <span class="label">• {{ ingredient }}</span>
+          <span class="label label--small lg:label--base">Ingredients</span>
+          {% for ingredient in ingredients limit: 10 %}
+            <span class="label lg:label--base{% if forloop.index > 4 %} hidden lg:visible{% endif %}">• {{ ingredient }}</span>
           {% endfor %}
           {% if ingredients.size > 4 %}
-            <span class="label label--small">+ {{ ingredients.size | minus: 4 }} more</span>
+            <span class="label label--small lg:label--base lg:hidden">+ {{ ingredients.size | minus: 4 }} more</span>
+          {% endif %}
+          {% if ingredients.size > 10 %}
+            <span class="label label--small lg:label--base hidden lg:visible">+ {{ ingredients.size | minus: 10 }} more</span>
           {% endif %}
         </div>
       </div>
@@ -43,5 +46,5 @@
   {% endif %}
 </div>
 <div class="title_bar">
-    <span class="title">Recipe of the Day</span>
-  </div>
+  <span class="title">Recipe of the Day</span>
+</div>

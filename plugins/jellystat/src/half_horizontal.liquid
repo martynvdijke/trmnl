@@ -8,21 +8,27 @@
     </div>
   {% else %}
     <div class="item">
-      <span class="value value--large">{{ hours }}</span>
-      <span class="label">hours watched</span>
+      <div class="flex flex--col flex--left gap--small">
+        <span class="value value--xlarge lg:value--xxlarge">{{ hours }}</span>
+        <span class="label lg:label--large">hours watched</span>
+      </div>
     </div>
     <div class="item">
-      <span class="value">{{ plays }}</span>
-      <span class="label">plays · {{ users }} users</span>
+      <div class="flex flex--col flex--left gap--small">
+        <span class="value lg:value--xlarge">{{ plays }}</span>
+        <span class="label lg:label--large">plays · {{ users }} users</span>
+      </div>
     </div>
     {% if top_show %}
       <div class="item">
-        <span class="value value--small">{{ top_show.name }}</span>
-        <span class="label">top show</span>
+        <div class="flex flex--col flex--left gap--small">
+          <span class="title lg:title--xlarge" data-clamp="2">{{ top_show.name }}</span>
+          <span class="label lg:label--large">top show</span>
+        </div>
       </div>
     {% endif %}
   {% endif %}
 </div>
 <div class="title_bar">
-    <span class="title">Jellystat</span>
-  </div>
+  <span class="title">Jellystat</span>
+</div>

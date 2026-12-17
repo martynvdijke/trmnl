@@ -11,16 +11,16 @@
     <div class="grid grid--cols-2">
       <div class="item">
         <div class="content">
-          <span class="value value--large">{{ name }}</span>
-          {% if description %}<span class="label label--small">{{ description | truncate: 90 }}</span>{% endif %}
-          {% if prep_time %}<span class="label">Prep {{ prep_time }}</span>{% endif %}
-          {% if cook_time %}<span class="label">Cook {{ cook_time }}</span>{% endif %}
-          {% if total_time %}<span class="label">Total {{ total_time }}</span>{% endif %}
-          {% if servings %}<span class="label">{{ servings }} servings</span>{% endif %}
+          <span class="title lg:title--xlarge" data-clamp="3" data-clamp-lg="5">{{ name }}</span>
+          {% if description != blank %}<span class="label lg:label--base" data-clamp="2">{{ description }}</span>{% endif %}
+          {% if prep_time != blank %}<span class="label lg:label--large">Prep {{ prep_time }}</span>{% endif %}
+          {% if cook_time != blank %}<span class="label lg:label--large">Cook {{ cook_time }}</span>{% endif %}
+          {% if total_time != blank %}<span class="label lg:label--large">Total {{ total_time }}</span>{% endif %}
+          {% if servings > 0 %}<span class="label lg:label--large">{{ servings | round }} servings</span>{% endif %}
         </div>
       </div>
       <div class="item">
-        {% if image %}
+        {% if image != blank %}
           <img class="image image--cover image-dither rounded w--full aspect--21/9" src="{{ image }}" />
         {% elsif rating %}
           <div class="content">
@@ -36,10 +36,10 @@
           <div class="content">
             <span class="value value--small lg:value--base">Ingredients</span>
             {% for ingredient in ingredients limit: 6 %}
-              <span class="label label--small">• {{ ingredient }}</span>
+              <span class="label label--small lg:label--base">• {{ ingredient }}</span>
             {% endfor %}
             {% if ingredients.size > 6 %}
-              <span class="label label--small">+ {{ ingredients.size | minus: 6 }} more ingredients</span>
+              <span class="label label--small lg:label--base">+ {{ ingredients.size | minus: 6 }} more ingredients</span>
             {% endif %}
           </div>
         </div>
@@ -49,10 +49,10 @@
           <div class="content">
             <span class="value value--small lg:value--base">Instructions</span>
             {% for instruction in instructions limit: 4 %}
-              <span class="label label--small">{{ forloop.index }}. {{ instruction | truncate: 120 }}</span>
+              <span class="label label--small lg:label--base">{{ forloop.index }}. {{ instruction | truncate: 120 }}</span>
             {% endfor %}
             {% if instructions.size > 4 %}
-              <span class="label label--small">+ {{ instructions.size | minus: 4 }} more steps</span>
+              <span class="label label--small lg:label--base">+ {{ instructions.size | minus: 4 }} more steps</span>
             {% endif %}
           </div>
         </div>
@@ -61,5 +61,5 @@
   {% endif %}
 </div>
 <div class="title_bar">
-    <span class="title">Recipe of the Day</span>
-  </div>
+  <span class="title">Recipe of the Day</span>
+</div>

@@ -14,7 +14,7 @@
         <div class="value value--xxxlarge lg:value--giga">{{ unread }}</div>
         <div class="label lg:label--large">unread articles</div>
         {% if labels.size > 0 %}
-          <div class="flex flex--row flex--wrap gap">
+          <div class="flex flex--row flex--wrap flex--left gap">
             {% for l in labels limit: 4 %}
               <div class="flex flex--row flex--left gap--small">
                 <span class="value value--small lg:value--large">{{ l.count }}</span>

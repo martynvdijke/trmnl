@@ -116,7 +116,7 @@ class TransformTest(unittest.TestCase):
         expected_recipe = next(r for r in items if r["slug"] == out["slug"])
         self.assertEqual(
             out["image"],
-            f"{url}/api/media/recipes/{expected_recipe['id']}/images/{expected_recipe['image']}",
+            f"{url}/api/media/recipes/{expected_recipe['id']}/images/original.webp",
         )
         self.assertEqual(out["url"], f"{url}/recipe/{expected_recipe['slug']}")
 
@@ -136,6 +136,7 @@ class TransformTest(unittest.TestCase):
             "recipeIngredient": [
                 {"quantity": "2", "unit": {"name": "cups"}, "food": {"name": "flour"}, "note": "", "display": ""},
                 {"quantity": "", "unit": {}, "food": {}, "note": "", "display": "salt to taste"},
+                {"quantity": "0.0", "unit": {}, "food": {}, "note": "", "display": "0.0"},
             ],
             "recipeInstructions": [
                 {"text": "Mix flour"},

@@ -1,5 +1,5 @@
 {% comment %}TRMNL fields: {{ url }} {{ username }} {{ password }}{% endcomment %}
-<div class="layout layout--col layout--stretch gap">
+<div class="layout layout--col layout--stretch-x gap">
   {% if error %}
     <div class="item">
       <span class="value value--small">Not connected</span>
@@ -9,33 +9,38 @@
   {% else %}
     <div class="item">
       <div class="flex flex--row flex--between w--full">
-        <div class="flex flex--col">
-          <span class="value value--large">{{ hours }}</span>
-          <span class="label">hours watched</span>
+        <div class="flex flex--col flex--left gap--small">
+          <span class="value value--xlarge lg:value--xxlarge">{{ hours }}</span>
+          <span class="label lg:label--large">hours watched</span>
         </div>
-        <div class="flex flex--col">
-          <span class="value value--large">{{ plays }}</span>
-          <span class="label">plays</span>
+        <div class="flex flex--col flex--left gap--small">
+          <span class="value value--xlarge lg:value--xxlarge">{{ plays }}</span>
+          <span class="label lg:label--large">plays</span>
         </div>
-        <div class="flex flex--col">
-          <span class="value value--large">{{ users }}</span>
-          <span class="label">users</span>
+        <div class="flex flex--col flex--left gap--small">
+          <span class="value value--xlarge lg:value--xxlarge">{{ users }}</span>
+          <span class="label lg:label--large">users</span>
         </div>
       </div>
     </div>
     <div class="hr"></div>
-    <div class="item">
-      <span class="label label--small">Top Shows</span>
-      {% for s in top_shows %}
-        <div class="flex flex--row flex--between w--full">
-          <span class="value value--small">{{ s.name }}</span>
-          <span class="label">{{ s.plays }} plays · {{ s.hours }}h</span>
-        </div>
-        {% unless forloop.last %}<div class="hr"></div>{% endunless %}
-      {% endfor %}
+    <div class="flex flex--col flex--left gap w--full grow h--min-0">
+      <span class="label lg:label--large">Top Shows</span>
+      {% if top_shows.size > 0 %}
+        <table class="table lg:table--large w--full h--full" data-table-limit="true">
+          {% for s in top_shows %}
+            <tr>
+              <td><span class="title title--small lg:title--large" data-clamp="1">{{ s.name }}</span></td>
+              <td><span class="label lg:label--large">{{ s.plays }} plays · {{ s.hours }}h</span></td>
+            </tr>
+          {% endfor %}
+        </table>
+      {% else %}
+        <span class="label lg:label--large">No shows watched yet</span>
+      {% endif %}
     </div>
   {% endif %}
 </div>
 <div class="title_bar">
-    <span class="title">Jellystat · This Month</span>
-  </div>
+  <span class="title">Jellystat · This Month</span>
+</div>

@@ -10,24 +10,24 @@
   {% else %}
     <div class="item">
       <div class="content">
-        <span class="value">{{ name }}</span>
-        {% if description %}<span class="label label--small">{{ description | truncate: 70 }}</span>{% endif %}
+        <span class="title lg:title--xlarge" data-clamp="1" data-clamp-lg="2">{{ name }}</span>
+        {% if description != blank %}<span class="label label--small lg:label--base" data-clamp="2">{{ description }}</span>{% endif %}
         <div class="flex flex--row flex--wrap gap--small">
-          {% if total_time %}<span class="label">{{ total_time }}</span>{% endif %}
-          {% if servings %}<span class="label">{{ servings }} servings</span>{% endif %}
-          {% if rating %}<span class="label">★ {{ rating }}</span>{% endif %}
+          {% if total_time != blank %}<span class="label lg:label--large">{{ total_time }}</span>{% endif %}
+          {% if servings > 0 %}<span class="label lg:label--large">{{ servings | round }} servings</span>{% endif %}
+          {% if rating %}<span class="label lg:label--large">★ {{ rating }}</span>{% endif %}
         </div>
       </div>
     </div>
     {% if ingredients.size > 0 %}
       <div class="item">
         <div class="content">
-          <span class="label label--small">Ingredients</span>
+          <span class="label label--small lg:label--base">Ingredients</span>
           {% for ingredient in ingredients limit: 3 %}
-            <span class="label">• {{ ingredient }}</span>
+            <span class="label lg:label--base">• {{ ingredient }}</span>
           {% endfor %}
           {% if ingredients.size > 3 %}
-            <span class="label label--small">+ {{ ingredients.size | minus: 3 }} more</span>
+            <span class="label label--small lg:label--base">+ {{ ingredients.size | minus: 3 }} more</span>
           {% endif %}
         </div>
       </div>
@@ -35,5 +35,5 @@
   {% endif %}
 </div>
 <div class="title_bar">
-    <span class="title">Recipe of the Day</span>
-  </div>
+  <span class="title">Recipe of the Day</span>
+</div>

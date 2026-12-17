@@ -13,26 +13,28 @@
     </div>
   {% else %}
     {% for p in playing %}
-      <div class="item">
-        <div class="columns">
-          <div class="column" style="flex: 0 0 56px; width: 56px">
+      <div class="item{% if forloop.index > 2 %} hidden lg:visible{% endif %}">
+        <div class="flex flex--row gap w--full">
+          <div class="w--14 lg:w--24 shrink-0">
             {% if p.poster %}<img class="image image--cover image-dither rounded w--full aspect--2/3" src="{{ p.poster }}" />{% endif %}
           </div>
-          <div class="column w--full gap--none">
-            <span class="value lg:value--large">{{ p.title }}</span>
-            {% if p.subtitle %}<span class="label">{{ p.subtitle }}</span>{% endif %}
+          <div class="flex flex--col flex--left gap--small grow w--min-0">
+            <span class="title lg:title--xlarge" data-clamp="1">{{ p.title }}</span>
+            {% if p.subtitle %}<span class="label lg:label--large">{{ p.subtitle }}</span>{% endif %}
             <div class="flex flex--row flex--wrap gap--small">
-              {% if p.user %}<span class="label">{{ p.user }}</span>{% endif %}
-              {% if p.device %}<span class="label">{{ p.device }}</span>{% endif %}
-              {% if p.paused %}<span class="label">Paused</span>{% endif %}
-              {% if p.transcoding %}<span class="label">Transcoding</span>{% endif %}
+              {% if p.user %}<span class="label lg:label--large">{{ p.user }}</span>{% endif %}
+              {% if p.device %}<span class="label lg:label--large">{{ p.device }}</span>{% endif %}
+              {% if p.paused %}<span class="label lg:label--large">Paused</span>{% endif %}
+              {% if p.transcoding %}<span class="label lg:label--large">Transcoding</span>{% endif %}
             </div>
             {% if p.runtime_min > 0 %}
-              <div class="flex flex--row flex--wrap gap--small">
-                <span class="label">{{ p.position_min }} / {{ p.runtime_min }} min</span>
-              </div>
-              <div class="bar grow">
-                <div class="bar__fill" style="width: {{ p.progress }}%"></div>
+              <div class="progress-bar lg:progress-bar--large w--full">
+                <div class="content">
+                  <span class="label lg:label--large">{{ p.position_min }} / {{ p.runtime_min }} min</span>
+                </div>
+                <div class="track">
+                  <div class="fill" style="width: {{ p.progress }}%"></div>
+                </div>
               </div>
             {% endif %}
           </div>
@@ -43,5 +45,5 @@
   {% endif %}
 </div>
 <div class="title_bar">
-    <span class="title">Now Playing · {{ count }} active</span>
-  </div>
+  <span class="title">Now Playing · {{ count }} active</span>
+</div>
