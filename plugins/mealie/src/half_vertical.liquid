@@ -8,10 +8,10 @@
       </div>
     </div>
   {% else %}
+    <span class="title lg:title--xlarge w--full" data-clamp="3" data-clamp-lg="5">{{ name }}</span>
     <div class="grid grid--cols-2 lg:portrait:grid--cols-1">
       <div class="item">
         <div class="content">
-          <span class="title lg:title--xlarge" data-clamp="3" data-clamp-lg="5">{{ name }}</span>
           {% if total_time != blank %}<span class="label lg:label--large">{{ total_time }}</span>{% endif %}
           {% if servings > 0 %}<span class="label lg:label--large">{{ servings | round }} servings</span>{% endif %}
           {% if prep_time != blank %}<span class="label label--small lg:label--base">Prep {{ prep_time }}</span>{% endif %}

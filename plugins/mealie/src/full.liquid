@@ -35,11 +35,14 @@
         <div class="item">
           <div class="content">
             <span class="value value--small lg:value--base">Ingredients</span>
-            {% for ingredient in ingredients limit: 6 %}
-              <span class="label label--small lg:label--base">• {{ ingredient }}</span>
+            {% for ingredient in ingredients limit: 12 %}
+              <span class="label label--small lg:label--base{% if forloop.index > 6 %} hidden lg:portrait:visible{% endif %}">• {{ ingredient }}</span>
             {% endfor %}
             {% if ingredients.size > 6 %}
-              <span class="label label--small lg:label--base">+ {{ ingredients.size | minus: 6 }} more ingredients</span>
+              <span class="label label--small lg:label--base lg:portrait:hidden">+ {{ ingredients.size | minus: 6 }} more ingredients</span>
+            {% endif %}
+            {% if ingredients.size > 12 %}
+              <span class="label label--small lg:label--base hidden lg:portrait:visible">+ {{ ingredients.size | minus: 12 }} more ingredients</span>
             {% endif %}
           </div>
         </div>
@@ -48,11 +51,14 @@
         <div class="item">
           <div class="content">
             <span class="value value--small lg:value--base">Instructions</span>
-            {% for instruction in instructions limit: 4 %}
-              <span class="label label--small lg:label--base">{{ forloop.index }}. {{ instruction | truncate: 120 }}</span>
+            {% for instruction in instructions limit: 6 %}
+              <span class="label label--small lg:label--base{% if forloop.index > 4 %} hidden lg:portrait:visible{% endif %}">{{ forloop.index }}. {{ instruction | truncate: 120 }}</span>
             {% endfor %}
             {% if instructions.size > 4 %}
-              <span class="label label--small lg:label--base">+ {{ instructions.size | minus: 4 }} more steps</span>
+              <span class="label label--small lg:label--base lg:portrait:hidden">+ {{ instructions.size | minus: 4 }} more steps</span>
+            {% endif %}
+            {% if instructions.size > 6 %}
+              <span class="label label--small lg:label--base hidden lg:portrait:visible">+ {{ instructions.size | minus: 6 }} more steps</span>
             {% endif %}
           </div>
         </div>

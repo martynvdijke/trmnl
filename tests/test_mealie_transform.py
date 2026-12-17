@@ -124,13 +124,13 @@ class TransformTest(unittest.TestCase):
         # verify result is one of the items (stable per day, not hardcoded)
         items = _recipes()
         out = transform.run(_input(url="https://mealie.local", api_key="", items=items))
-        idx = int(datetime.date.today().strftime("%Y%m%d")) % len(items)
+        idx = datetime.date.today().toordinal() % len(items)
         self.assertEqual(out["slug"], items[idx]["slug"])
 
     def test_happy_path_with_api_key(self):
         items = _recipes()
         url = "https://mealie.local"
-        idx = int(datetime.date.today().strftime("%Y%m%d")) % len(items)
+        idx = datetime.date.today().toordinal() % len(items)
         expected_slug = items[idx]["slug"]
         detail = {
             "recipeIngredient": [
@@ -163,7 +163,7 @@ class TransformTest(unittest.TestCase):
     def test_trailing_slash_no_double_slash(self):
         items = _recipes()
         url = "https://mealie.local/"
-        idx = int(datetime.date.today().strftime("%Y%m%d")) % len(items)
+        idx = datetime.date.today().toordinal() % len(items)
         expected_slug = items[idx]["slug"]
         detail = {"recipeIngredient": [], "recipeInstructions": []}
         captured = {}

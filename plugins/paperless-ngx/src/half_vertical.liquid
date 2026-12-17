@@ -1,5 +1,5 @@
 {% comment %}TRMNL fields: {{ url }} {{ api_token }}{% endcomment %}
-<div class="layout layout--col layout--stretch gap">
+<div class="layout layout--col gap">
   {% if error %}
     <div class="item">
       <span class="value value--small">Not connected</span>
@@ -23,7 +23,7 @@
           {% for doc in recent %}
             <tr>
               <td><span class="title title--small lg:title--large" data-clamp="1">{{ doc.title }}</span></td>
-              <td><span class="label lg:label--large">{{ doc.created }}</span></td>
+              <td class="pl--2"><span class="label lg:label--large">{{ doc.created }}</span></td>
             </tr>
           {% endfor %}
         </table>

@@ -23,11 +23,14 @@
       <div class="item">
         <div class="content">
           <span class="label label--small lg:label--base">Ingredients</span>
-          {% for ingredient in ingredients limit: 3 %}
-            <span class="label lg:label--base">• {{ ingredient }}</span>
+          {% for ingredient in ingredients limit: 6 %}
+            <span class="label lg:label--base{% if forloop.index > 3 %} hidden lg:visible{% endif %}">• {{ ingredient }}</span>
           {% endfor %}
           {% if ingredients.size > 3 %}
-            <span class="label label--small lg:label--base">+ {{ ingredients.size | minus: 3 }} more</span>
+            <span class="label label--small lg:label--base lg:hidden">+ {{ ingredients.size | minus: 3 }} more</span>
+          {% endif %}
+          {% if ingredients.size > 6 %}
+            <span class="label label--small lg:label--base hidden lg:visible">+ {{ ingredients.size | minus: 6 }} more</span>
           {% endif %}
         </div>
       </div>

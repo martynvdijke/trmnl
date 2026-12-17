@@ -47,7 +47,7 @@ def _format_ingredient(ing):
 
 def _day_index():
     """Stable within a day, rotates daily."""
-    return int(datetime.date.today().strftime("%Y%m%d"))
+    return datetime.date.today().toordinal()
 
 
 def _fetch_detail(url, api_key, slug):
