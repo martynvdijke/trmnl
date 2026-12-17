@@ -1,5 +1,5 @@
 {% comment %}TRMNL fields: {{ url }} {{ client_id }} {{ client_secret }} {{ username }} {{ password }}{% endcomment %}
-<div class="layout layout--col layout--stretch gap">
+<div class="layout layout--col layout--center gap--small">
   {% if error %}
     <div class="item">
       <div class="content">
@@ -10,13 +10,26 @@
     </div>
   {% else %}
     <div class="item">
-      <div class="content">
-        <div class="value">{{ unread }}</div>
-        <div class="label label--small">unread</div>
+      <div class="content flex flex--col flex--left gap--small">
+        <div class="value value--xxxlarge lg:value--giga">{{ unread }}</div>
+        <div class="label lg:label--large">unread</div>
+        {% if unread == 0 %}<div class="label lg:label--large">All caught up</div>{% endif %}
       </div>
     </div>
+    {% if entries.size > 0 %}
+      <div class="w--full grow h--min-0">
+        <table class="table table--condensed lg:table--large w--full" data-table-limit="true">
+          {% for e in entries %}
+            <tr>
+              <td><span class="label lg:label--large" data-clamp="1">{{ e.title }}</span></td>
+              <td class="w--24"><span class="label lg:label--large">{{ e.reading_time }} min</span></td>
+            </tr>
+          {% endfor %}
+        </table>
+      </div>
+    {% endif %}
   {% endif %}
 </div>
 <div class="title_bar">
-    <span class="title">Wallabag</span>
-  </div>
+  <span class="title">Wallabag</span>
+</div>

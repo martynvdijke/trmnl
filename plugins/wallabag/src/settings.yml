@@ -38,7 +38,7 @@ custom_fields:
   help_text: Please include the protocol (e.g. http or https)
 - keyname: client_id
   name: Wallabag Client ID
-  field_type: text
+  field_type: string
   description: OAuth2 client ID from your Wallabag API client
   placeholder: Your client id
   help_text: 'Create an API client in Wallabag: Settings > API clients'
@@ -50,7 +50,7 @@ custom_fields:
   help_text: Stored securely and only sent to your Wallabag instance
 - keyname: username
   name: Wallabag Username
-  field_type: text
+  field_type: string
   description: Your Wallabag username
   placeholder: user
   help_text: The username you use to sign in to Wallabag

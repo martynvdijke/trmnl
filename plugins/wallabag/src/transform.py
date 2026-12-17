@@ -67,14 +67,27 @@ def run(input):
 
     try:
         entries = _http(
-            url.rstrip("/") + "/api/entries.json?archive=0&perPage=1",
+            url.rstrip("/") + "/api/entries.json?archive=0&perPage=8",
             headers={"Authorization": "Bearer " + tok},
         )
     except RuntimeError as e:
         return {"error": str(e)}
 
     unread = int(entries.get("total", 0)) if isinstance(entries, dict) else 0
-    return {"unread": unread}
+    items = []
+    embedded = entries.get("_embedded") if isinstance(entries, dict) else None
+    raw_items = embedded.get("items") if isinstance(embedded, dict) else None
+    if isinstance(raw_items, list):
+        for item in raw_items[:8]:
+            if not isinstance(item, dict):
+                continue
+            items.append(
+                {
+                    "title": item.get("title") or "",
+                    "reading_time": item.get("reading_time") or 0,
+                }
+            )
+    return {"unread": unread, "entries": items}
 
 
 if __name__ == "__main__":

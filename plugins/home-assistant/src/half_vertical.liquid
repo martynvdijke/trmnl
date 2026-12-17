@@ -13,8 +13,12 @@
           <table class="table lg:table--large w--full h--full" data-table-limit="true">
             {% for item in items %}
               <tr>
-                <td><span class="title title--small lg:title--large" data-clamp="1">{{ item.name }}</span></td>
-                <td><span class="label lg:label--large">{{ item.state }}{% if item.unit != blank %} {{ item.unit }}{% endif %}</span></td>
+                <td>
+                  <div class="flex flex--col flex--left">
+                    <span class="title title--small lg:title--large" data-clamp="1">{{ item.name }}</span>
+                    <span class="label lg:label--large" data-clamp="1">{{ item.state }}{% if item.unit != blank %} {{ item.unit }}{% endif %}</span>
+                  </div>
+                </td>
               </tr>
             {% endfor %}
           </table>

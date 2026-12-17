@@ -1,26 +1,35 @@
 {% comment %}TRMNL fields: {{ url }} {{ client_id }} {{ client_secret }} {{ username }} {{ password }}{% endcomment %}
-{% if error %}
-<div class="layout layout--col gap--small">
-  <div class="item">
-    <div class="content">
-      <span class="value value--small">Not connected</span>
-      <span class="label">Check this plugin's connection settings.</span>
-      <span class="label label--small">{{ error | truncate: 90 }}</span>
+<div class="layout layout--col layout--stretch gap--small">
+  {% if error %}
+    <div class="item">
+      <div class="content">
+        <span class="value value--small">Not connected</span>
+        <span class="label">Check this plugin's connection settings.</span>
+        <span class="label label--small">{{ error | truncate: 90 }}</span>
+      </div>
     </div>
-  </div>
-</div>
-{% else %}
-
-<div class="layout layout--col gap--small">
-
-  <div class="item">
-    <div class="content">
-      <div class="value value--large">{{ unread }}</div>
-      <div class="label label--small">unread</div>
+  {% else %}
+    <div class="item">
+      <div class="content flex flex--col flex--left gap--small">
+        <div class="value value--xxlarge lg:value--giga">{{ unread }}</div>
+        <div class="label lg:label--large">unread</div>
+        {% if unread == 0 %}<div class="label lg:label--large">All caught up</div>{% endif %}
+      </div>
     </div>
-  </div>
+    {% if entries.size > 0 %}
+      <div class="w--full grow h--min-0">
+        <table class="table table--condensed lg:table--large w--full" data-table-limit="true">
+          {% for e in entries %}
+            <tr>
+              <td><span class="label lg:label--large" data-clamp="1">{{ e.title }}</span></td>
+              <td class="w--24"><span class="label lg:label--large">{{ e.reading_time }} min</span></td>
+            </tr>
+          {% endfor %}
+        </table>
+      </div>
+    {% endif %}
+  {% endif %}
 </div>
-{% endif %}
 <div class="title_bar">
-    <span class="title">Wallabag</span>
-  </div>
+  <span class="title">Wallabag</span>
+</div>

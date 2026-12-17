@@ -67,10 +67,24 @@ class TransformTest(unittest.TestCase):
         }
         with mock.patch(
             "urllib.request.urlopen",
-            _fake_urlopen({"access_token": "tok"}, {"total": 42, "_embedded": {"items": []}}),
+            _fake_urlopen(
+                {"access_token": "tok"},
+                {
+                    "total": 42,
+                    "_embedded": {
+                        "items": [
+                            {"title": "Long read", "reading_time": 7},
+                            {"title": "Quick note", "reading_time": 2},
+                        ]
+                    },
+                },
+            ),
         ):
             out = mod.run(inp)
         self.assertEqual(out["unread"], 42)
+        self.assertEqual(out["entries"][0]["title"], "Long read")
+        self.assertEqual(out["entries"][0]["reading_time"], 7)
+        self.assertEqual(len(out["entries"]), 2)
 
     def test_auth_failure(self):
         with mock.patch("urllib.request.urlopen", lambda *a, **k: _Resp({})):
