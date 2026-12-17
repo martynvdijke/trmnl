@@ -1,3 +1,10 @@
+## [1.9.17](https://github.com/martynvdijke/trmnl/compare/v1.9.16...v1.9.17) (2026-12-17)
+
+
+### Bug Fixes
+
+* **uptime-kuma:** stack monitor messages and tighten tables ([4a1917e](https://github.com/martynvdijke/trmnl/commit/4a1917e6f014e27d18f4ff105b576fe457b04625))
+
 ## [1.9.16](https://github.com/martynvdijke/trmnl/compare/v1.9.15...v1.9.16) (2026-12-17)
 
 
