@@ -1,3 +1,5 @@
+## [1.9.19](https://github.com/martynvdijke/trmnl/compare/v1.9.18...v1.9.19) (2026-12-18)
+
 ## [1.9.18](https://github.com/martynvdijke/trmnl/compare/v1.9.17...v1.9.18) (2026-12-17)
 
 ## [1.9.17](https://github.com/martynvdijke/trmnl/compare/v1.9.16...v1.9.17) (2026-12-17)
