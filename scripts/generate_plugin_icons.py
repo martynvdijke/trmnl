@@ -24,6 +24,8 @@ PLUGINS = {
     "jellyfin-now-playing": ("film", "#61A5D9", "Jellyfin"),
     "jellystat": ("chart", "#4D93C8", "Jellystat"),
     "mealie": ("plate", "#E16A4E", "Mealie"),
+    "mealie-favourites": ("heart", "#E16A4E", "Mealie Favourites"),
+    "mealie-roulette": ("shuffle", "#E16A4E", "Mealie Roulette"),
     "nginx-proxy-manager": ("proxy", "#35A8A1", "Nginx Proxy Manager"),
     "opencode-limits": ("gauge", "#D06D92", "OpenCode Limits"),
     "opencode-usage": ("terminal", "#7B7FE1", "OpenCode Usage"),
@@ -59,6 +61,8 @@ def glyph(kind: str, stroke: str) -> str:
         "heartbeat": '<path d="M10 34h10l5-15 9 27 6-18 4 6h10"/>',
         "home": '<path d="M14 30L32 14l18 16"/><path d="M20 28v20h24V28"/><path d="M28 48V36h8v12"/>',
         "bookmark": '<path d="M18 12h28v40L32 42 18 52z"/>',
+        "heart": '<path d="M32 52C20 43 11 35 11 25a10 10 0 0 1 18-6l3 3 3-3a10 10 0 0 1 18 6c0 10-9 18-21 27z"/>',
+        "shuffle": '<path d="M14 20h8c10 0 12 24 22 24h6M14 44h8c10 0 12-24 22-24h6"/><path d="M46 14l5 6-5 6M46 38l5 6-5 6"/>',
     }
     return shapes[kind].replace("STROKE", stroke)
 

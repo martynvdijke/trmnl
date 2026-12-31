@@ -1,0 +1,33 @@
+<div class="layout layout--col gap--small">
+  {% if error %}
+    <div class="item">
+      <div class="content">
+        <span class="value value--small">Not connected</span>
+        <span class="label">Check this plugin's connection settings.</span>
+        <span class="label label--small">{{ error | truncate: 90 }}</span>
+      </div>
+    </div>
+  {% else %}
+    <span class="title lg:title--large w--full" data-clamp="2" data-clamp-lg="3">{{ name }}</span>
+    <div class="grid grid--cols-2 lg:portrait:grid--cols-1">
+      <div class="item">
+        <div class="content">
+          {% if total_time != blank %}<span class="label lg:label--large">{{ total_time }}</span>{% endif %}
+          {% if servings > 0 %}<span class="label label--small lg:label--large">{{ servings | round }} servings</span>{% endif %}
+        </div>
+      </div>
+      <div class="item">
+        {% if image != blank %}
+          <img class="image image--cover image-dither rounded w--full aspect--4/3" src="{{ image }}" />
+        {% elsif rating %}
+          <div class="content">
+            <span class="value value--small">★ {{ rating }}</span>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
+</div>
+<div class="title_bar">
+  <span class="title">Roulette{% if category_filter %} · {{ category_filter }}{% endif %}</span>
+</div>

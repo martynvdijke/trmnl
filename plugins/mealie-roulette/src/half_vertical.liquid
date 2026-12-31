@@ -1,0 +1,50 @@
+<div class="layout layout--col gap--small">
+  {% if error %}
+    <div class="item">
+      <div class="content">
+        <span class="value value--small">Not connected</span>
+        <span class="label">Check this plugin's connection settings.</span>
+        <span class="label label--small">{{ error | truncate: 90 }}</span>
+      </div>
+    </div>
+  {% else %}
+    <span class="title lg:title--xlarge w--full" data-clamp="3" data-clamp-lg="5">{{ name }}</span>
+    <div class="grid grid--cols-2 lg:portrait:grid--cols-1">
+      <div class="item">
+        <div class="content">
+          {% if total_time != blank %}<span class="label lg:label--large">{{ total_time }}</span>{% endif %}
+          {% if servings > 0 %}<span class="label lg:label--large">{{ servings | round }} servings</span>{% endif %}
+          {% if prep_time != blank %}<span class="label label--small lg:label--base">Prep {{ prep_time }}</span>{% endif %}
+        </div>
+      </div>
+      <div class="item">
+        {% if image != blank %}
+          <img class="image image--cover image-dither rounded w--full aspect--16/9" src="{{ image }}" />
+        {% elsif description %}
+          <div class="content">
+            <span class="label label--small lg:label--base" data-clamp="2">{{ description }}</span>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+    {% if ingredients.size > 0 %}
+      <div class="item">
+        <div class="content">
+          <span class="label label--small lg:label--base">Ingredients</span>
+          {% for ingredient in ingredients limit: 10 %}
+            <span class="label lg:label--base{% if forloop.index > 4 %} hidden lg:visible{% endif %}">• {{ ingredient }}</span>
+          {% endfor %}
+          {% if ingredients.size > 4 %}
+            <span class="label label--small lg:label--base lg:hidden">+ {{ ingredients.size | minus: 4 }} more</span>
+          {% endif %}
+          {% if ingredients.size > 10 %}
+            <span class="label label--small lg:label--base hidden lg:visible">+ {{ ingredients.size | minus: 10 }} more</span>
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
+  {% endif %}
+</div>
+<div class="title_bar">
+  <span class="title">Recipe Roulette{% if category_filter %} · {{ category_filter }}{% endif %}</span>
+</div>
