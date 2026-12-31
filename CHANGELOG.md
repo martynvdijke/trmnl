@@ -1,3 +1,10 @@
+# [1.11.0](https://github.com/martynvdijke/trmnl/compare/v1.10.1...v1.11.0) (2026-12-31)
+
+
+### Features
+
+* **mealie:** add favourites and roulette plugins ([b75399c](https://github.com/martynvdijke/trmnl/commit/b75399c322a8441766bcf3562ea3152ffc9987eb))
+
 ## [1.10.1](https://github.com/martynvdijke/trmnl/compare/v1.10.0...v1.10.1) (2026-12-31)
 
 
