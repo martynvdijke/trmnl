@@ -1,3 +1,10 @@
+# [1.10.0](https://github.com/martynvdijke/trmnl/compare/v1.9.24...v1.10.0) (2026-12-31)
+
+
+### Features
+
+* **arr-stack:** add Prowlarr, Sonarr and Radarr status plugin ([27ef90c](https://github.com/martynvdijke/trmnl/commit/27ef90cf8b452e2bfb3fddeb46b1975b81d470ff))
+
 ## [1.9.24](https://github.com/martynvdijke/trmnl/compare/v1.9.23...v1.9.24) (2026-12-30)
 
 ## [1.9.23](https://github.com/martynvdijke/trmnl/compare/v1.9.22...v1.9.23) (2026-12-27)
