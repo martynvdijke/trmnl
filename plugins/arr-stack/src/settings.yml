@@ -32,7 +32,7 @@ oauth_expiry_strategy: ''
 oauth_fixed_expiry_ms: ''
 custom_fields:
 - keyname: prowlarr_url
-  name: Prowlarr URL (optional)
+  name: Prowlarr URL
   field_type: url
   description: Address of your Prowlarr server
   placeholder: https://prowlarr.example.com
@@ -46,7 +46,7 @@ custom_fields:
   help_text: 'Find it in Prowlarr: Settings > General > API Key'
   optional: true
 - keyname: sonarr_url
-  name: Sonarr URL (optional)
+  name: Sonarr URL
   field_type: url
   description: Address of your Sonarr server
   placeholder: https://sonarr.example.com
@@ -60,7 +60,7 @@ custom_fields:
   help_text: 'Find it in Sonarr: Settings > General > API Key'
   optional: true
 - keyname: radarr_url
-  name: Radarr URL (optional)
+  name: Radarr URL
   field_type: url
   description: Address of your Radarr server
   placeholder: https://radarr.example.com
