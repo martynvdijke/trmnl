@@ -32,6 +32,7 @@ Custom TRMNL plugins and the Immich photo proxy middleware, consolidated into a 
 | [home-assistant](plugins/home-assistant) | 453726 | Home Assistant entity summary |
 | [paperless-ngx](plugins/paperless-ngx) | 453727 | Paperless inbox and library |
 | [changedetection](plugins/changedetection) | 453725 | Website change monitoring |
+| [arr-stack](plugins/arr-stack) |  | Prowlarr, Sonarr & Radarr status |
 
 Each plugin lives in `plugins/<name>/` with its own `.trmnlp.yml` and `src/`
 (`settings.yml`, `transform.py`, and one `.liquid` view per display size).

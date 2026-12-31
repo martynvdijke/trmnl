@@ -1,0 +1,85 @@
+---
+strategy: polling
+no_screen_padding: 'no'
+dark_mode: 'no'
+static_data: ''
+polling_verb: get
+framework_version: latest
+serverless_language: python
+polling_url: "{% if prowlarr_url %}{{prowlarr_url}}/api/v1/health{% elsif sonarr_url %}{{sonarr_url}}/api/v3/health{% elsif radarr_url %}{{radarr_url}}/api/v3/health{% endif %}"
+polling_headers: "{% if prowlarr_url %}X-Api-Key={{prowlarr_api_key}}{% elsif sonarr_url %}X-Api-Key={{sonarr_api_key}}{% elsif radarr_url %}X-Api-Key={{radarr_api_key}}{% endif %}"
+polling_body: ''
+oauth_enabled: 'false'
+oauth_pkce_enabled: 'no'
+oauth_authorize_url: ''
+oauth_token_url: ''
+oauth_scopes: ''
+oauth_scope_separator: ''
+oauth_refresh_url: ''
+oauth_auth_params: ''
+oauth_token_headers: ''
+oauth_token_site: ''
+oauth_token_params: ''
+oauth_token_request_auth_method: ''
+oauth_body_format: ''
+oauth_token_response_metadata: ''
+oauth_authorization_method: ''
+oauth_refresh_params: ''
+oauth_token_field_name: ''
+oauth_expiry_field_name: ''
+oauth_expiry_strategy: ''
+oauth_fixed_expiry_ms: ''
+custom_fields:
+- keyname: prowlarr_url
+  name: Prowlarr URL (optional)
+  field_type: url
+  description: Address of your Prowlarr server
+  placeholder: https://prowlarr.example.com
+  help_text: Leave empty if you do not use Prowlarr. Include the protocol (http or https).
+  optional: true
+- keyname: prowlarr_api_key
+  name: Prowlarr API Key
+  field_type: password
+  description: API key for your Prowlarr server
+  placeholder: Your API key
+  help_text: 'Find it in Prowlarr: Settings > General > API Key'
+  optional: true
+- keyname: sonarr_url
+  name: Sonarr URL (optional)
+  field_type: url
+  description: Address of your Sonarr server
+  placeholder: https://sonarr.example.com
+  help_text: Leave empty if you do not use Sonarr. Include the protocol (http or https).
+  optional: true
+- keyname: sonarr_api_key
+  name: Sonarr API Key
+  field_type: password
+  description: API key for your Sonarr server
+  placeholder: Your API key
+  help_text: 'Find it in Sonarr: Settings > General > API Key'
+  optional: true
+- keyname: radarr_url
+  name: Radarr URL (optional)
+  field_type: url
+  description: Address of your Radarr server
+  placeholder: https://radarr.example.com
+  help_text: Leave empty if you do not use Radarr. Include the protocol (http or https).
+  optional: true
+- keyname: radarr_api_key
+  name: Radarr API Key
+  field_type: password
+  description: API key for your Radarr server
+  placeholder: Your API key
+  help_text: 'Find it in Radarr: Settings > General > API Key'
+  optional: true
+- keyname: bio
+  name: About This Plugin
+  category: entertainment
+  field_type: author_bio
+  description: I run Prowlarr, Sonarr and Radarr together and wanted one glanceable check that the whole stack is healthy without opening three tabs, so this Recipe puts the essentials on e-ink. It shows how many of the configured servers are reachable, combined queued downloads and missing episodes or movies, the health warnings each service reports, and for Prowlarr how many indexers are enabled and how many are currently failing. Add whichever Prowlarr, Sonarr and Radarr URLs and API keys you use; any service left blank is skipped, and an unreachable one is called out on the screen without hiding the others. The plugin only reads status endpoints and never changes your library or indexers. Source and setup notes are on GitHub.
+  github_url: https://github.com/martynvdijke/trmnl
+  learn_more_url: https://github.com/martynvdijke/trmnl
+  email_address: martyn@vandijke.xyz
+name: Arr Stack
+description: Prowlarr, Sonarr & Radarr status
+refresh_interval: 360

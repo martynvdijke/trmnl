@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # them at 16–32px, while the color versions add enough identity for listings.
 PLUGINS = {
     "adguard-home": ("shield", "#67B279", "AdGuard"),
+    "arr-stack": ("stack", "#4C7FA8", "Arr Stack"),
     "audiobookshelf": ("headphones", "#E58B4B", "Audiobookshelf"),
     "backrest": ("backup", "#6C8FD8", "Backrest"),
     "boardgamegeek": ("dice", "#D28A42", "BoardGameGeek"),
@@ -37,6 +38,7 @@ def glyph(kind: str, stroke: str) -> str:
     common = f'fill="none" stroke="{stroke}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"'
     shapes = {
         "shield": '<path d="M32 8l18 7v14c0 13-8 22-18 27-10-5-18-14-18-27V15z"/><path d="M22 31l7 7 14-15"/>',
+        "stack": '<rect x="12" y="13" width="40" height="11" rx="3"/><rect x="12" y="27" width="40" height="11" rx="3"/><rect x="12" y="41" width="40" height="11" rx="3"/><path d="M19 18.5h.01M19 32.5h.01M19 46.5h.01"/>',
         "headphones": '<path d="M13 34V29a19 19 0 0 1 38 0v5"/><path d="M13 34h8v13h-5a3 3 0 0 1-3-3zM51 34h-8v13h5a3 3 0 0 0 3-3z"/>',
         "backup": '<ellipse cx="32" cy="17" rx="18" ry="7"/><path d="M14 17v15c0 4 8 7 18 7s18-3 18-7V17M14 32v15c0 4 8 7 18 7s18-3 18-7V32"/>',
         "dice": '<rect x="13" y="13" width="38" height="38" rx="7"/><circle cx="24" cy="24" r="2" fill="STROKE" stroke="none"/><circle cx="40" cy="40" r="2" fill="STROKE" stroke="none"/><circle cx="32" cy="32" r="2" fill="STROKE" stroke="none"/><circle cx="40" cy="24" r="2" fill="STROKE" stroke="none"/><circle cx="24" cy="40" r="2" fill="STROKE" stroke="none"/>',
