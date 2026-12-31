@@ -1,3 +1,10 @@
+## [1.10.1](https://github.com/martynvdijke/trmnl/compare/v1.10.0...v1.10.1) (2026-12-31)
+
+
+### Bug Fixes
+
+* **arr-stack:** drop duplicate optional suffix from URL labels ([9da8818](https://github.com/martynvdijke/trmnl/commit/9da8818263e0c2959e340408b71a7621c706bfb4))
+
 # [1.10.0](https://github.com/martynvdijke/trmnl/compare/v1.9.24...v1.10.0) (2026-12-31)
 
 
