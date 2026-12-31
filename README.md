@@ -13,8 +13,8 @@ Custom TRMNL plugins and the Immich photo proxy middleware, consolidated into a 
 | [immich](plugins/immich) | 444098 | Photo of the Day — a random photo from your Immich library |
 | [immich-stats](plugins/immich-stats) | 443892 | Immich storage and server statistics |
 | [mealie](plugins/mealie) | 443871 | Recipe of the Day — a random recipe from your Mealie instance |
-| [mealie-favourites](plugins/mealie-favourites) | — | Favourite recipe from your Mealie |
-| [mealie-roulette](plugins/mealie-roulette) | — | Surprise recipe from your Mealie |
+| [mealie-favourites](plugins/mealie-favourites) | 596162 | Favourite recipe from your Mealie |
+| [mealie-roulette](plugins/mealie-roulette) | 596163 | Surprise recipe from your Mealie |
 | [opencode-usage](plugins/opencode-usage) | 444114 | OpenCode usage and token spend from an OpenCode server |
 | [opencode-limits](plugins/opencode-limits) | 444197 | OpenCode Go usage limits |
 | [jellyfin-now-playing](plugins/jellyfin-now-playing) | 450296 | What is currently streaming on your Jellyfin, with poster art |
